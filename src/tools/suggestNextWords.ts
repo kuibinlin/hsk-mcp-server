@@ -2,11 +2,14 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import { suggestWords } from "../db.js";
+import type { ToolContext } from "./shared/context.js";
 import { paginate } from "./shared/pagination.js";
 import { CursorSchema, HskLevelSchema, HskSchemeSchema } from "./shared/schemas.js";
 import { loadWords } from "./shared/words.js";
 
-export function register(server: McpServer, db: D1Database, secret: string): void {
+export function register(server: McpServer, ctx: ToolContext): void {
+  const { db } = ctx;
+
   server.registerTool(
     "hsk_suggest_next",
     {
@@ -35,7 +38,7 @@ export function register(server: McpServer, db: D1Database, secret: string): voi
 
       return paginate({
         cursor,
-        secret,
+        ctx,
         scope: { level, scheme, known: sortedKnown.join(",") },
         fetchRows: (limit, offset) => suggestWords(db, scheme, level, sortedKnown, limit, offset),
         toItems: (headwords) => loadWords(db, headwords),

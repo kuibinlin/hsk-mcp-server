@@ -1,17 +1,19 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { createMcpHandler } from "agents/mcp";
 import { z } from "zod";
+import { FORM_COUNT, formatCount, HEADWORD_COUNT } from "./datasetInfo.js";
 import { registerLevelLists } from "./resources/levelLists.js";
 import { registerMeta } from "./resources/meta.js";
-import { setDatasetVersion } from "./response.js";
-import { registerTools } from "./tools/index.js";
+import { SERVER_NAME, SERVER_VERSION } from "./serverInfo.js";
+import { registerTools, TOOL_COUNT } from "./tools/index.js";
+import type { ToolContext } from "./tools/shared/context.js";
 import type { Env } from "./types.js";
 
 const DEV_CURSOR_SECRET = "hsk-mcp-dev-cursor-key";
 
 const SERVER_INSTRUCTIONS = [
   "You are connected to the HSK Chinese Vocabulary MCP server.",
-  "It provides 13 read-only tools covering 11,470 headwords and 12,623 pronunciation forms across HSK 1-7 (new 3.0) and HSK 1-6 (old 2.0).",
+  `It provides ${TOOL_COUNT} read-only tools covering ${formatCount(HEADWORD_COUNT)} headwords and ${formatCount(FORM_COUNT)} pronunciation forms across HSK 1-7 (new 3.0) and HSK 1-6 (old 2.0).`,
   "",
   "Tool routing guide:",
   "- For word lookup by characters or pinyin: hsk_lookup",
@@ -34,17 +36,21 @@ const SERVER_INSTRUCTIONS = [
 ].join("\n");
 
 function buildServer(env: Env): McpServer {
-  setDatasetVersion(env.DATASET_VERSION);
-
   const server = new McpServer(
-    { name: "hsk-mcp", version: "0.1.0" },
+    { name: SERVER_NAME, version: SERVER_VERSION },
     {
       capabilities: { tools: {}, resources: {} },
       instructions: SERVER_INSTRUCTIONS,
     },
   );
 
-  registerTools(server, env.DB, env.CURSOR_SECRET ?? DEV_CURSOR_SECRET);
+  const toolContext: ToolContext = {
+    db: env.DB,
+    cursorSecret: env.CURSOR_SECRET ?? DEV_CURSOR_SECRET,
+    meta: { dataset_version: env.DATASET_VERSION },
+  };
+
+  registerTools(server, toolContext);
   registerMeta(server, env.DB, env);
   registerLevelLists(server, env.DB);
   registerPrompts(server);

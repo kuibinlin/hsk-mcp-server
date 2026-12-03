@@ -6,12 +6,13 @@
 
 import { encodeCursor, fingerprint, PAGE_SIZE, resolveOffset } from "../../cursor.js";
 import { errorResult, paginatedResult, type ToolResult } from "../../response.js";
+import type { ToolContext } from "./context.js";
 
 export interface PaginateOptions<Row, Item> {
   /** The cursor the client sent, if any. Absent on the first page. */
   cursor: string | undefined;
-  /** Secret used to sign and verify cursors. */
-  secret: string;
+  /** Supplies the cursor secret and the response meta. */
+  ctx: Pick<ToolContext, "cursorSecret" | "meta">;
   /**
    * The parameters that identify this list. A cursor only works with the
    * scope that issued it, so a client cannot reuse it on a different query.
@@ -27,10 +28,10 @@ export interface PaginateOptions<Row, Item> {
 export async function paginate<Row, Item>(
   options: PaginateOptions<Row, Item>,
 ): Promise<ToolResult> {
-  const { cursor, secret, scope, fetchRows, toItems } = options;
+  const { cursor, ctx, scope, fetchRows, toItems } = options;
 
   const scopeKey = fingerprint(scope);
-  const offset = await resolveOffset(cursor, scopeKey, secret);
+  const offset = await resolveOffset(cursor, scopeKey, ctx.cursorSecret);
   if (typeof offset !== "number") return errorResult(offset.error);
 
   // Ask for one row more than a page holds: if it comes back, there is a next page.
@@ -39,6 +40,8 @@ export async function paginate<Row, Item>(
   const page = hasMore ? rows.slice(0, PAGE_SIZE) : rows;
 
   const items = await toItems(page);
-  const nextCursor = hasMore ? await encodeCursor(offset + PAGE_SIZE, scopeKey, secret) : null;
-  return paginatedResult(items, nextCursor);
+  const nextCursor = hasMore
+    ? await encodeCursor(offset + PAGE_SIZE, scopeKey, ctx.cursorSecret)
+    : null;
+  return paginatedResult(items, nextCursor, ctx.meta);
 }

@@ -1,11 +1,14 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { READONLY } from "../annotations.js";
 import { headwordsByLevelPaged } from "../db.js";
+import type { ToolContext } from "./shared/context.js";
 import { paginate } from "./shared/pagination.js";
 import { CursorSchema, HskLevelSchema, HskSchemeSchema } from "./shared/schemas.js";
 import { loadWords } from "./shared/words.js";
 
-export function register(server: McpServer, db: D1Database, secret: string): void {
+export function register(server: McpServer, ctx: ToolContext): void {
+  const { db } = ctx;
+
   server.registerTool(
     "hsk_build_study_set",
     {
@@ -24,7 +27,7 @@ export function register(server: McpServer, db: D1Database, secret: string): voi
     ({ level, scheme, cursor }) =>
       paginate({
         cursor,
-        secret,
+        ctx,
         scope: { level, scheme },
         fetchRows: (limit, offset) => headwordsByLevelPaged(db, scheme, level, limit, offset),
         toItems: (headwords) => loadWords(db, headwords),

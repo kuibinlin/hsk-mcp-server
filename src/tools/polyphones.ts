@@ -1,11 +1,14 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { READONLY } from "../annotations.js";
 import { polyphoneHeadwords } from "../db.js";
+import type { ToolContext } from "./shared/context.js";
 import { paginate } from "./shared/pagination.js";
 import { CursorSchema } from "./shared/schemas.js";
 import { loadWords } from "./shared/words.js";
 
-export function register(server: McpServer, db: D1Database, secret: string): void {
+export function register(server: McpServer, ctx: ToolContext): void {
+  const { db } = ctx;
+
   server.registerTool(
     "hsk_polyphones",
     {
@@ -22,7 +25,7 @@ export function register(server: McpServer, db: D1Database, secret: string): voi
     ({ cursor }) =>
       paginate({
         cursor,
-        secret,
+        ctx,
         // The list takes no parameters, so the scope is just the tool itself.
         scope: { tool: "polyphones" },
         fetchRows: (limit, offset) => polyphoneHeadwords(db, limit, offset),

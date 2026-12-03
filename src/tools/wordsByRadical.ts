@@ -2,11 +2,14 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import { headwordsByRadical } from "../db.js";
+import type { ToolContext } from "./shared/context.js";
 import { paginate } from "./shared/pagination.js";
 import { CursorSchema } from "./shared/schemas.js";
 import { loadWords } from "./shared/words.js";
 
-export function register(server: McpServer, db: D1Database, secret: string): void {
+export function register(server: McpServer, ctx: ToolContext): void {
+  const { db } = ctx;
+
   server.registerTool(
     "hsk_words_by_radical",
     {
@@ -24,7 +27,7 @@ export function register(server: McpServer, db: D1Database, secret: string): voi
     ({ radical, cursor }) =>
       paginate({
         cursor,
-        secret,
+        ctx,
         scope: { radical },
         fetchRows: (limit, offset) => headwordsByRadical(db, radical, limit, offset),
         toItems: (headwords) => loadWords(db, headwords),

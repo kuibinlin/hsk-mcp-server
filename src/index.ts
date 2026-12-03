@@ -2,6 +2,8 @@ import { handleMcp } from "./mcp.js";
 import { corsPreflight, withCors } from "./middleware/cors.js";
 import { withErrorWrap } from "./middleware/errorWrap.js";
 import { checkRateLimit } from "./middleware/rateLimit.js";
+import { SERVER_NAME } from "./serverInfo.js";
+import { TOOL_COUNT } from "./tools/index.js";
 import type { Env } from "./types.js";
 
 export default {
@@ -23,8 +25,8 @@ export default {
 
     if (url.pathname === "/.well-known/mcp.json") {
       const body = {
-        name: "hsk-mcp",
-        description: "HSK Chinese vocabulary MCP server — 13 tutor-oriented tools for Claude",
+        name: SERVER_NAME,
+        description: `HSK Chinese vocabulary MCP server — ${TOOL_COUNT} tutor-oriented tools for Claude`,
         url: `${url.origin}/mcp`,
         protocolVersion: "2025-11-25",
         transport: "streamable-http",

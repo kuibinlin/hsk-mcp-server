@@ -1,6 +1,9 @@
-// D1 error-wrapping middleware.
-// Catches database errors and returns a sanitized JSON-RPC -32603 response
-// so callers never see raw D1 internals.
+// Last-resort error handler for the /mcp route.
+// Catches anything the MCP handler throws and returns a generic JSON-RPC
+// -32603 response, so the client never sees a stack trace or a raw 500.
+//
+// Errors thrown inside a tool do not reach this point: the MCP SDK catches
+// them first and returns them to the client as a tool error, message included.
 
 export function withErrorWrap(handler: (req: Request) => Promise<Response>) {
   return async (req: Request): Promise<Response> => {

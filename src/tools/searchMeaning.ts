@@ -2,11 +2,14 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import { searchGloss } from "../db.js";
+import type { ToolContext } from "./shared/context.js";
 import { paginate } from "./shared/pagination.js";
 import { CursorSchema } from "./shared/schemas.js";
 import { loadFormMatches } from "./shared/words.js";
 
-export function register(server: McpServer, db: D1Database, secret: string): void {
+export function register(server: McpServer, ctx: ToolContext): void {
+  const { db } = ctx;
+
   server.registerTool(
     "hsk_search_meaning",
     {
@@ -26,7 +29,7 @@ export function register(server: McpServer, db: D1Database, secret: string): voi
     ({ query, cursor }) =>
       paginate({
         cursor,
-        secret,
+        ctx,
         scope: { query },
         fetchRows: (limit, offset) => searchGloss(db, query, limit, offset),
         toItems: (forms) => loadFormMatches(db, forms),

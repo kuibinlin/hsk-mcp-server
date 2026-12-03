@@ -1,6 +1,20 @@
 // Typed D1 query helpers for the HSK vocabulary database.
 // Thin wrappers around prepared statements — no business logic.
 
+// ── HSK schemes ──────────────────────────────────────────────────────
+
+/** The two HSK standards: "new" is HSK 3.0, "old" is HSK 2.0. */
+export const HSK_SCHEMES = ["new", "old"] as const;
+export type HskScheme = (typeof HSK_SCHEMES)[number];
+
+/**
+ * The headwords column that holds a word's level in the given scheme.
+ * Safe to interpolate into SQL: it can only be one of these two fixed names.
+ */
+function levelColumn(scheme: HskScheme): "new_level" | "old_level" {
+  return scheme === "new" ? "new_level" : "old_level";
+}
+
 // ── Row types (mirror database/schema.sql) ────────────────────────────────
 
 export interface HeadwordRow {
@@ -36,10 +50,6 @@ export interface FormRow {
 }
 
 // ── Single-row lookups ───────────────────────────────────────────────
-
-export function headwordById(db: D1Database, id: number): Promise<HeadwordRow | null> {
-  return db.prepare("SELECT * FROM headwords WHERE id = ?").bind(id).first<HeadwordRow>();
-}
 
 export function headwordBySimplified(
   db: D1Database,
@@ -150,11 +160,10 @@ export async function headwordsByRadical(
 
 export async function headwordsByLevel(
   db: D1Database,
-  scheme: "new" | "old",
+  scheme: HskScheme,
   level: number,
 ): Promise<HeadwordRow[]> {
-  // Column name from literal union — safe to interpolate
-  const col = scheme === "new" ? "new_level" : "old_level";
+  const col = levelColumn(scheme);
   const { results } = await db
     .prepare(`SELECT * FROM headwords WHERE ${col} = ? ORDER BY ${FREQ_ORDER}`)
     .bind(level)
@@ -165,10 +174,10 @@ export async function headwordsByLevel(
 /** Fetch all forms for a given HSK level via JOIN (avoids large IN clauses). */
 export async function formsByLevel(
   db: D1Database,
-  scheme: "new" | "old",
+  scheme: HskScheme,
   level: number,
 ): Promise<FormRow[]> {
-  const col = scheme === "new" ? "new_level" : "old_level";
+  const col = levelColumn(scheme);
   const { results } = await db
     .prepare(
       `SELECT f.* FROM forms f
@@ -185,12 +194,12 @@ export async function formsByLevel(
 
 export async function headwordsByLevelPaged(
   db: D1Database,
-  scheme: "new" | "old",
+  scheme: HskScheme,
   level: number,
   limit: number,
   offset: number,
 ): Promise<HeadwordRow[]> {
-  const col = scheme === "new" ? "new_level" : "old_level";
+  const col = levelColumn(scheme);
   const { results } = await db
     .prepare(`SELECT * FROM headwords WHERE ${col} = ? ORDER BY ${FREQ_ORDER} LIMIT ? OFFSET ?`)
     .bind(level, limit, offset)
@@ -200,20 +209,17 @@ export async function headwordsByLevelPaged(
 
 export async function suggestWords(
   db: D1Database,
-  scheme: "new" | "old",
+  scheme: HskScheme,
   level: number,
   excludeSimplified: string[],
   limit: number,
   offset: number,
 ): Promise<HeadwordRow[]> {
-  const col = scheme === "new" ? "new_level" : "old_level";
   if (excludeSimplified.length === 0) {
-    const { results } = await db
-      .prepare(`SELECT * FROM headwords WHERE ${col} = ? ORDER BY ${FREQ_ORDER} LIMIT ? OFFSET ?`)
-      .bind(level, limit, offset)
-      .all<HeadwordRow>();
-    return results;
+    return headwordsByLevelPaged(db, scheme, level, limit, offset);
   }
+
+  const col = levelColumn(scheme);
   const ph = excludeSimplified.map(() => "?").join(",");
   const { results } = await db
     .prepare(
@@ -227,7 +233,11 @@ export async function suggestWords(
 
 // ── Pinyin lookups (short-string safe) ──────────────────────────────
 
-/** Exact match on pinyin_plain (space-separated syllables). */
+/**
+ * Forms whose pinyin_plain contains the given text as whole syllables: the
+ * entire pinyin, or its start, end or middle bounded by spaces.
+ * The LIKE patterns start with a wildcard, so this scans the forms table.
+ */
 export async function formsByPinyinPlain(
   db: D1Database,
   pinyinPlain: string,
@@ -331,25 +341,6 @@ export async function searchPinyin(
        JOIN forms f ON f.id = p.rowid
        WHERE p.pinyin_concat MATCH ?
        ORDER BY p.rank
-       LIMIT ? OFFSET ?`,
-    )
-    .bind(query, limit, offset)
-    .all<FormRow>();
-  return results;
-}
-
-export async function searchHanzi(
-  db: D1Database,
-  query: string,
-  limit: number,
-  offset: number,
-): Promise<FormRow[]> {
-  const { results } = await db
-    .prepare(
-      `SELECT f.* FROM hanzi_fts hz
-       JOIN forms f ON f.id = hz.rowid
-       WHERE hz.hanzi_concat MATCH ?
-       ORDER BY hz.rank
        LIMIT ? OFFSET ?`,
     )
     .bind(query, limit, offset)

@@ -2,9 +2,10 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import { formsByHeadwordId, headwordBySimplified } from "../db.js";
-import { emptyResult, jsonResult } from "../response.js";
+import { listResult } from "../response.js";
+import type { ToolContext } from "./shared/context.js";
 
-export function register(server: McpServer, db: D1Database): void {
+export function register(server: McpServer, { db, meta }: ToolContext): void {
   server.registerTool(
     "hsk_classifier",
     {
@@ -20,7 +21,7 @@ export function register(server: McpServer, db: D1Database): void {
     },
     async ({ word }) => {
       const hw = await headwordBySimplified(db, word);
-      if (!hw) return emptyResult();
+      if (!hw) return listResult([], meta);
 
       const forms = await formsByHeadwordId(db, hw.id);
       const allClassifiers = new Set<string>();
@@ -29,10 +30,7 @@ export function register(server: McpServer, db: D1Database): void {
         for (const c of cls) allClassifiers.add(c);
       }
 
-      return jsonResult({
-        simplified: hw.simplified,
-        classifiers: [...allClassifiers],
-      });
+      return listResult([{ simplified: hw.simplified, classifiers: [...allClassifiers] }], meta);
     },
   );
 }

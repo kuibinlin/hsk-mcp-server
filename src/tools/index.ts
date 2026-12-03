@@ -10,28 +10,40 @@ import { register as hskDiff } from "./hskDiff.js";
 import { register as lookupWord } from "./lookupWord.js";
 import { register as polyphones } from "./polyphones.js";
 import { register as searchMeaning } from "./searchMeaning.js";
+import type { RegisterTool, ToolContext } from "./shared/context.js";
 import { register as suggestNextWords } from "./suggestNextWords.js";
 import { register as wordsByRadical } from "./wordsByRadical.js";
 
-export function registerTools(server: McpServer, db: D1Database, cursorSecret: string): void {
-  // Lookup tools
-  lookupWord(server, db);
-  frequencyRank(server, db);
-  convertScript(server, db);
-  classifierFor(server, db);
-  convertCharacters(server, db);
+/**
+ * Every tool the server exposes, in the order clients list them.
+ * To add a tool: create its file, export `register`, and add it here.
+ */
+const TOOLS: RegisterTool[] = [
+  // Lookup
+  lookupWord,
+  frequencyRank,
+  convertScript,
+  classifierFor,
+  convertCharacters,
 
-  // Search/filter tools (paginated)
-  searchMeaning(server, db, cursorSecret);
-  wordsByRadical(server, db, cursorSecret);
-  polyphones(server, db, cursorSecret);
-  homophoneDrill(server, db, cursorSecret);
+  // Search and filter (paginated)
+  searchMeaning,
+  wordsByRadical,
+  polyphones,
+  homophoneDrill,
 
-  // Study tools (paginated)
-  buildStudySet(server, db, cursorSecret);
-  suggestNextWords(server, db, cursorSecret);
+  // Study (paginated)
+  buildStudySet,
+  suggestNextWords,
 
-  // Comparison tools
-  compareWords(server, db);
-  hskDiff(server, db);
+  // Comparison
+  compareWords,
+  hskDiff,
+];
+
+/** Number of tools, for text that mentions it. Each `register` adds exactly one. */
+export const TOOL_COUNT = TOOLS.length;
+
+export function registerTools(server: McpServer, ctx: ToolContext): void {
+  for (const register of TOOLS) register(server, ctx);
 }

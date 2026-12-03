@@ -2,10 +2,11 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import { formsByHeadwordId, headwordBySimplified } from "../db.js";
-import { emptyResult, jsonResult } from "../response.js";
+import { listResult } from "../response.js";
 import { shapeWord } from "../shape.js";
+import type { ToolContext } from "./shared/context.js";
 
-export function register(server: McpServer, db: D1Database): void {
+export function register(server: McpServer, { db, meta }: ToolContext): void {
   server.registerTool(
     "hsk_frequency",
     {
@@ -21,10 +22,10 @@ export function register(server: McpServer, db: D1Database): void {
     },
     async ({ word }) => {
       const hw = await headwordBySimplified(db, word);
-      if (!hw) return emptyResult();
+      if (!hw) return listResult([], meta);
 
       const forms = await formsByHeadwordId(db, hw.id);
-      return jsonResult({ results: [shapeWord(hw, forms)] });
+      return listResult([shapeWord(hw, forms)], meta);
     },
   );
 }

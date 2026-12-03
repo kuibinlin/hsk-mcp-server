@@ -1,6 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
+import { formatCount, HEADWORD_COUNT } from "../datasetInfo.js";
 import {
   formsByHeadwordId,
   formsByHeadwordIds,
@@ -8,9 +9,10 @@ import {
   headwordIdsByTraditional,
   headwordsByIds,
 } from "../db.js";
-import { emptyResult, jsonResult } from "../response.js";
+import { listResult } from "../response.js";
+import type { ToolContext } from "./shared/context.js";
 
-export function register(server: McpServer, db: D1Database): void {
+export function register(server: McpServer, { db, meta }: ToolContext): void {
   server.registerTool(
     "hsk_convert_characters",
     {
@@ -18,7 +20,7 @@ export function register(server: McpServer, db: D1Database): void {
       description:
         "Convert a Chinese word between simplified and traditional characters. " +
         "Accepts either script and returns both with pinyin and meanings. " +
-        "Covers 11,470 HSK words. Meanings are in English.",
+        `Covers ${formatCount(HEADWORD_COUNT)} HSK words. Meanings are in English.`,
       inputSchema: {
         word: z
           .string()
@@ -31,7 +33,7 @@ export function register(server: McpServer, db: D1Database): void {
       const hw = await headwordBySimplified(db, word);
       if (hw) {
         const forms = await formsByHeadwordId(db, hw.id);
-        return jsonResult({ results: shape(hw.simplified, forms) });
+        return listResult(shape(hw.simplified, forms), meta);
       }
 
       // 2. Try traditional match
@@ -39,15 +41,16 @@ export function register(server: McpServer, db: D1Database): void {
       if (tradIds.length > 0) {
         const hws = await headwordsByIds(db, tradIds);
         const forms = await formsByHeadwordIds(db, tradIds);
-        return jsonResult({
-          results: hws.flatMap((h) => {
+        return listResult(
+          hws.flatMap((h) => {
             const hwForms = forms.filter((f) => f.headword_id === h.id);
             return shape(h.simplified, hwForms);
           }),
-        });
+          meta,
+        );
       }
 
-      return emptyResult();
+      return listResult([], meta);
     },
   );
 }

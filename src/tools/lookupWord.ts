@@ -9,11 +9,12 @@ import {
   headwordsByIds,
 } from "../db.js";
 import { normalize } from "../pinyin.js";
-import { emptyResult, jsonResult } from "../response.js";
+import { listResult } from "../response.js";
 import { shapeWord } from "../shape.js";
+import type { ToolContext } from "./shared/context.js";
 import { loadWords } from "./shared/words.js";
 
-export function register(server: McpServer, db: D1Database): void {
+export function register(server: McpServer, { db, meta }: ToolContext): void {
   server.registerTool(
     "hsk_lookup",
     {
@@ -37,21 +38,21 @@ export function register(server: McpServer, db: D1Database): void {
       const hw = await headwordBySimplified(db, word);
       if (hw) {
         const forms = await formsByHeadwordId(db, hw.id);
-        return jsonResult({ results: [shapeWord(hw, forms)] });
+        return listResult([shapeWord(hw, forms)], meta);
       }
 
       // 2. Traditional match
       const tradIds = await headwordIdsByTraditional(db, word);
-      if (tradIds.length > 0) return jsonResult({ results: await wordsByIds(db, tradIds) });
+      if (tradIds.length > 0) return listResult(await wordsByIds(db, tradIds), meta);
 
       // 3. Pinyin match (normalized concat form)
       const norm = normalize(word);
       if (norm.length > 0) {
         const pyIds = await headwordIdsByPinyinConcat(db, norm);
-        if (pyIds.length > 0) return jsonResult({ results: await wordsByIds(db, pyIds) });
+        if (pyIds.length > 0) return listResult(await wordsByIds(db, pyIds), meta);
       }
 
-      return emptyResult();
+      return listResult([], meta);
     },
   );
 }

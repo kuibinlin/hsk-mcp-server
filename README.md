@@ -311,6 +311,8 @@ src/
   index.ts              # Request router (healthz, well-known, MCP)
   mcp.ts                # MCP server setup + tool/resource/prompt registration + server instructions
   types.ts              # Env interface (D1, rate limit, secrets)
+  serverInfo.ts         # Server name and version (version read from package.json)
+  datasetInfo.ts        # Dataset size quoted to clients, checked by verify-dataset
   annotations.ts        # Tool annotation constants (readOnlyHint, etc.)
   cursor.ts             # HMAC-signed pagination cursors
   db.ts                 # Typed D1 query helpers
@@ -320,10 +322,10 @@ src/
   pos.ts                # POS tag code-to-label mapping
   middleware/
     cors.ts             # CORS headers
-    errorWrap.ts        # D1 error -> JSON-RPC -32603
+    errorWrap.ts        # Last-resort handler: unexpected error -> JSON-RPC -32603
     rateLimit.ts        # Per-IP rate limiting (30/min via Workers Rate Limiting binding)
   tools/                # 13 tool handlers (one file each)
-    shared/             # Used by several tools: pagination, input schemas, result builders
+    shared/             # Used by several tools: context, pagination, input schemas, result builders
   resources/            # MCP resources (meta, level lists)
 database/
   schema.sql            # D1 DDL (tables, indexes, FTS5)

@@ -5,6 +5,6 @@
     "types": ["node"],
     "lib": ["ES2024"]
   },
-  "include": ["scripts/**/*.ts", "src/schemas/**/*.ts", "src/pinyin.ts"],
+  "include": ["scripts/**/*.ts", "src/schemas/**/*.ts", "src/pinyin.ts", "src/datasetInfo.ts"],
   "exclude": ["node_modules", ".wrangler", "dist"]
 }

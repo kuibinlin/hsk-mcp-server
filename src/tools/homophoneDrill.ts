@@ -3,11 +3,14 @@ import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import { formsByPinyinPlain, searchPinyin } from "../db.js";
 import { normalize } from "../pinyin.js";
+import type { ToolContext } from "./shared/context.js";
 import { paginate } from "./shared/pagination.js";
 import { CursorSchema } from "./shared/schemas.js";
 import { loadFormMatches } from "./shared/words.js";
 
-export function register(server: McpServer, db: D1Database, secret: string): void {
+export function register(server: McpServer, ctx: ToolContext): void {
+  const { db } = ctx;
+
   server.registerTool(
     "hsk_homophones",
     {
@@ -31,7 +34,7 @@ export function register(server: McpServer, db: D1Database, secret: string): voi
 
       return paginate({
         cursor,
-        secret,
+        ctx,
         scope: { pinyin: normalized },
         // The trigram search needs at least 3 characters, so shorter queries
         // match on pinyin_plain instead.

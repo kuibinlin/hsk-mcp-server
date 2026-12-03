@@ -2,10 +2,11 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import { headwordsBySimplifiedList } from "../db.js";
-import { jsonResult } from "../response.js";
+import { listResult } from "../response.js";
+import type { ToolContext } from "./shared/context.js";
 import { loadWords } from "./shared/words.js";
 
-export function register(server: McpServer, db: D1Database): void {
+export function register(server: McpServer, { db, meta }: ToolContext): void {
   server.registerTool(
     "hsk_compare",
     {
@@ -33,7 +34,7 @@ export function register(server: McpServer, db: D1Database): void {
         return word ? { ...word, found: true as const } : { simplified, found: false as const };
       });
 
-      return jsonResult({ comparisons: results });
+      return listResult(results, meta);
     },
   );
 }

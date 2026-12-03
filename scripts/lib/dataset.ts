@@ -4,6 +4,7 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { FORM_COUNT, HEADWORD_COUNT } from "../../src/datasetInfo.js";
 import { type RawHskDataset, RawHskDatasetSchema } from "../../src/schemas/rawHsk.js";
 
 // Paths are resolved from this file's location, not the current directory,
@@ -45,6 +46,8 @@ export async function loadDataset(): Promise<{ raw: Buffer; dataset: RawHskDatas
 // ── Dataset checks ───────────────────────────────────────────────────
 // The expected values below describe the exact complete.json this project
 // was built for. If the dataset is updated on purpose, update them here.
+// The headword and form counts live in src/datasetInfo.ts, because the
+// server quotes them to clients.
 
 /** One invariant: what was measured, and the value it must equal. */
 export type Check = {
@@ -98,8 +101,8 @@ export function runChecks(raw: Buffer, dataset: RawHskDataset): Check[] {
       actual: createHash("sha256").update(raw).digest("hex"),
       expected: "8568093e1bb55c990a43615be4bd49cdf0f581e127fa580bb8d9c057502c98b4",
     },
-    { label: "headwords", actual: dataset.length, expected: 11_470 },
-    { label: "forms", actual: forms, expected: 12_623 },
+    { label: "headwords", actual: dataset.length, expected: HEADWORD_COUNT },
+    { label: "forms", actual: forms, expected: FORM_COUNT },
     { label: "multi-form headwords", actual: multiFormHeadwords, expected: 879 },
     {
       label: "polyphones",

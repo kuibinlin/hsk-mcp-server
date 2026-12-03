@@ -1,5 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { countForms, countHeadwords } from "../db.js";
+import { TOOL_COUNT } from "../tools/index.js";
 import type { Env } from "../types.js";
 
 export function registerMeta(server: McpServer, db: D1Database, env: Env): void {
@@ -12,7 +13,7 @@ export function registerMeta(server: McpServer, db: D1Database, env: Env): void 
 
       const data = {
         dataset_version: env.DATASET_VERSION,
-        tool_count: 13,
+        tool_count: TOOL_COUNT,
         headword_count: headwordCount,
         form_count: formCount,
       };

@@ -1,13 +1,9 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { PAGE_SIZE } from "../../src/cursor.js";
-import { setDatasetVersion, type ToolResult } from "../../src/response.js";
+import type { ToolResult } from "../../src/response.js";
 import { paginate } from "../../src/tools/shared/pagination.js";
 
-const SECRET = "test-secret-key";
-
-beforeEach(() => {
-  setDatasetVersion("abc123");
-});
+const CTX = { cursorSecret: "test-secret-key", meta: { dataset_version: "abc123" } };
 
 /** A list of `total` numbered rows that records each fetch it receives. */
 function fakeList(total: number) {
@@ -24,7 +20,7 @@ function page(list: ReturnType<typeof fakeList>, scope: Record<string, string | 
   return (cursor?: string) =>
     paginate({
       cursor,
-      secret: SECRET,
+      ctx: CTX,
       scope,
       fetchRows: list.fetchRows,
       toItems: (rows) => rows.map((n) => ({ n })),
@@ -75,6 +71,12 @@ describe("paginate", () => {
     expect(body.next_cursor).toBeNull();
   });
 
+  it("attaches the response meta from the context", async () => {
+    const result = await page(fakeList(3), { level: 1 })();
+
+    expect(JSON.parse(result.content[0]?.text ?? "")._meta).toEqual({ dataset_version: "abc123" });
+  });
+
   it("returns an empty page for an empty list", async () => {
     const body = parse(await page(fakeList(0), { level: 1 })());
 
@@ -84,7 +86,7 @@ describe("paginate", () => {
   it("accepts an async toItems", async () => {
     const result = await paginate({
       cursor: undefined,
-      secret: SECRET,
+      ctx: CTX,
       scope: { level: 1 },
       fetchRows: fakeList(3).fetchRows,
       toItems: async (rows) => rows.map((n) => n * 10),

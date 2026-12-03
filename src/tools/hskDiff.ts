@@ -3,9 +3,10 @@ import { READONLY } from "../annotations.js";
 import { formsByLevel, headwordsByLevel } from "../db.js";
 import { jsonResult } from "../response.js";
 import { groupFormsByHeadword, shapeWordBrief } from "../shape.js";
+import type { ToolContext } from "./shared/context.js";
 import { HskLevelSchema, HskSchemeSchema } from "./shared/schemas.js";
 
-export function register(server: McpServer, db: D1Database): void {
+export function register(server: McpServer, { db, meta }: ToolContext): void {
   server.registerTool(
     "hsk_diff",
     {
@@ -48,14 +49,18 @@ export function register(server: McpServer, db: D1Database): void {
       const brief = (hws: typeof hwsA) =>
         hws.map((h) => shapeWordBrief(h, grouped.get(h.id) ?? []));
 
-      return jsonResult({
-        label_a: `${scheme_a}-${level_a}`,
-        label_b: `${scheme_b}-${level_b}`,
-        only_a: brief(onlyA),
-        only_b: brief(onlyB),
-        both: brief(both),
-        counts: { only_a: onlyA.length, only_b: onlyB.length, both: both.length },
-      });
+      // A report, not a list, so it keeps its own shape.
+      return jsonResult(
+        {
+          label_a: `${scheme_a}-${level_a}`,
+          label_b: `${scheme_b}-${level_b}`,
+          only_a: brief(onlyA),
+          only_b: brief(onlyB),
+          both: brief(both),
+          counts: { only_a: onlyA.length, only_b: onlyB.length, both: both.length },
+        },
+        meta,
+      );
     },
   );
 }
