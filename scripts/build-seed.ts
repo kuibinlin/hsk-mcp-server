@@ -1,7 +1,10 @@
 // Builds database/seed.sql from complete.json.
 //
-// Run from the repo root with `pnpm build-seed`. The output is git-ignored;
-// load it into D1 after database/schema.sql (see the README).
+// Run with `pnpm build-seed`. The output is git-ignored; load it into D1
+// after database/schema.sql (see the README).
+//
+// The script first runs the same checks as `pnpm verify-dataset`, and stops
+// without writing anything if complete.json is not the expected dataset.
 //
 // Each dataset entry becomes one `headwords` row. Each of its pronunciations
 // becomes one `forms` row, plus one row in each of the three search tables.
@@ -10,9 +13,16 @@ import { stat, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { stripTones, toConcat } from "../src/pinyin.js";
 import type { RawForm, RawHskDataset, RawHskEntry } from "../src/schemas/rawHsk.js";
-import { FREQUENCY_SENTINEL_THRESHOLD, formKey, loadDataset } from "./lib/dataset.js";
+import {
+  FREQUENCY_SENTINEL_THRESHOLD,
+  formKey,
+  loadDataset,
+  passed,
+  REPO_ROOT,
+  runChecks,
+} from "./lib/dataset.js";
 
-const OUTPUT_PATH = resolve(process.cwd(), "database/seed.sql");
+const OUTPUT_PATH = resolve(REPO_ROOT, "database/seed.sql");
 
 // ── SQL helpers ──────────────────────────────────────────────────────
 
@@ -203,8 +213,23 @@ function renderSeedFile(statements: SeedStatements): string {
 
 // ── Entry point ──────────────────────────────────────────────────────
 
+/** Stop with an error if complete.json is not the dataset this project expects. */
+function assertExpectedDataset(raw: Buffer, dataset: RawHskDataset): void {
+  const failures = runChecks(raw, dataset).filter((check) => !passed(check));
+  if (failures.length === 0) return;
+
+  console.error("complete.json is not the expected dataset. No seed file was written.");
+  for (const { label, actual, expected } of failures) {
+    console.error(`  - ${label}: got ${actual}, expected ${expected}`);
+  }
+  console.error("Run `pnpm verify-dataset` for the full report.");
+  process.exit(1);
+}
+
 async function main(): Promise<void> {
-  const { dataset } = await loadDataset();
+  const { raw, dataset } = await loadDataset();
+  assertExpectedDataset(raw, dataset);
+
   const ranks = buildFrequencyRanks(dataset);
   const statements = buildStatements(dataset, ranks);
   await writeFile(OUTPUT_PATH, renderSeedFile(statements), "utf8");

@@ -1,12 +1,15 @@
 // Shared by build-seed.ts and verify-dataset.ts, so both scripts read the
-// dataset and derive form keys in exactly the same way.
+// dataset, derive form keys and check the dataset in exactly the same way.
 
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { type RawHskDataset, RawHskDatasetSchema } from "../../src/schemas/rawHsk.js";
 
-export const DATASET_PATH = resolve(process.cwd(), "complete.json");
+// Paths are resolved from this file's location, not the current directory,
+// so the scripts work no matter where they are run from.
+export const REPO_ROOT = resolve(import.meta.dirname, "../..");
+export const DATASET_PATH = resolve(REPO_ROOT, "complete.json");
 
 /**
  * Words with a frequency at or above this get no frequency rank and are
@@ -37,4 +40,82 @@ export async function loadDataset(): Promise<{ raw: Buffer; dataset: RawHskDatas
   const raw = await readFile(DATASET_PATH);
   const dataset = RawHskDatasetSchema.parse(JSON.parse(raw.toString("utf8")));
   return { raw, dataset };
+}
+
+// ── Dataset checks ───────────────────────────────────────────────────
+// The expected values below describe the exact complete.json this project
+// was built for. If the dataset is updated on purpose, update them here.
+
+/** One invariant: what was measured, and the value it must equal. */
+export type Check = {
+  label: string;
+  actual: string | number;
+  expected: string | number;
+  /** How the value is defined, where the label alone is not enough. */
+  note?: string;
+};
+
+export function passed(check: Check): boolean {
+  return check.actual === check.expected;
+}
+
+/**
+ * Measure the dataset and pair each measurement with its expected value.
+ * This list is the only place a check is defined: to add one, add a line here.
+ */
+export function runChecks(raw: Buffer, dataset: RawHskDataset): Check[] {
+  const radicals = new Set<string>();
+  const posTags = new Set<string>();
+  const formKeys = new Set<string>();
+  let forms = 0;
+  let multiFormHeadwords = 0;
+  let polyphones = 0;
+  let frequencySentinels = 0;
+  let maxFormsPerHeadword = 0;
+  let formKeyCollisions = 0;
+
+  for (const entry of dataset) {
+    radicals.add(entry.radical);
+    for (const tag of entry.pos) posTags.add(tag);
+    if (entry.frequency >= FREQUENCY_SENTINEL_THRESHOLD) frequencySentinels++;
+    if (entry.forms.length > maxFormsPerHeadword) maxFormsPerHeadword = entry.forms.length;
+    if (entry.forms.length > 1) multiFormHeadwords++;
+
+    const distinctPinyin = new Set(entry.forms.map((f) => f.transcriptions.pinyin));
+    if (distinctPinyin.size > 1) polyphones++;
+
+    for (const form of entry.forms) {
+      forms++;
+      const key = formKey(entry.simplified, form.traditional, form.transcriptions.pinyin);
+      if (formKeys.has(key)) formKeyCollisions++;
+      formKeys.add(key);
+    }
+  }
+
+  return [
+    {
+      label: "file sha256",
+      actual: createHash("sha256").update(raw).digest("hex"),
+      expected: "8568093e1bb55c990a43615be4bd49cdf0f581e127fa580bb8d9c057502c98b4",
+    },
+    { label: "headwords", actual: dataset.length, expected: 11_470 },
+    { label: "forms", actual: forms, expected: 12_623 },
+    { label: "multi-form headwords", actual: multiFormHeadwords, expected: 879 },
+    {
+      label: "polyphones",
+      actual: polyphones,
+      expected: 622,
+      note: "distinct raw pinyin within a headword",
+    },
+    {
+      label: "frequency sentinels",
+      actual: frequencySentinels,
+      expected: 105,
+      note: `frequency >= ${FREQUENCY_SENTINEL_THRESHOLD.toLocaleString()}`,
+    },
+    { label: "radicals", actual: radicals.size, expected: 238 },
+    { label: "POS tags", actual: posTags.size, expected: 36 },
+    { label: "max forms per headword", actual: maxFormsPerHeadword, expected: 8 },
+    { label: "form_key collisions", actual: formKeyCollisions, expected: 0 },
+  ];
 }
