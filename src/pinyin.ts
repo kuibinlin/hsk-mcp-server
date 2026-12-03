@@ -1,3 +1,12 @@
+// Pinyin in the forms the server compares and stores.
+//
+//   as written   "Lu:è duó"   what the dataset and users type, in any style
+//   plain        "lve duo"    toPlain(): letters and spaces only
+//   key          "lveduo"     normalize(): letters only, used for matching
+//
+// The seed script and the tools both call these functions, so the stored
+// form of a word and the form a query is turned into are always the same.
+
 const TONE_MAP: Record<string, string> = {
   ā: "a",
   á: "a",
@@ -51,6 +60,7 @@ const TONE_MAP: Record<string, string> = {
   Ü: "v",
 };
 
+/** Replace tone-marked vowels with plain ones (ü becomes v) and lower-case the rest. */
 export function stripTones(input: string): string {
   let out = "";
   for (const ch of input) {
@@ -60,14 +70,26 @@ export function stripTones(input: string): string {
   return out;
 }
 
-export function toConcat(input: string): string {
-  return stripTones(input).replace(/\s+/g, "");
+/**
+ * Plain pinyin: lower-case letters a-z with single spaces between syllables.
+ *
+ * Tone marks, tone numbers and punctuation are removed, and ü is written v
+ * however it was typed (ü, u: or v). Examples:
+ *   "Nǐ hǎo" -> "ni hao"    "lu:è" -> "lve"    "yīhuǐr5" -> "yihuir"
+ */
+export function toPlain(input: string): string {
+  return stripTones(input)
+    .replace(/u:/g, "v")
+    .replace(/[^a-z\s]/g, "")
+    .trim()
+    .replace(/\s+/g, " ");
 }
 
+/**
+ * The key used to match pinyin: plain pinyin with the spaces removed.
+ * "Nǐ hǎo", "ni3 hao3", "ni-hao" and "nihao" all give "nihao".
+ * Text with no pinyin letters in it (such as Chinese characters) gives "".
+ */
 export function normalize(input: string): string {
-  let s = stripTones(input.trim());
-  s = s.replace(/u:/g, "v");
-  s = s.replace(/[1-5]/g, "");
-  s = s.replace(/[\s'\u2019-]/g, "");
-  return s;
+  return toPlain(input).replace(/\s/g, "");
 }

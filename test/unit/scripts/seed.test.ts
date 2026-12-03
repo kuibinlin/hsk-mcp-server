@@ -156,6 +156,17 @@ describe("buildStatements", () => {
     expect(statements.forms[0]).toContain("'好好'");
   });
 
+  it("stores pinyin in the form the tools search for", () => {
+    // The dataset writes ü as "u:" in a few words. (..., pinyin, pinyin_plain, pinyin_concat, ...)
+    const entry = makeEntry({ simplified: "掠夺" });
+    const form = entry.forms[0] as RawHskEntry["forms"][number];
+    form.transcriptions.pinyin = "lu:è duó";
+    const { forms, pinyinFts } = buildStatements([entry], [1]);
+
+    expect(forms[0]).toContain("'lu:è duó', 'lve duo', 'lveduo'");
+    expect(pinyinFts[0]).toContain("'lveduo'");
+  });
+
   it("stores a null level for a scheme the word is not in", () => {
     // 阿姨 is tagged new-4 only: (..., new_level, old_level)
     expect(statements.headwords[1]).toMatch(/, 4, NULL\);$/);

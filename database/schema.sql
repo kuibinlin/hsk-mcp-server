@@ -64,9 +64,11 @@ CREATE INDEX idx_headwords_old_level  ON headwords(old_level);
 --   form_index        Position of this form within its headword, from 0.
 --   form_key          Stable 12-character id for the form (see header).
 --   pinyin            With tone marks, as shown to users, e.g. ā yí.
---   pinyin_plain      Tones removed, lower case, spaces kept, e.g. a yi.
+--   pinyin_plain      Letters a-z and spaces only: tones and tone numbers
+--                     removed, ü written v, e.g. a yi (see src/pinyin.ts).
 --   pinyin_concat     pinyin_plain without spaces, e.g. ayi. Used for
---                     pinyin lookup and copied into pinyin_fts.
+--                     pinyin lookup and copied into pinyin_fts. A query is
+--                     put through the same function before it is compared.
 --   numeric, wadegiles, bopomofo, romatzyh
 --                     The same pronunciation in other transcription systems.
 --   meanings_json     JSON array of English meanings, returned in responses.
@@ -95,9 +97,10 @@ CREATE TABLE forms (
   hanzi_concat     TEXT    NOT NULL
 );
 
-CREATE INDEX idx_forms_headword     ON forms(headword_id);
-CREATE INDEX idx_forms_traditional  ON forms(traditional);
-CREATE INDEX idx_forms_pinyin_plain ON forms(pinyin_plain);
+CREATE INDEX idx_forms_headword      ON forms(headword_id);
+CREATE INDEX idx_forms_traditional   ON forms(traditional);
+CREATE INDEX idx_forms_pinyin_plain  ON forms(pinyin_plain);
+CREATE INDEX idx_forms_pinyin_concat ON forms(pinyin_concat);
 
 -- ── Full-text search tables (FTS5) ───────────────────────────────────
 -- Each one holds its own copy of a single text column from forms, indexed

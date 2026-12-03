@@ -64,6 +64,26 @@ describe("hsk_search_meaning", () => {
     expect(await search("zzzqq")).toMatchObject({ results: [], next_cursor: null });
   });
 
+  it.each([
+    "don't",
+    "one's",
+    "well-known",
+    "eat, drink",
+    "what?",
+  ])("searches for %j, punctuation included", async (query) => {
+    const { results } = await search(query);
+
+    expect(results.length).toBeGreaterThan(0);
+  });
+
+  it("finds the same words with or without surrounding punctuation", async () => {
+    expect((await search("(recommend)!")).results).toEqual((await search("recommend")).results);
+  });
+
+  it.each(["", "   ", "?!"])("returns an empty page for %j", async (query) => {
+    expect(await search(query)).toMatchObject({ results: [], next_cursor: null });
+  });
+
   it("rejects a cursor issued for a different query", async () => {
     const { next_cursor } = await search("person");
 
@@ -159,6 +179,26 @@ describe("hsk_homophones", () => {
     const second = await homophones("shì", next_cursor ?? undefined);
 
     expect(second.results).toHaveLength(20);
+  });
+
+  it.each(["shi.", "shi,", "(shi)", "shi?"])("ignores the punctuation in %j", async (pinyin) => {
+    expect((await homophones(pinyin)).results).toEqual((await homophones("shi")).results);
+  });
+
+  it("reads syllables separated by punctuation as one word", async () => {
+    const { results } = await homophones("xie,xie");
+
+    expect(results.map((r) => r.simplified)).toContain("谢谢");
+  });
+
+  it.each(["lüè", "lve", "lu:e4"])("finds 略 by pinyin written as %s", async (pinyin) => {
+    const { results } = await homophones(pinyin);
+
+    expect(results.map((r) => r.simplified)).toContain("略");
+  });
+
+  it.each(["", ",", "好"])("returns an empty page for %j, which has no pinyin", async (pinyin) => {
+    expect(await homophones(pinyin)).toMatchObject({ results: [], next_cursor: null });
   });
 
   it("matches a short query as a whole syllable", async () => {

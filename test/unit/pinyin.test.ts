@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalize, stripTones, toConcat } from "../../src/pinyin.js";
+import { normalize, stripTones, toPlain } from "../../src/pinyin.js";
 
 describe("stripTones", () => {
   it("returns empty for empty input", () => {
@@ -44,25 +44,38 @@ describe("stripTones", () => {
   });
 });
 
-describe("toConcat", () => {
-  it("removes spaces between syllables", () => {
-    expect(toConcat("Ā lā bó yǔ")).toBe("alaboyu");
+describe("toPlain", () => {
+  it("removes tone marks and capitals, and keeps the spaces", () => {
+    expect(toPlain("Ā lā bó yǔ")).toBe("a la bo yu");
   });
 
   it("returns empty for empty input", () => {
-    expect(toConcat("")).toBe("");
+    expect(toPlain("")).toBe("");
   });
 
-  it("collapses tabs and newlines", () => {
-    expect(toConcat("ni\thao\n")).toBe("nihao");
+  it("writes one space between syllables, and none around them", () => {
+    expect(toPlain("  ni\thao \n")).toBe("ni hao");
   });
 
-  it("leaves an already-concatenated form unchanged", () => {
-    expect(toConcat("nihao")).toBe("nihao");
+  it("removes tone numbers", () => {
+    expect(toPlain("ni3 hao3")).toBe("ni hao");
   });
 
-  it("handles a long multisyllable proper noun", () => {
-    expect(toConcat("Běi jīng dà xué")).toBe("beijingdaxue");
+  it.each(["lüè", "lu:è", "LU:E4", "lve"])("writes ü as v when it is typed as %s", (input) => {
+    expect(toPlain(input)).toBe("lve");
+  });
+
+  it("removes the dataset's neutral-tone markers", () => {
+    expect(toPlain("yīhuǐr5")).toBe("yihuir");
+    expect(toPlain("guī ˙nu:")).toBe("gui nv");
+  });
+
+  it("removes punctuation", () => {
+    expect(toPlain("xī'ān, nǐ hǎo!")).toBe("xian ni hao");
+  });
+
+  it("leaves plain pinyin unchanged", () => {
+    expect(toPlain("ni hao")).toBe("ni hao");
   });
 });
 
@@ -124,26 +137,42 @@ describe("normalize", () => {
   });
 });
 
-// The seed stores toConcat(pinyin) for every form, and a pinyin lookup
-// compares that with normalize(query). A word is only findable by pinyin if
-// the two agree.
-describe("stored form (toConcat) and query form (normalize)", () => {
-  it("agree on ordinary tone-marked pinyin", () => {
-    expect(toConcat("Ā lā bó yǔ")).toBe(normalize("Ā lā bó yǔ"));
+describe("normalize: anything that is not a pinyin letter", () => {
+  it.each([
+    "ni,hao",
+    "ni.hao",
+    "ni hao?",
+    "(ni) hao",
+    '"nihao"',
+    "ni*hao",
+  ])("removes the punctuation in %j", (input) => {
+    expect(normalize(input)).toBe("nihao");
   });
 
-  it("agree on a tone-marked ü", () => {
-    expect(toConcat("nǚ")).toBe(normalize("nü"));
+  it("removes the dataset's neutral-tone markers", () => {
+    expect(normalize("guī ˙nu:")).toBe("guinv");
+    expect(normalize("bù yīhuǐr5")).toBe("buyihuir");
   });
 
-  // Known bugs: the dataset writes some pinyin in ways toConcat keeps but
-  // normalize removes, so those words cannot be found by pinyin. Remove
-  // `.fails` once the seed stores the normalized form.
-  it.fails("known bug: agree on the dataset's u: spelling of ü (略 = lu:è)", () => {
-    expect(toConcat("lu:è")).toBe(normalize("lüè"));
+  it("gives an empty key for text with no pinyin in it", () => {
+    expect(normalize("好")).toBe("");
+    expect(normalize("?!")).toBe("");
   });
+});
 
-  it.fails("known bug: agree on a trailing neutral-tone digit (一会儿 = yīhuǐr5)", () => {
-    expect(toConcat("yīhuǐr5")).toBe(normalize("yīhuǐr"));
+// The seed stores normalize(pinyin) for every form, and a pinyin lookup puts
+// the query through the same function. A word can be found by pinyin as long
+// as every way of typing it gives the key that was stored for it.
+describe("normalize: one key per word, however it is typed", () => {
+  it.each([
+    ["nǐ hǎo", ["ni hao", "ni3 hao3", "Nǐ Hǎo", "nihao", "ni-hao"]],
+    ["lu:è", ["lüè", "lüe4", "lve", "lu:e4", "LVE"]],
+    ["nǚ", ["nü", "nv", "nu:", "nv3"]],
+    ["yīhuǐr5", ["yīhuǐr", "yi1hui3r", "yihuir"]],
+    ["xī'ān", ["xi'an", "xi an", "xian"]],
+  ])("the dataset's %s matches every usual spelling", (stored, typed) => {
+    for (const query of typed) {
+      expect(normalize(query), query).toBe(normalize(stored));
+    }
   });
 });

@@ -143,7 +143,10 @@ export async function headwordIdsByPinyinConcat(
 
 // ── Filtered headword queries ────────────────────────────────────────
 
-const FREQ_ORDER = "frequency_rank IS NULL, frequency_rank";
+// Most common first, words without a rank last. Words without a rank all tie,
+// so id settles the order: without it, a word could repeat or go missing
+// between two pages.
+const FREQ_ORDER = "frequency_rank IS NULL, frequency_rank, id";
 
 export async function headwordsByRadical(
   db: D1Database,
@@ -183,7 +186,7 @@ export async function formsByLevel(
       `SELECT f.* FROM forms f
        JOIN headwords h ON h.id = f.headword_id
        WHERE h.${col} = ?
-       ORDER BY h.frequency_rank IS NULL, h.frequency_rank, f.form_index`,
+       ORDER BY h.frequency_rank IS NULL, h.frequency_rank, h.id, f.form_index`,
     )
     .bind(level)
     .all<FormRow>();
@@ -219,14 +222,16 @@ export async function suggestWords(
     return headwordsByLevelPaged(db, scheme, level, limit, offset);
   }
 
+  // The list is passed as one JSON array and unpacked by json_each, because
+  // a learner can know far more words than D1's 100 bound parameters allow.
   const col = levelColumn(scheme);
-  const ph = excludeSimplified.map(() => "?").join(",");
   const { results } = await db
     .prepare(
-      `SELECT * FROM headwords WHERE ${col} = ? AND simplified NOT IN (${ph})
+      `SELECT * FROM headwords
+       WHERE ${col} = ? AND simplified NOT IN (SELECT value FROM json_each(?))
        ORDER BY ${FREQ_ORDER} LIMIT ? OFFSET ?`,
     )
-    .bind(level, ...excludeSimplified, limit, offset)
+    .bind(level, JSON.stringify(excludeSimplified), limit, offset)
     .all<HeadwordRow>();
   return results;
 }
@@ -250,7 +255,7 @@ export async function formsByPinyinPlain(
        OR pinyin_plain LIKE ? || ' %'
        OR pinyin_plain LIKE '% ' || ?
        OR pinyin_plain LIKE '% ' || ? || ' %'
-       ORDER BY headword_id LIMIT ? OFFSET ?`,
+       ORDER BY headword_id, form_index LIMIT ? OFFSET ?`,
     )
     .bind(pinyinPlain, pinyinPlain, pinyinPlain, pinyinPlain, limit, offset)
     .all<FormRow>();
@@ -299,7 +304,7 @@ export async function polyphoneHeadwords(
          GROUP BY headword_id
          HAVING COUNT(DISTINCT pinyin) > 1
        )
-       ORDER BY ${FREQ_ORDER.replace(/frequency_rank/g, "h.frequency_rank")}
+       ORDER BY ${FREQ_ORDER}
        LIMIT ? OFFSET ?`,
     )
     .bind(limit, offset)
@@ -309,41 +314,71 @@ export async function polyphoneHeadwords(
 
 // ── FTS searches ─────────────────────────────────────────────────────
 // Return matched form rows; caller fetches headwords via headwordsByIds.
+//
+// FTS5 reads the text after MATCH as a query language, in which characters
+// such as ' - , . ? are operators or syntax errors. User text is therefore
+// never passed as it is: it is wrapped in double quotes first, which makes
+// FTS5 treat it as plain words to find.
 
+/** Quote text for FTS5, so it is read as words to find and never as syntax. */
+function ftsPhrase(text: string): string {
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
+/**
+ * An FTS5 query that requires every word of the text, in any order.
+ * A word with punctuation inside it (well-known, don't) matches its parts
+ * next to each other. Returns null when the text has nothing to search for.
+ */
+function ftsAllWords(text: string): string | null {
+  const words = text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word));
+  return words.length > 0 ? words.map(ftsPhrase).join(" ") : null;
+}
+
+/** Forms whose English meanings contain every word of the query, best match first. */
 export async function searchGloss(
   db: D1Database,
   query: string,
   limit: number,
   offset: number,
 ): Promise<FormRow[]> {
+  const match = ftsAllWords(query);
+  if (match === null) return [];
+
   const { results } = await db
     .prepare(
       `SELECT f.* FROM gloss_fts g
        JOIN forms f ON f.id = g.rowid
        WHERE g.gloss_en MATCH ?
-       ORDER BY g.rank
+       ORDER BY g.rank, f.id
        LIMIT ? OFFSET ?`,
     )
-    .bind(query, limit, offset)
+    .bind(match, limit, offset)
     .all<FormRow>();
   return results;
 }
 
+/**
+ * Forms whose pinyin_concat contains the text. The trigram index cannot
+ * match fewer than three characters, so a shorter text finds nothing.
+ */
 export async function searchPinyin(
   db: D1Database,
-  query: string,
+  pinyinConcat: string,
   limit: number,
   offset: number,
 ): Promise<FormRow[]> {
+  if (pinyinConcat.length < 3) return [];
+
   const { results } = await db
     .prepare(
       `SELECT f.* FROM pinyin_fts p
        JOIN forms f ON f.id = p.rowid
        WHERE p.pinyin_concat MATCH ?
-       ORDER BY p.rank
+       ORDER BY p.rank, f.id
        LIMIT ? OFFSET ?`,
     )
-    .bind(query, limit, offset)
+    .bind(ftsPhrase(pinyinConcat), limit, offset)
     .all<FormRow>();
   return results;
 }

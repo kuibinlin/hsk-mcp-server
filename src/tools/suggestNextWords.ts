@@ -1,6 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
+import { HEADWORD_COUNT } from "../datasetInfo.js";
 import { suggestWords } from "../db.js";
 import type { ToolContext } from "./shared/context.js";
 import { paginate } from "./shared/pagination.js";
@@ -24,6 +25,8 @@ export function register(server: McpServer, ctx: ToolContext): void {
         scheme: HskSchemeSchema,
         known: z
           .array(z.string())
+          // Nobody can know more words than the dataset holds.
+          .max(HEADWORD_COUNT)
           .default([])
           .describe(
             "Simplified Chinese words the learner already knows. Example: ['你好', '谢谢', '外卖'].",
@@ -33,8 +36,9 @@ export function register(server: McpServer, ctx: ToolContext): void {
       annotations: READONLY,
     },
     ({ level, scheme, known, cursor }) => {
-      // Sort the known list so the same words in a different order share a cursor.
-      const sortedKnown = [...known].sort();
+      // Sort and de-duplicate the known list, so the same words in a
+      // different order (or repeated) share a cursor.
+      const sortedKnown = [...new Set(known)].sort();
 
       return paginate({
         cursor,

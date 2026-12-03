@@ -4,17 +4,12 @@ import {
   decodeCursor,
   encodeCursor,
   fingerprint,
-  MAX_OFFSET,
   resolveOffset,
 } from "../../src/cursor.js";
 
 const SECRET = "test-secret-key";
 
-async function mustEncode(offset: number, fp: string): Promise<string> {
-  const token = await encodeCursor(offset, fp, SECRET);
-  expect(token).toBeTypeOf("string");
-  return token as string;
-}
+const mustEncode = (offset: number, fp: string) => encodeCursor(offset, fp, SECRET);
 
 describe("fingerprint", () => {
   it("sorts keys and joins as key=value pairs", () => {
@@ -45,26 +40,26 @@ describe("encodeCursor / decodeCursor round-trip", () => {
     expect(await decodeCursor(token, fp, SECRET)).toBe(40);
   });
 
-  it("works at MAX_OFFSET boundary", async () => {
-    const fp = fingerprint({ q: "test" });
-    const token = await mustEncode(MAX_OFFSET, fp);
-    expect(await decodeCursor(token, fp, SECRET)).toBe(MAX_OFFSET);
+  it("works far into a long list", async () => {
+    const fp = fingerprint({ level: 7 });
+    const token = await mustEncode(5600, fp);
+    expect(await decodeCursor(token, fp, SECRET)).toBe(5600);
+  });
+
+  it("stays the same length however long the fingerprint is", async () => {
+    const short = await mustEncode(20, fingerprint({ known: "好" }));
+    const long = await mustEncode(20, fingerprint({ known: "好,".repeat(5000) }));
+    expect(long).toHaveLength(short.length);
   });
 });
 
-describe("encodeCursor bounds", () => {
+describe("encodeCursor offsets", () => {
   const fp = fingerprint({ q: "test" });
 
-  it("returns null when offset exceeds MAX_OFFSET", async () => {
-    expect(await encodeCursor(MAX_OFFSET + 1, fp, SECRET)).toBeNull();
-  });
-
-  it("returns null for zero offset", async () => {
-    expect(await encodeCursor(0, fp, SECRET)).toBeNull();
-  });
-
-  it("returns null for negative offset", async () => {
-    expect(await encodeCursor(-1, fp, SECRET)).toBeNull();
+  // A cursor points at a later page, so these offsets can only come from a
+  // mistake in the calling code.
+  it.each([0, -1, 1.5, Number.NaN])("refuses to encode offset %s", async (offset) => {
+    await expect(encodeCursor(offset, fp, SECRET)).rejects.toThrow(RangeError);
   });
 });
 
@@ -100,12 +95,12 @@ describe("decodeCursor validation", () => {
     await expect(decodeCursor("", fp, SECRET)).rejects.toThrow("malformed");
   });
 
-  // Known bug: a token that is not valid base64 escapes as a raw
-  // InvalidCharacterError instead of a CursorError, so the client sees an
-  // unhelpful message. Remove `.fails` once cursor.ts handles it.
-  it.fails("known bug: rejects a badly encoded token with a CursorError", async () => {
+  it("rejects a token that is not valid base64", async () => {
     const fp = fingerprint({ q: "test" });
-    await expect(decodeCursor("not base64!.sig", fp, SECRET)).rejects.toThrow(CursorError);
+    const decoding = decodeCursor("not base64!.sig", fp, SECRET);
+
+    await expect(decoding).rejects.toThrow(CursorError);
+    await expect(decoding).rejects.toThrow("malformed");
   });
 });
 
@@ -133,6 +128,13 @@ describe("resolveOffset", () => {
     const token = await mustEncode(20, fp1);
     const result = await resolveOffset(token, fp2, SECRET);
     expect(result).toEqual({ error: "cursor does not match current query" });
+  });
+
+  it("returns an error object for a token that is not valid base64", async () => {
+    const fp = fingerprint({ q: "test" });
+    expect(await resolveOffset("not base64!.sig", fp, SECRET)).toEqual({
+      error: "malformed cursor",
+    });
   });
 
   it("returns an error object for a token without a signature", async () => {

@@ -2,6 +2,7 @@
 
 import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { beforeAll, describe, expect, it } from "vitest";
+import { HEADWORD_COUNT } from "../../../src/datasetInfo.js";
 import type { WordShape } from "../../../src/shape.js";
 import { openTestDatabase } from "../../helpers/d1.js";
 import {
@@ -63,6 +64,14 @@ describe("hsk_build_study_set", () => {
     expect(new Set(all).size).toBe(506);
   });
 
+  it("pages through the longest level without stopping early", async () => {
+    // HSK 3.0 level 7 is 5,606 words: 281 pages.
+    const all = await collectAllPages("hsk_build_study_set", { level: 7 });
+
+    expect(all).toHaveLength(5606);
+    expect(new Set(all).size).toBe(5606);
+  });
+
   it("returns an empty page for a level the scheme does not have", async () => {
     expect(await studySet({ level: 7, scheme: "old" })).toMatchObject({
       results: [],
@@ -91,6 +100,15 @@ describe("cursors", () => {
     const error = await callToolError(client, "hsk_build_study_set", {
       level: 1,
       cursor: "garbage",
+    });
+
+    expect(error).toBe("malformed cursor");
+  });
+
+  it("rejects a cursor that is not valid base64", async () => {
+    const error = await callToolError(client, "hsk_build_study_set", {
+      level: 1,
+      cursor: "not base64!.sig",
     });
 
     expect(error).toBe("malformed cursor");
@@ -154,6 +172,49 @@ describe("hsk_suggest_next", () => {
     expect((await suggest({ level: 1, known: ["zzz"] })).results).toEqual(
       (await suggest({ level: 1 })).results,
     );
+  });
+
+  it("accepts more known words than D1 allows bound parameters", async () => {
+    const level = await collectAllPages("hsk_build_study_set", { level: 1 });
+    const known = level.slice(0, 300);
+
+    const { results } = await suggest({ level: 1, known });
+
+    expect(words({ results } as ListBody<WordShape>)).toEqual(level.slice(300, 320));
+  });
+
+  it("pages through the rest of a level when many words are known", async () => {
+    const level = await collectAllPages("hsk_build_study_set", { level: 1 });
+    const known = level.slice(0, 300);
+
+    expect(await collectAllPages("hsk_suggest_next", { level: 1, known })).toEqual(
+      level.slice(300),
+    );
+  });
+
+  it("keeps the cursor short however many words are known", async () => {
+    const few = await suggest({ level: 1, known: ["爱"] });
+    const many = await suggest({
+      level: 1,
+      known: Array.from({ length: 1000 }, (_, i) => `词${i}`),
+    });
+
+    expect(many.next_cursor).toHaveLength(few.next_cursor?.length ?? 0);
+  });
+
+  it("rejects more known words than the dataset holds", async () => {
+    const known = Array.from({ length: HEADWORD_COUNT + 1 }, (_, i) => `词${i}`);
+
+    expect(await callToolError(client, "hsk_suggest_next", { level: 1, known })).toContain(
+      "Input validation error",
+    );
+  });
+
+  it("accepts a cursor when a known word is repeated", async () => {
+    const { next_cursor } = await suggest({ level: 1, known: ["爱", "八"] });
+
+    const second = await suggest({ level: 1, known: ["爱", "八", "爱"], cursor: next_cursor });
+    expect(second.results).toHaveLength(20);
   });
 
   it("accepts a cursor when the same known words come in a different order", async () => {

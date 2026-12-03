@@ -7,7 +7,7 @@
 // Each dataset entry becomes one `headwords` row. Each of its pronunciations
 // becomes one `forms` row, plus one row in each of the three search tables.
 
-import { stripTones, toConcat } from "../../src/pinyin.js";
+import { normalize, toPlain } from "../../src/pinyin.js";
 import type { RawForm, RawHskDataset, RawHskEntry } from "../../src/schemas/rawHsk.js";
 import { FREQUENCY_SENTINEL_THRESHOLD, formKey } from "./dataset.js";
 
@@ -109,8 +109,9 @@ function formRow(
     form_key: formKey(simplified, form.traditional, pinyin),
     traditional: form.traditional,
     pinyin,
-    pinyin_plain: stripTones(pinyin),
-    pinyin_concat: toConcat(pinyin),
+    pinyin_plain: toPlain(pinyin),
+    // The same function the tools apply to a pinyin query, so the two always match.
+    pinyin_concat: normalize(pinyin),
     numeric,
     wadegiles,
     bopomofo,

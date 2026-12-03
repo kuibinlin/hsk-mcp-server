@@ -324,7 +324,7 @@ src/
   db.ts                 # Typed D1 query helpers
   shape.ts              # DB row -> clean response shaping
   response.ts           # MCP response formatting helpers
-  pinyin.ts             # Tone stripping, normalization
+  pinyin.ts             # Plain pinyin and the search key, shared by the seed script and the tools
   pos.ts                # POS tag code-to-label mapping
   middleware/
     cors.ts             # CORS headers
@@ -343,7 +343,6 @@ scripts/
 test/
   unit/                 # Pure logic: no database, no network
   integration/          # Queries, resources and all 13 tools through a real MCP client
-    knownBugs.test.ts   # Known bugs, written as expected-failure tests
   helpers/              # D1 stand-in over node:sqlite, MCP test client, fixtures
   setup/                # Builds the test database once per run from schema.sql + complete.json
 ```
@@ -352,7 +351,7 @@ test/
 
 Unit tests cover pure functions. Integration tests build a temporary SQLite database from `database/schema.sql` and `complete.json` (the same code path as `pnpm build-seed`), then call the real server through an in-memory MCP client, so nothing needs Wrangler or a network.
 
-`test/integration/knownBugs.test.ts` lists known bugs as `it.fails` tests: each states the correct behaviour and passes only while the bug exists. When a bug is fixed, its test reports "expected to fail"; remove `.fails` and move it next to the other tests for that tool.
+To record a bug before fixing it, write the test for the correct behaviour and mark it `it.fails`: it passes while the bug exists and reports "expected to fail" once it is fixed.
 
 ### Dataset integrity
 

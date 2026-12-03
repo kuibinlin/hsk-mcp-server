@@ -57,6 +57,13 @@ describe("seeded database", () => {
     expect(await count(`SELECT count(*) AS n FROM ${table}`)).toBe(FORM_COUNT);
   });
 
+  it("stores searchable pinyin as letters a-z only", async () => {
+    const odd = await count(
+      "SELECT count(*) AS n FROM forms WHERE pinyin_plain GLOB '*[^a-z ]*' OR pinyin_concat GLOB '*[^a-z]*'",
+    );
+    expect(odd).toBe(0);
+  });
+
   it("has no form without a headword", async () => {
     const orphans = await count(
       "SELECT count(*) AS n FROM forms f LEFT JOIN headwords h ON h.id = f.headword_id WHERE h.id IS NULL",
@@ -165,6 +172,20 @@ describe("headwordIdsByPinyinConcat", () => {
   it("returns nothing for pinyin no word has", async () => {
     expect(await headwordIdsByPinyinConcat(db, "zzz")).toEqual([]);
   });
+
+  it("finds a word the dataset spells with u: for ü", async () => {
+    // 略 is "lu:è" in complete.json.
+    expect(await headwordIdsByPinyinConcat(db, "lve")).toEqual([(await mustFind("略")).id]);
+  });
+
+  it("uses an index instead of scanning every form", async () => {
+    const { results } = await db
+      .prepare("EXPLAIN QUERY PLAN SELECT headword_id FROM forms WHERE pinyin_concat = ?")
+      .bind("hao")
+      .all<{ detail: string }>();
+
+    expect(results.map((step) => step.detail).join("\n")).toContain("idx_forms_pinyin_concat");
+  });
 });
 
 describe("headwordsByRadical", () => {
@@ -208,6 +229,17 @@ describe("headwordsByLevel", () => {
 
     expect(rows.some((r) => r.frequency_rank === null)).toBe(true);
     expect(isOrderedByFrequency(rows)).toBe(true);
+  });
+
+  it("orders unranked words by id, so their order never changes between pages", async () => {
+    // HSK 3.0 level 7 has 63 words with no frequency rank.
+    const unranked = (await headwordsByLevel(db, "new", 7)).filter(
+      (r) => r.frequency_rank === null,
+    );
+    const ids = unranked.map((r) => r.id);
+
+    expect(unranked.length).toBeGreaterThan(1);
+    expect(ids).toEqual([...ids].sort((a, b) => a - b));
   });
 
   it("returns nothing for a level the scheme does not have", async () => {
@@ -259,6 +291,22 @@ describe("suggestWords", () => {
     const level = await headwordsByLevelPaged(db, "new", 1, 20, 0);
 
     expect(withUnknown).toEqual(level);
+  });
+
+  it("accepts more excluded words than D1 allows bound parameters", async () => {
+    // D1 allows 100 parameters per query; a learner can know far more words.
+    const level = await headwordsByLevel(db, "new", 1);
+    const known = level.slice(0, 300).map((r) => r.simplified);
+
+    const suggested = await suggestWords(db, "new", 1, known, 20, 0);
+
+    expect(suggested).toEqual(level.slice(300, 320));
+  });
+
+  it("treats a word containing quotes or commas as plain text", async () => {
+    const level = await headwordsByLevelPaged(db, "new", 1, 20, 0);
+
+    expect(await suggestWords(db, "new", 1, [`a"b`, "c,d", "e'f"], 20, 0)).toEqual(level);
   });
 });
 
@@ -342,6 +390,70 @@ describe("searchGloss", () => {
   it("returns nothing when no meaning matches", async () => {
     expect(await searchGloss(db, "zzzqq", 20, 0)).toEqual([]);
   });
+
+  // Unquoted, these characters are FTS5 query syntax and make MATCH fail.
+  it.each([
+    ["don't", /don't/i],
+    ["one's", /one's/i],
+    ["well-known", /well[- ]known/i],
+    ["eat, drink", /eat[\s\S]*drink|drink[\s\S]*eat/i],
+    ["what?", /\bwhat\b/i],
+    ["(person)", /\bperson\b/i],
+    ['"aunt"', /\baunt\b/i],
+  ])("searches for %j as plain words", async (query, expected) => {
+    const forms = await searchGloss(db, query, 50, 0);
+
+    expect(forms.length).toBeGreaterThan(0);
+    expect(forms.every((f) => expected.test(f.gloss_en))).toBe(true);
+  });
+
+  it("matches the parts of a hyphenated word only when they are next to each other", async () => {
+    const hyphenated = await searchGloss(db, "well-known", 50, 0);
+    const separate = await searchGloss(db, "well known", 50, 0);
+
+    expect(hyphenated.length).toBeLessThanOrEqual(separate.length);
+    expect(hyphenated.every((f) => /well.known/i.test(f.gloss_en))).toBe(true);
+  });
+
+  it.each([
+    "eat OR zzzqq",
+    "eat NOT drink",
+    "gloss_en:eat",
+    "NEAR(eat drink)",
+    "eat AND",
+  ])("reads the FTS5 operators in %j as ordinary words", async (query) => {
+    // None of these is run as an operator: `eat OR zzzqq` would otherwise
+    // match everything containing "eat".
+    const forms = await searchGloss(db, query, 50, 0);
+    const plainEat = await searchGloss(db, "eat", 50, 0);
+
+    expect(forms.length).toBeLessThan(plainEat.length);
+  });
+
+  it.each([
+    "",
+    "   ",
+    "?!",
+    "--",
+    '""',
+  ])("returns nothing for %j, which has no words", async (query) => {
+    expect(await searchGloss(db, query, 20, 0)).toEqual([]);
+  });
+
+  it("does not treat * as a wildcard", async () => {
+    expect(await searchGloss(db, "eat*", 50, 0)).toEqual(await searchGloss(db, "eat", 50, 0));
+  });
+
+  it("returns equally ranked matches in the same order on every page", async () => {
+    const all = await searchGloss(db, "person", 200, 0);
+    const paged = [
+      ...(await searchGloss(db, "person", 20, 0)),
+      ...(await searchGloss(db, "person", 20, 20)),
+      ...(await searchGloss(db, "person", 20, 40)),
+    ];
+
+    expect(paged.map((f) => f.id)).toEqual(all.slice(0, 60).map((f) => f.id));
+  });
 });
 
 describe("searchPinyin", () => {
@@ -354,5 +466,25 @@ describe("searchPinyin", () => {
 
   it("returns nothing when no pinyin matches", async () => {
     expect(await searchPinyin(db, "zzzzz", 20, 0)).toEqual([]);
+  });
+
+  it("finds words the dataset spells with u: for ü", async () => {
+    const forms = await searchPinyin(db, "lve", 50, 0);
+
+    expect(forms.map((f) => f.pinyin)).toContain("lu:è");
+  });
+
+  it.each(["", "a", "sh"])("returns nothing for %j, which is too short to index", async (text) => {
+    expect(await searchPinyin(db, text, 20, 0)).toEqual([]);
+  });
+
+  it.each([
+    "shi,",
+    "shi*",
+    '"shi',
+    "shi OR",
+  ])("reads %j as text, not as query syntax", async (text) => {
+    // No stored pinyin contains punctuation, so these simply find nothing.
+    expect(await searchPinyin(db, text, 20, 0)).toEqual([]);
   });
 });
