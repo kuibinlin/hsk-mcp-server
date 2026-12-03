@@ -275,9 +275,9 @@ FTS tables store their own copy of the indexed text alongside the search index. 
 | MCP SDK    | [@modelcontextprotocol/sdk](https://www.npmjs.com/package/@modelcontextprotocol/sdk) + [agents](https://www.npmjs.com/package/agents) |
 | Language   | TypeScript                                                                                                                            |
 | Validation | [Zod](https://zod.dev)                                                                                                                |
-| Testing    | [Vitest](https://vitest.dev)                                                                                                          |
+| Testing    | [Vitest](https://vitest.dev) (unit + integration against a real SQLite copy of the database)                                          |
 | Linting    | [Biome](https://biomejs.dev)                                                                                                          |
-| CI         | GitHub Actions (typecheck + test on PRs)                                                                                              |
+| CI         | GitHub Actions (typecheck, tests with coverage thresholds, dataset check on PRs)                                                      |
 | Deploy     | Cloudflare Git integration (auto-deploy on push)                                                                                      |
 
 ## Development
@@ -294,8 +294,13 @@ pnpm build-seed
 pnpm exec wrangler d1 execute DB --local --file=database/schema.sql
 pnpm exec wrangler d1 execute DB --local --file=database/seed.sql
 
-# Run tests
+# Run all tests
 pnpm test
+
+# Run one tier, or all tests with a coverage report (fails below the thresholds)
+pnpm test:unit
+pnpm test:integration
+pnpm test:coverage
 
 # Type check
 pnpm typecheck
@@ -309,7 +314,8 @@ pnpm lint
 ```
 src/
   index.ts              # Request router (healthz, well-known, MCP)
-  mcp.ts                # MCP server setup + tool/resource/prompt registration + server instructions
+  mcp.ts                # HTTP handler for /mcp (the only file that needs the Workers runtime)
+  server.ts             # MCP server setup + tool/resource/prompt registration + server instructions
   types.ts              # Env interface (D1, rate limit, secrets)
   serverInfo.ts         # Server name and version (version read from package.json)
   datasetInfo.ts        # Dataset size quoted to clients, checked by verify-dataset
@@ -332,8 +338,21 @@ database/
 scripts/
   build-seed.ts         # complete.json -> database/seed.sql
   verify-dataset.ts     # Dataset invariant checks
-  lib/dataset.ts        # Shared by both scripts: dataset loading, form keys
+  lib/dataset.ts        # Shared by both scripts: dataset loading, form keys, dataset checks
+  lib/seed.ts           # Turns the dataset into INSERT statements and the seed file text
+test/
+  unit/                 # Pure logic: no database, no network
+  integration/          # Queries, resources and all 13 tools through a real MCP client
+    knownBugs.test.ts   # Known bugs, written as expected-failure tests
+  helpers/              # D1 stand-in over node:sqlite, MCP test client, fixtures
+  setup/                # Builds the test database once per run from schema.sql + complete.json
 ```
+
+### Tests
+
+Unit tests cover pure functions. Integration tests build a temporary SQLite database from `database/schema.sql` and `complete.json` (the same code path as `pnpm build-seed`), then call the real server through an in-memory MCP client, so nothing needs Wrangler or a network.
+
+`test/integration/knownBugs.test.ts` lists known bugs as `it.fails` tests: each states the correct behaviour and passes only while the bug exists. When a bug is fixed, its test reports "expected to fail"; remove `.fails` and move it next to the other tests for that tool.
 
 ### Dataset integrity
 

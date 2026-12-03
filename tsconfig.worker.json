@@ -3,7 +3,7 @@
     "target": "ES2024",
     "module": "ESNext",
     "lib": ["ES2025"],
-    "types": ["@cloudflare/workers-types", "vitest/globals"],
+    "types": ["@cloudflare/workers-types"],
 
     "strict": true,
     "noUncheckedIndexedAccess": true,
@@ -23,6 +23,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src/**/*.ts", "test/**/*.ts", "worker-configuration.d.ts", "package.json"],
-  "exclude": ["node_modules", ".wrangler", "dist", "scripts"]
+  "include": ["src/**/*.ts", "worker-configuration.d.ts", "package.json"],
+  "exclude": ["node_modules", ".wrangler", "dist", "scripts", "test"]
 }

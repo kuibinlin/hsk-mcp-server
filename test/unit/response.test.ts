@@ -1,11 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { errorResult, jsonResult, listResult, paginatedResult } from "../../src/response.js";
+import { parseResult as parse } from "../helpers/results.js";
 
 const META = { dataset_version: "abc123" };
-
-function parse(result: ReturnType<typeof jsonResult>) {
-  return JSON.parse(result.content[0]?.text ?? "");
-}
 
 describe("jsonResult", () => {
   it("wraps data as MCP text content", () => {

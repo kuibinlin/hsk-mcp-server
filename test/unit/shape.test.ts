@@ -1,57 +1,21 @@
 import { describe, expect, it } from "vitest";
-import type { FormRow, HeadwordRow } from "../../src/db.js";
 import { groupFormsByHeadword, shapeForm, shapeWord, shapeWordBrief } from "../../src/shape.js";
+import { makeForm, makeHeadword } from "../helpers/fixtures.js";
 
-const HW: HeadwordRow = {
-  id: 1,
-  simplified: "好",
-  radical: "女",
-  frequency: 12,
-  frequency_rank: 1,
-  frequency_rarity: "common",
-  pos_tags: '["a","v"]',
-  level_tags: '["new-1","old-1"]',
-  new_level: 1,
-  old_level: 1,
-};
-
-const FORM_A: FormRow = {
-  id: 10,
-  headword_id: 1,
-  form_index: 0,
-  form_key: "abc123def456",
-  traditional: "好",
-  pinyin: "hǎo",
-  pinyin_plain: "hao",
-  pinyin_concat: "hao",
-  numeric: "hao3",
-  wadegiles: "hao³",
-  bopomofo: "ㄏㄠˇ",
-  romatzyh: "hao",
-  meanings_json: '["good","well"]',
-  classifiers_json: "[]",
-  gloss_en: "good; well",
-  hanzi_concat: "好好",
-};
-
-const FORM_B: FormRow = {
+const HW = makeHeadword();
+const FORM_A = makeForm();
+const FORM_B = makeForm({
   id: 11,
-  headword_id: 1,
   form_index: 1,
   form_key: "xyz789abc012",
-  traditional: "好",
   pinyin: "hào",
-  pinyin_plain: "hao",
-  pinyin_concat: "hao",
   numeric: "hao4",
   wadegiles: "hao⁴",
   bopomofo: "ㄏㄠˋ",
   romatzyh: "haw",
   meanings_json: '["to like","to be fond of"]',
-  classifiers_json: "[]",
   gloss_en: "to like; to be fond of",
-  hanzi_concat: "好好",
-};
+});
 
 describe("shapeForm", () => {
   it("parses JSON columns and nests transcriptions", () => {
@@ -105,6 +69,23 @@ describe("shapeWord", () => {
     const result = shapeWord(HW, []);
     expect(result.forms).toEqual([]);
   });
+
+  it("keeps a null rank and level for an off-chart word outside a scheme", () => {
+    const offChart = makeHeadword({
+      frequency_rank: null,
+      frequency_rarity: "off_chart",
+      old_level: null,
+    });
+    const result = shapeWord(offChart, [FORM_A]);
+    expect(result.frequency_rank).toBeNull();
+    expect(result.frequency_rarity).toBe("off_chart");
+    expect(result.old_level).toBeNull();
+  });
+
+  it("falls back to the code for an unknown part-of-speech tag", () => {
+    const result = shapeWord(makeHeadword({ pos_tags: '["zz"]' }), [FORM_A]);
+    expect(result.pos).toEqual([{ code: "zz", label: "zz" }]);
+  });
 });
 
 describe("shapeWordBrief", () => {
@@ -133,7 +114,7 @@ describe("shapeWordBrief", () => {
 
 describe("groupFormsByHeadword", () => {
   it("groups forms by headword_id", () => {
-    const formC: FormRow = { ...FORM_A, id: 20, headword_id: 2, form_index: 0 };
+    const formC = makeForm({ id: 20, headword_id: 2 });
     const map = groupFormsByHeadword([FORM_A, FORM_B, formC]);
     expect(map.size).toBe(2);
     expect(map.get(1)).toHaveLength(2);

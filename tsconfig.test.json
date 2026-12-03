@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.worker.json",
+  "compilerOptions": {
+    "composite": true,
+    "types": ["@cloudflare/workers-types", "node"]
+  },
+  "include": [
+    "test/**/*.ts",
+    "src/**/*.ts",
+    "scripts/lib/**/*.ts",
+    "vitest.config.ts",
+    "package.json"
+  ],
+  "exclude": ["node_modules", ".wrangler", "dist"]
+}

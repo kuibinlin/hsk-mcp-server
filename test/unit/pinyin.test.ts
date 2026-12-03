@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalize, stripTones, toConcat } from "../../src/pinyin";
+import { normalize, stripTones, toConcat } from "../../src/pinyin.js";
 
 describe("stripTones", () => {
   it("returns empty for empty input", () => {
@@ -122,8 +122,28 @@ describe("normalize", () => {
   it("collapses hyphenated syllable boundaries", () => {
     expect(normalize("ni-hao")).toBe("nihao");
   });
+});
 
-  it("agrees with toConcat on a tone-stripped, lowercased phrase", () => {
-    expect(normalize("Ā lā bó yǔ")).toBe(toConcat("Ā lā bó yǔ"));
+// The seed stores toConcat(pinyin) for every form, and a pinyin lookup
+// compares that with normalize(query). A word is only findable by pinyin if
+// the two agree.
+describe("stored form (toConcat) and query form (normalize)", () => {
+  it("agree on ordinary tone-marked pinyin", () => {
+    expect(toConcat("Ā lā bó yǔ")).toBe(normalize("Ā lā bó yǔ"));
+  });
+
+  it("agree on a tone-marked ü", () => {
+    expect(toConcat("nǚ")).toBe(normalize("nü"));
+  });
+
+  // Known bugs: the dataset writes some pinyin in ways toConcat keeps but
+  // normalize removes, so those words cannot be found by pinyin. Remove
+  // `.fails` once the seed stores the normalized form.
+  it.fails("known bug: agree on the dataset's u: spelling of ü (略 = lu:è)", () => {
+    expect(toConcat("lu:è")).toBe(normalize("lüè"));
+  });
+
+  it.fails("known bug: agree on a trailing neutral-tone digit (一会儿 = yīhuǐr5)", () => {
+    expect(toConcat("yīhuǐr5")).toBe(normalize("yīhuǐr"));
   });
 });

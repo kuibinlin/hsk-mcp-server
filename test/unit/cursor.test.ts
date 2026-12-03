@@ -34,7 +34,7 @@ describe("fingerprint", () => {
 
 describe("encodeCursor / decodeCursor round-trip", () => {
   it("round-trips offset and fingerprint", async () => {
-    const fp = fingerprint({ radical: "女" });
+    const fp = fingerprint({ query: "eat", level: 3 });
     const token = await mustEncode(20, fp);
     expect(await decodeCursor(token, fp, SECRET)).toBe(20);
   });
@@ -99,6 +99,14 @@ describe("decodeCursor validation", () => {
     const fp = fingerprint({ q: "test" });
     await expect(decodeCursor("", fp, SECRET)).rejects.toThrow("malformed");
   });
+
+  // Known bug: a token that is not valid base64 escapes as a raw
+  // InvalidCharacterError instead of a CursorError, so the client sees an
+  // unhelpful message. Remove `.fails` once cursor.ts handles it.
+  it.fails("known bug: rejects a badly encoded token with a CursorError", async () => {
+    const fp = fingerprint({ q: "test" });
+    await expect(decodeCursor("not base64!.sig", fp, SECRET)).rejects.toThrow(CursorError);
+  });
 });
 
 describe("resolveOffset", () => {
@@ -113,18 +121,22 @@ describe("resolveOffset", () => {
     expect(await resolveOffset(token, fp, SECRET)).toBe(40);
   });
 
-  it("returns error object for invalid token", async () => {
+  it("returns an error object for a token with a bad signature", async () => {
     const fp = fingerprint({ q: "test" });
     const result = await resolveOffset("bad.token", fp, SECRET);
-    expect(result).toHaveProperty("error");
-    expect(typeof (result as { error: string }).error).toBe("string");
+    expect(result).toEqual({ error: "invalid cursor signature" });
   });
 
-  it("returns error object for mismatched fingerprint", async () => {
+  it("returns an error object for a mismatched fingerprint", async () => {
     const fp1 = fingerprint({ q: "a" });
     const fp2 = fingerprint({ q: "b" });
     const token = await mustEncode(20, fp1);
     const result = await resolveOffset(token, fp2, SECRET);
-    expect(result).toHaveProperty("error");
+    expect(result).toEqual({ error: "cursor does not match current query" });
+  });
+
+  it("returns an error object for a token without a signature", async () => {
+    const fp = fingerprint({ q: "test" });
+    expect(await resolveOffset("nodothere", fp, SECRET)).toEqual({ error: "malformed cursor" });
   });
 });

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PAGE_SIZE } from "../../src/cursor.js";
-import type { ToolResult } from "../../src/response.js";
 import { paginate } from "../../src/tools/shared/pagination.js";
+import { parseResult } from "../helpers/results.js";
 
 const CTX = { cursorSecret: "test-secret-key", meta: { dataset_version: "abc123" } };
 
@@ -27,9 +27,8 @@ function page(list: ReturnType<typeof fakeList>, scope: Record<string, string | 
     });
 }
 
-function parse(result: ToolResult): { results: { n: number }[]; next_cursor: string | null } {
-  return JSON.parse(result.content[0]?.text ?? "");
-}
+const parse = (result: Parameters<typeof parseResult>[0]) =>
+  parseResult(result) as { results: { n: number }[]; next_cursor: string | null };
 
 describe("paginate", () => {
   it("returns the first page and a cursor when more rows exist", async () => {
@@ -74,7 +73,7 @@ describe("paginate", () => {
   it("attaches the response meta from the context", async () => {
     const result = await page(fakeList(3), { level: 1 })();
 
-    expect(JSON.parse(result.content[0]?.text ?? "")._meta).toEqual({ dataset_version: "abc123" });
+    expect(parseResult(result)._meta).toEqual({ dataset_version: "abc123" });
   });
 
   it("returns an empty page for an empty list", async () => {
@@ -92,7 +91,7 @@ describe("paginate", () => {
       toItems: async (rows) => rows.map((n) => n * 10),
     });
 
-    expect(JSON.parse(result.content[0]?.text ?? "").results).toEqual([0, 10, 20]);
+    expect(parseResult(result).results).toEqual([0, 10, 20]);
   });
 
   it("rejects a cursor issued for a different scope", async () => {

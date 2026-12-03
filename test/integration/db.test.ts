@@ -1,0 +1,358 @@
+// Every query in src/db.ts, run against the real schema and seed.
+
+import { describe, expect, it } from "vitest";
+import { FORM_COUNT, HEADWORD_COUNT } from "../../src/datasetInfo.js";
+import {
+  countForms,
+  countHeadwords,
+  formsByHeadwordId,
+  formsByHeadwordIds,
+  formsByLevel,
+  formsByPinyinPlain,
+  type HeadwordRow,
+  headwordBySimplified,
+  headwordIdsByPinyinConcat,
+  headwordIdsByTraditional,
+  headwordsByIds,
+  headwordsByLevel,
+  headwordsByLevelPaged,
+  headwordsByRadical,
+  headwordsBySimplifiedList,
+  polyphoneHeadwords,
+  searchGloss,
+  searchPinyin,
+  suggestWords,
+} from "../../src/db.js";
+import { openTestDatabase } from "../helpers/d1.js";
+
+const db = openTestDatabase();
+
+async function count(sql: string): Promise<number> {
+  const row = await db.prepare(sql).first<{ n: number }>();
+  return row?.n ?? -1;
+}
+
+async function mustFind(simplified: string): Promise<HeadwordRow> {
+  const headword = await headwordBySimplified(db, simplified);
+  if (!headword) throw new Error(`${simplified} is missing from the test database`);
+  return headword;
+}
+
+/** True when ranks ascend and every unranked (null) word comes last. */
+function isOrderedByFrequency(rows: HeadwordRow[]): boolean {
+  const ranks = rows.map((r) => r.frequency_rank ?? Number.POSITIVE_INFINITY);
+  return ranks.every((rank, i) => i === 0 || (ranks[i - 1] ?? 0) <= rank);
+}
+
+const range = (from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, i) => from + i);
+
+describe("seeded database", () => {
+  it("holds every headword and form of the dataset", async () => {
+    expect(await countHeadwords(db)).toBe(HEADWORD_COUNT);
+    expect(await countForms(db)).toBe(FORM_COUNT);
+  });
+
+  it.each(["gloss_fts", "pinyin_fts", "hanzi_fts"])("has one %s row per form", async (table) => {
+    expect(await count(`SELECT count(*) AS n FROM ${table}`)).toBe(FORM_COUNT);
+  });
+
+  it("has no form without a headword", async () => {
+    const orphans = await count(
+      "SELECT count(*) AS n FROM forms f LEFT JOIN headwords h ON h.id = f.headword_id WHERE h.id IS NULL",
+    );
+    expect(orphans).toBe(0);
+  });
+
+  it("has no headword without a form", async () => {
+    const empty = await count(
+      "SELECT count(*) AS n FROM headwords h WHERE NOT EXISTS (SELECT 1 FROM forms f WHERE f.headword_id = h.id)",
+    );
+    expect(empty).toBe(0);
+  });
+});
+
+describe("headwordBySimplified", () => {
+  it("finds a word by its simplified characters", async () => {
+    expect(await headwordBySimplified(db, "好")).toMatchObject({
+      simplified: "好",
+      radical: "女",
+      frequency_rank: 18,
+      frequency_rarity: "common",
+      new_level: 1,
+      old_level: 1,
+    });
+  });
+
+  it("returns null for a word that is not in the dataset", async () => {
+    expect(await headwordBySimplified(db, "zzz")).toBeNull();
+  });
+
+  it("does not match traditional characters", async () => {
+    expect(await headwordBySimplified(db, "國")).toBeNull();
+  });
+});
+
+describe("headwordsByIds", () => {
+  it("returns the rows for the given ids", async () => {
+    const [hao, de] = [await mustFind("好"), await mustFind("的")];
+    const rows = await headwordsByIds(db, [hao.id, de.id]);
+
+    expect(rows.map((r) => r.simplified).sort()).toEqual(["好", "的"].sort());
+  });
+
+  it("returns nothing for no ids", async () => {
+    expect(await headwordsByIds(db, [])).toEqual([]);
+  });
+
+  it("splits a long id list across several queries", async () => {
+    // 250 ids is more than D1 accepts as bound parameters in one query.
+    const rows = await headwordsByIds(db, range(1, 250));
+
+    expect(new Set(rows.map((r) => r.id)).size).toBe(250);
+  });
+});
+
+describe("formsByHeadwordId", () => {
+  it("returns a word's forms in form_index order", async () => {
+    const forms = await formsByHeadwordId(db, (await mustFind("好")).id);
+
+    expect(forms.map((f) => f.pinyin)).toEqual(["hǎo", "hào"]);
+    expect(forms.map((f) => f.form_index)).toEqual([0, 1]);
+  });
+
+  it("returns nothing for an unknown headword", async () => {
+    expect(await formsByHeadwordId(db, 999_999)).toEqual([]);
+  });
+});
+
+describe("formsByHeadwordIds", () => {
+  it("returns the forms of every given headword", async () => {
+    const ids = range(1, 250);
+    const forms = await formsByHeadwordIds(db, ids);
+
+    expect(new Set(forms.map((f) => f.headword_id))).toEqual(new Set(ids));
+  });
+
+  it("returns nothing for no ids", async () => {
+    expect(await formsByHeadwordIds(db, [])).toEqual([]);
+  });
+});
+
+describe("headwordIdsByTraditional", () => {
+  it("finds the headword behind a traditional form", async () => {
+    expect(await headwordIdsByTraditional(db, "國")).toEqual([(await mustFind("国")).id]);
+  });
+
+  it("returns nothing for an unknown form", async () => {
+    expect(await headwordIdsByTraditional(db, "zzz")).toEqual([]);
+  });
+});
+
+describe("headwordIdsByPinyinConcat", () => {
+  it("finds every word with exactly that toneless pinyin", async () => {
+    const ids = await headwordIdsByPinyinConcat(db, "hao");
+    const words = (await headwordsByIds(db, ids)).map((h) => h.simplified);
+
+    expect(words.sort()).toEqual(["号", "好", "耗"].sort());
+  });
+
+  it("returns each headword once, even when several of its forms match", async () => {
+    const ids = await headwordIdsByPinyinConcat(db, "hao");
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("returns nothing for pinyin no word has", async () => {
+    expect(await headwordIdsByPinyinConcat(db, "zzz")).toEqual([]);
+  });
+});
+
+describe("headwordsByRadical", () => {
+  it("returns only words with that radical, most frequent first", async () => {
+    const rows = await headwordsByRadical(db, "口", 20, 0);
+
+    expect(rows).toHaveLength(20);
+    expect(rows.every((r) => r.radical === "口")).toBe(true);
+    expect(isOrderedByFrequency(rows)).toBe(true);
+  });
+
+  it("continues where the previous page stopped", async () => {
+    const firstTwoPages = await headwordsByRadical(db, "口", 40, 0);
+    const secondPage = await headwordsByRadical(db, "口", 20, 20);
+
+    expect(secondPage.map((r) => r.id)).toEqual(firstTwoPages.slice(20).map((r) => r.id));
+  });
+
+  it("returns nothing for an unknown radical", async () => {
+    expect(await headwordsByRadical(db, "x", 20, 0)).toEqual([]);
+  });
+});
+
+describe("headwordsByLevel", () => {
+  it("returns every word of an HSK 3.0 level", async () => {
+    const rows = await headwordsByLevel(db, "new", 1);
+
+    expect(rows).toHaveLength(506);
+    expect(rows.every((r) => r.new_level === 1)).toBe(true);
+  });
+
+  it("returns every word of an HSK 2.0 level", async () => {
+    const rows = await headwordsByLevel(db, "old", 6);
+
+    expect(rows).toHaveLength(2500);
+    expect(rows.every((r) => r.old_level === 6)).toBe(true);
+  });
+
+  it("orders by frequency rank, with unranked words last", async () => {
+    const rows = await headwordsByLevel(db, "new", 1);
+
+    expect(rows.some((r) => r.frequency_rank === null)).toBe(true);
+    expect(isOrderedByFrequency(rows)).toBe(true);
+  });
+
+  it("returns nothing for a level the scheme does not have", async () => {
+    expect(await headwordsByLevel(db, "old", 7)).toEqual([]);
+  });
+});
+
+describe("formsByLevel", () => {
+  it("returns the forms of exactly the words at that level", async () => {
+    const headwordIds = new Set((await headwordsByLevel(db, "new", 1)).map((h) => h.id));
+    const forms = await formsByLevel(db, "new", 1);
+
+    expect(new Set(forms.map((f) => f.headword_id))).toEqual(headwordIds);
+  });
+});
+
+describe("headwordsByLevelPaged", () => {
+  it("returns the same rows as the matching slice of the full level", async () => {
+    const all = await headwordsByLevel(db, "new", 2);
+    const page = await headwordsByLevelPaged(db, "new", 2, 20, 40);
+
+    expect(page.map((r) => r.id)).toEqual(all.slice(40, 60).map((r) => r.id));
+  });
+
+  it("returns a short page at the end of the level", async () => {
+    expect(await headwordsByLevelPaged(db, "new", 1, 20, 500)).toHaveLength(6);
+  });
+});
+
+describe("suggestWords", () => {
+  it("leaves out the excluded words", async () => {
+    const rows = await suggestWords(db, "new", 1, ["的", "了"], 20, 0);
+    const words = rows.map((r) => r.simplified);
+
+    expect(words).not.toContain("的");
+    expect(words).not.toContain("了");
+    expect(rows.every((r) => r.new_level === 1)).toBe(true);
+  });
+
+  it("matches the plain level query when nothing is excluded", async () => {
+    const suggested = await suggestWords(db, "new", 1, [], 20, 0);
+    const level = await headwordsByLevelPaged(db, "new", 1, 20, 0);
+
+    expect(suggested).toEqual(level);
+  });
+
+  it("ignores excluded words that are not at the level", async () => {
+    const withUnknown = await suggestWords(db, "new", 1, ["zzz"], 20, 0);
+    const level = await headwordsByLevelPaged(db, "new", 1, 20, 0);
+
+    expect(withUnknown).toEqual(level);
+  });
+});
+
+describe("formsByPinyinPlain", () => {
+  it("matches the text as a whole syllable anywhere in the pinyin", async () => {
+    const forms = await formsByPinyinPlain(db, "ma", 200, 0);
+
+    expect(forms.length).toBeGreaterThan(0);
+    expect(forms.every((f) => f.pinyin_plain.split(" ").includes("ma"))).toBe(true);
+  });
+
+  it("does not match longer syllables that merely start with the text", async () => {
+    const forms = await formsByPinyinPlain(db, "ma", 200, 0);
+
+    expect(forms.some((f) => f.pinyin_plain === "man")).toBe(false);
+  });
+
+  it("returns nothing for an empty query", async () => {
+    expect(await formsByPinyinPlain(db, "", 20, 0)).toEqual([]);
+  });
+});
+
+describe("headwordsBySimplifiedList", () => {
+  it("returns the words that exist and skips the rest", async () => {
+    const rows = await headwordsBySimplifiedList(db, ["好", "zzz", "的"]);
+
+    expect(rows.map((r) => r.simplified).sort()).toEqual(["好", "的"].sort());
+  });
+
+  it("returns nothing for an empty list", async () => {
+    expect(await headwordsBySimplifiedList(db, [])).toEqual([]);
+  });
+});
+
+describe("polyphoneHeadwords", () => {
+  it("returns only words whose forms have more than one pinyin", async () => {
+    const rows = await polyphoneHeadwords(db, 20, 0);
+    const forms = await formsByHeadwordIds(
+      db,
+      rows.map((r) => r.id),
+    );
+
+    for (const row of rows) {
+      const pinyin = new Set(forms.filter((f) => f.headword_id === row.id).map((f) => f.pinyin));
+      expect(pinyin.size, row.simplified).toBeGreaterThan(1);
+    }
+  });
+
+  it("orders by frequency and pages without overlap", async () => {
+    const first = await polyphoneHeadwords(db, 20, 0);
+    const second = await polyphoneHeadwords(db, 20, 20);
+
+    expect(isOrderedByFrequency([...first, ...second])).toBe(true);
+    expect(first.some((a) => second.some((b) => a.id === b.id))).toBe(false);
+  });
+});
+
+describe("searchGloss", () => {
+  it("returns forms whose English meanings contain the word", async () => {
+    const forms = await searchGloss(db, "recommend", 20, 0);
+
+    expect(forms.length).toBeGreaterThan(0);
+    expect(forms.every((f) => /recommend/i.test(f.gloss_en))).toBe(true);
+  });
+
+  it("matches whole words only", async () => {
+    const forms = await searchGloss(db, "aunt", 50, 0);
+
+    expect(forms.length).toBeGreaterThan(0);
+    expect(forms.every((f) => /\baunt\b/i.test(f.gloss_en))).toBe(true);
+  });
+
+  it("requires every word of a multi-word query", async () => {
+    const forms = await searchGloss(db, "to eat", 50, 0);
+
+    expect(forms.every((f) => /\bto\b/i.test(f.gloss_en) && /\beat\b/i.test(f.gloss_en))).toBe(
+      true,
+    );
+  });
+
+  it("returns nothing when no meaning matches", async () => {
+    expect(await searchGloss(db, "zzzqq", 20, 0)).toEqual([]);
+  });
+});
+
+describe("searchPinyin", () => {
+  it("returns forms whose toneless pinyin contains the text", async () => {
+    const forms = await searchPinyin(db, "shi", 50, 0);
+
+    expect(forms).toHaveLength(50);
+    expect(forms.every((f) => f.pinyin_concat.includes("shi"))).toBe(true);
+  });
+
+  it("returns nothing when no pinyin matches", async () => {
+    expect(await searchPinyin(db, "zzzzz", 20, 0)).toEqual([]);
+  });
+});
