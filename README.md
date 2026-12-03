@@ -323,6 +323,7 @@ src/
     errorWrap.ts        # D1 error -> JSON-RPC -32603
     rateLimit.ts        # Per-IP rate limiting (30/min via Workers Rate Limiting binding)
   tools/                # 13 tool handlers (one file each)
+    shared/             # Used by several tools: pagination, input schemas, result builders
   resources/            # MCP resources (meta, level lists)
 database/
   schema.sql            # D1 DDL (tables, indexes, FTS5)

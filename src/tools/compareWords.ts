@@ -1,9 +1,9 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
-import { formsByHeadwordIds, headwordsBySimplifiedList } from "../db.js";
+import { headwordsBySimplifiedList } from "../db.js";
 import { jsonResult } from "../response.js";
-import { groupFormsByHeadword, shapeWord } from "../shape.js";
+import { loadWords } from "./shared/words.js";
 
 export function register(server: McpServer, db: D1Database): void {
   server.registerTool(
@@ -24,16 +24,13 @@ export function register(server: McpServer, db: D1Database): void {
       annotations: READONLY,
     },
     async ({ words }) => {
-      const hws = await headwordsBySimplifiedList(db, words);
-      const ids = hws.map((h) => h.id);
-      const forms = await formsByHeadwordIds(db, ids);
-      const grouped = groupFormsByHeadword(forms);
+      const headwords = await headwordsBySimplifiedList(db, words);
+      const found = new Map((await loadWords(db, headwords)).map((w) => [w.simplified, w]));
 
       // Preserve requested order; mark missing words
-      const results = words.map((w) => {
-        const hw = hws.find((h) => h.simplified === w);
-        if (!hw) return { simplified: w, found: false as const };
-        return { ...shapeWord(hw, grouped.get(hw.id) ?? []), found: true as const };
+      const results = words.map((simplified) => {
+        const word = found.get(simplified);
+        return word ? { ...word, found: true as const } : { simplified, found: false as const };
       });
 
       return jsonResult({ comparisons: results });

@@ -3,7 +3,7 @@
 // `_meta.dataset_version` is attached to every successful response.
 
 type TextContent = { type: "text"; text: string };
-type ToolResult = { content: TextContent[]; isError?: boolean };
+export type ToolResult = { content: TextContent[]; isError?: boolean };
 
 interface Meta {
   dataset_version: string;

@@ -1,10 +1,10 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
-import { encodeCursor, fingerprint, PAGE_SIZE, resolveOffset } from "../cursor.js";
-import { headwordsByIds, searchGloss } from "../db.js";
-import { errorResult, paginatedResult } from "../response.js";
-import { shapeForm } from "../shape.js";
+import { searchGloss } from "../db.js";
+import { paginate } from "./shared/pagination.js";
+import { CursorSchema } from "./shared/schemas.js";
+import { loadFormMatches } from "./shared/words.js";
 
 export function register(server: McpServer, db: D1Database, secret: string): void {
   server.registerTool(
@@ -19,35 +19,17 @@ export function register(server: McpServer, db: D1Database, secret: string): voi
         query: z
           .string()
           .describe("English meaning to search for. Example: 'recommend', 'beautiful', 'to eat'."),
-        cursor: z.string().optional().describe("Pagination cursor from a previous response."),
+        cursor: CursorSchema,
       },
       annotations: READONLY,
     },
-    async ({ query, cursor: token }) => {
-      const fp = fingerprint({ query });
-      const offset = await resolveOffset(token, fp, secret);
-      if (typeof offset !== "number") return errorResult(offset.error);
-
-      const forms = await searchGloss(db, query, PAGE_SIZE + 1, offset);
-      const hasMore = forms.length > PAGE_SIZE;
-      const page = hasMore ? forms.slice(0, PAGE_SIZE) : forms;
-
-      const hwIds = [...new Set(page.map((f) => f.headword_id))];
-      const hws = await headwordsByIds(db, hwIds);
-      const hwMap = new Map(hws.map((h) => [h.id, h]));
-
-      const results = page.map((f) => {
-        const hw = hwMap.get(f.headword_id);
-        return {
-          simplified: hw?.simplified ?? "",
-          new_level: hw?.new_level ?? null,
-          old_level: hw?.old_level ?? null,
-          form: shapeForm(f),
-        };
-      });
-
-      const nextCursor = hasMore ? await encodeCursor(offset + PAGE_SIZE, fp, secret) : null;
-      return paginatedResult(results, nextCursor);
-    },
+    ({ query, cursor }) =>
+      paginate({
+        cursor,
+        secret,
+        scope: { query },
+        fetchRows: (limit, offset) => searchGloss(db, query, limit, offset),
+        toItems: (forms) => loadFormMatches(db, forms),
+      }),
   );
 }

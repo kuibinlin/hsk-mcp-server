@@ -1,9 +1,9 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import { formsByLevel, headwordsByLevel } from "../db.js";
 import { jsonResult } from "../response.js";
 import { groupFormsByHeadword, shapeWordBrief } from "../shape.js";
+import { HskLevelSchema, HskSchemeSchema } from "./shared/schemas.js";
 
 export function register(server: McpServer, db: D1Database): void {
   server.registerTool(
@@ -15,16 +15,14 @@ export function register(server: McpServer, db: D1Database): void {
         "Shows words exclusive to each level and words shared by both. " +
         "Useful for comparing old (HSK 2.0) vs new (HSK 3.0) standards.",
       inputSchema: {
-        level_a: z.number().int().min(1).max(7).describe("First HSK level. Range: 1-7."),
-        scheme_a: z
-          .enum(["new", "old"])
-          .default("new")
-          .describe("HSK scheme for level_a. 'new' = HSK 3.0, 'old' = HSK 2.0. Default: 'new'."),
-        level_b: z.number().int().min(1).max(7).describe("Second HSK level. Range: 1-7."),
-        scheme_b: z
-          .enum(["new", "old"])
-          .default("new")
-          .describe("HSK scheme for level_b. 'new' = HSK 3.0, 'old' = HSK 2.0. Default: 'new'."),
+        level_a: HskLevelSchema.describe("First HSK level. Range: 1-7."),
+        scheme_a: HskSchemeSchema.describe(
+          "HSK scheme for level_a. 'new' = HSK 3.0, 'old' = HSK 2.0. Default: 'new'.",
+        ),
+        level_b: HskLevelSchema.describe("Second HSK level. Range: 1-7."),
+        scheme_b: HskSchemeSchema.describe(
+          "HSK scheme for level_b. 'new' = HSK 3.0, 'old' = HSK 2.0. Default: 'new'.",
+        ),
       },
       annotations: READONLY,
     },

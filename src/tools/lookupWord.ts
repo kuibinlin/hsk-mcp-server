@@ -3,7 +3,6 @@ import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import {
   formsByHeadwordId,
-  formsByHeadwordIds,
   headwordBySimplified,
   headwordIdsByPinyinConcat,
   headwordIdsByTraditional,
@@ -11,7 +10,8 @@ import {
 } from "../db.js";
 import { normalize } from "../pinyin.js";
 import { emptyResult, jsonResult } from "../response.js";
-import { groupFormsByHeadword, shapeWord } from "../shape.js";
+import { shapeWord } from "../shape.js";
+import { loadWords } from "./shared/words.js";
 
 export function register(server: McpServer, db: D1Database): void {
   server.registerTool(
@@ -42,13 +42,13 @@ export function register(server: McpServer, db: D1Database): void {
 
       // 2. Traditional match
       const tradIds = await headwordIdsByTraditional(db, word);
-      if (tradIds.length > 0) return jsonResult({ results: await resolve(db, tradIds) });
+      if (tradIds.length > 0) return jsonResult({ results: await wordsByIds(db, tradIds) });
 
       // 3. Pinyin match (normalized concat form)
       const norm = normalize(word);
       if (norm.length > 0) {
         const pyIds = await headwordIdsByPinyinConcat(db, norm);
-        if (pyIds.length > 0) return jsonResult({ results: await resolve(db, pyIds) });
+        if (pyIds.length > 0) return jsonResult({ results: await wordsByIds(db, pyIds) });
       }
 
       return emptyResult();
@@ -56,9 +56,6 @@ export function register(server: McpServer, db: D1Database): void {
   );
 }
 
-async function resolve(db: D1Database, ids: number[]) {
-  const hws = await headwordsByIds(db, ids);
-  const forms = await formsByHeadwordIds(db, ids);
-  const grouped = groupFormsByHeadword(forms);
-  return hws.map((h) => shapeWord(h, grouped.get(h.id) ?? []));
+async function wordsByIds(db: D1Database, ids: number[]) {
+  return loadWords(db, await headwordsByIds(db, ids));
 }
