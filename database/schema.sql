@@ -26,9 +26,9 @@ CREATE TABLE headwords (
 
 CREATE UNIQUE INDEX idx_headwords_simplified ON headwords(simplified);
 CREATE INDEX idx_headwords_radical    ON headwords(radical);
+CREATE INDEX idx_headwords_freq_rank  ON headwords(frequency_rank);
 CREATE INDEX idx_headwords_new_level  ON headwords(new_level);
 CREATE INDEX idx_headwords_old_level  ON headwords(old_level);
-CREATE INDEX idx_headwords_freq_rank  ON headwords(frequency_rank);
 
 CREATE TABLE forms (
   id               INTEGER PRIMARY KEY,
@@ -50,8 +50,8 @@ CREATE TABLE forms (
 );
 
 CREATE INDEX idx_forms_headword     ON forms(headword_id);
-CREATE INDEX idx_forms_pinyin_plain ON forms(pinyin_plain);
 CREATE INDEX idx_forms_traditional  ON forms(traditional);
+CREATE INDEX idx_forms_pinyin_plain ON forms(pinyin_plain);
 
 CREATE VIRTUAL TABLE gloss_fts USING fts5(
   gloss_en,
