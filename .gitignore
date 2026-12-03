@@ -154,4 +154,4 @@ worker-configuration.d.ts
 docs/
 
 # Generated D1 seed (regenerable via `pnpm build-seed`)                                                
-sql/seed.sql
+database/seed.sql

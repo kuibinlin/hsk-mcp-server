@@ -291,8 +291,8 @@ pnpm dev
 
 # Seed local D1 database
 pnpm build-seed
-pnpm exec wrangler d1 execute DB --local --file=sql/schema.sql
-pnpm exec wrangler d1 execute DB --local --file=sql/seed.sql
+pnpm exec wrangler d1 execute DB --local --file=database/schema.sql
+pnpm exec wrangler d1 execute DB --local --file=database/seed.sql
 
 # Run tests
 pnpm test
@@ -324,10 +324,10 @@ src/
     rateLimit.ts        # Per-IP rate limiting (30/min via Workers Rate Limiting binding)
   tools/                # 13 tool handlers (one file each)
   resources/            # MCP resources (meta, level lists)
-sql/
+database/
   schema.sql            # D1 DDL (tables, indexes, FTS5)
 scripts/
-  build-seed.ts         # complete.json -> sql/seed.sql
+  build-seed.ts         # complete.json -> database/seed.sql
   verify-dataset.ts     # Dataset invariant checks
 ```
 

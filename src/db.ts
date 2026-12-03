@@ -1,7 +1,7 @@
 // Typed D1 query helpers for the HSK vocabulary database.
 // Thin wrappers around prepared statements — no business logic.
 
-// ── Row types (mirror sql/schema.sql) ────────────────────────────────
+// ── Row types (mirror database/schema.sql) ────────────────────────────────
 
 export interface HeadwordRow {
   id: number;

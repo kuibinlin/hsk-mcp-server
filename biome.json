@@ -12,7 +12,7 @@
       "test/**/*.ts",
       "*.json",
       "!!**/complete.json",
-      "!!**/sql/seed.sql"
+      "!!**/database/seed.sql"
     ]
   },
   "formatter": {
