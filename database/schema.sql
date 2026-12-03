@@ -5,11 +5,11 @@
 -- form_key derivation: sha256(simplified|traditional|pinyin)[:12] using the case-preserving tone-marked pinyin.
 -- Verified zero collisions across 12,623 forms; tone-stripped variants collide on within-headword tone differences.
 
+DROP TABLE IF EXISTS forms;
+DROP TABLE IF EXISTS headwords;
 DROP TABLE IF EXISTS hanzi_fts;
 DROP TABLE IF EXISTS pinyin_fts;
 DROP TABLE IF EXISTS gloss_fts;
-DROP TABLE IF EXISTS forms;
-DROP TABLE IF EXISTS headwords;
 
 CREATE TABLE headwords (
   id               INTEGER PRIMARY KEY,
