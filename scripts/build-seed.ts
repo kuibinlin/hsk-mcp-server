@@ -1,29 +1,45 @@
-import { createHash } from "node:crypto";
-import { readFile, stat, writeFile } from "node:fs/promises";
+// Builds database/seed.sql from complete.json.
+//
+// Run from the repo root with `pnpm build-seed`. The output is git-ignored;
+// load it into D1 after database/schema.sql (see the README).
+//
+// Each dataset entry becomes one `headwords` row. Each of its pronunciations
+// becomes one `forms` row, plus one row in each of the three search tables.
+
+import { stat, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { stripTones, toConcat } from "../src/pinyin.js";
-import { type RawHskDataset, RawHskDatasetSchema } from "../src/schemas/rawHsk.js";
+import type { RawForm, RawHskDataset, RawHskEntry } from "../src/schemas/rawHsk.js";
+import { FREQUENCY_SENTINEL_THRESHOLD, formKey, loadDataset } from "./lib/dataset.js";
 
-const DATASET_PATH = resolve(process.cwd(), "complete.json");
 const OUTPUT_PATH = resolve(process.cwd(), "database/seed.sql");
 
-const FREQUENCY_SENTINEL_THRESHOLD = 100_000;
+// ── SQL helpers ──────────────────────────────────────────────────────
 
-function sqlString(value: string): string {
+type SqlValue = string | number | null;
+
+function sqlLiteral(value: SqlValue): string {
+  if (value === null) return "NULL";
+  if (typeof value === "number") return String(value);
   return `'${value.replace(/'/g, "''")}'`;
 }
 
-function sqlNullable(value: number | null): string {
-  return value === null ? "NULL" : String(value);
+/**
+ * Build one INSERT statement. Column names and values come from the same
+ * object, so they cannot get out of step with each other.
+ */
+function insertStatement(table: string, row: Record<string, SqlValue>): string {
+  const columns = Object.keys(row).join(", ");
+  const values = Object.values(row).map(sqlLiteral).join(", ");
+  return `INSERT INTO ${table} (${columns}) VALUES (${values});`;
 }
 
-function formKey(simplified: string, traditional: string, pinyin: string): string {
-  return createHash("sha256")
-    .update(`${simplified}|${traditional}|${pinyin}`)
-    .digest("hex")
-    .slice(0, 12);
-}
+// ── Derived values ───────────────────────────────────────────────────
 
+/**
+ * Turn level tags such as ["new-4", "old-3"] into one level per scheme.
+ * A few words carry two tags for the same scheme; they get the lowest level.
+ */
 function deriveLevels(levels: readonly string[]): {
   newLevel: number | null;
   oldLevel: number | null;
@@ -42,20 +58,77 @@ function deriveLevels(levels: readonly string[]): {
   return { newLevel, oldLevel };
 }
 
+/**
+ * Rank every word by frequency: 1 is the most common (lowest frequency value).
+ * Words that share a frequency keep their dataset order, so every rank is
+ * unique. Off-chart words get null.
+ * Returns one entry per dataset entry, in dataset order.
+ */
 function buildFrequencyRanks(dataset: RawHskDataset): (number | null)[] {
   const eligible = dataset
     .map((entry, index) => ({ index, frequency: entry.frequency }))
     .filter((row) => row.frequency < FREQUENCY_SENTINEL_THRESHOLD);
   eligible.sort((a, b) => a.frequency - b.frequency);
+
   const ranks: (number | null)[] = new Array(dataset.length).fill(null);
-  for (let r = 0; r < eligible.length; r++) {
-    const row = eligible[r];
-    if (row !== undefined) ranks[row.index] = r + 1;
+  for (const [position, row] of eligible.entries()) {
+    ranks[row.index] = position + 1;
   }
   return ranks;
 }
 
-type Buckets = {
+// ── Rows ─────────────────────────────────────────────────────────────
+// The keys of each object are the column names in database/schema.sql.
+
+function headwordRow(id: number, entry: RawHskEntry, rank: number | null) {
+  const { newLevel, oldLevel } = deriveLevels(entry.level);
+  const isOffChart = entry.frequency >= FREQUENCY_SENTINEL_THRESHOLD;
+  return {
+    id,
+    simplified: entry.simplified,
+    radical: entry.radical,
+    frequency: entry.frequency,
+    frequency_rank: rank,
+    frequency_rarity: isOffChart ? "off_chart" : "common",
+    pos_tags: JSON.stringify(entry.pos),
+    level_tags: JSON.stringify(entry.level),
+    new_level: newLevel,
+    old_level: oldLevel,
+  };
+}
+
+function formRow(
+  id: number,
+  headwordId: number,
+  formIndex: number,
+  simplified: string,
+  form: RawForm,
+) {
+  const { pinyin, numeric, wadegiles, bopomofo, romatzyh } = form.transcriptions;
+  return {
+    id,
+    headword_id: headwordId,
+    form_index: formIndex,
+    form_key: formKey(simplified, form.traditional, pinyin),
+    traditional: form.traditional,
+    pinyin,
+    pinyin_plain: stripTones(pinyin),
+    pinyin_concat: toConcat(pinyin),
+    numeric,
+    wadegiles,
+    bopomofo,
+    romatzyh,
+    meanings_json: JSON.stringify(form.meanings),
+    classifiers_json: JSON.stringify(form.classifiers),
+    gloss_en: form.meanings.join("; "),
+    hanzi_concat: simplified + form.traditional,
+  };
+}
+
+// ── Statements ───────────────────────────────────────────────────────
+
+/** The INSERT statements for each table, in the order they must run. */
+type SeedStatements = {
   headwords: string[];
   forms: string[];
   glossFts: string[];
@@ -63,8 +136,8 @@ type Buckets = {
   hanziFts: string[];
 };
 
-function emit(dataset: RawHskDataset, ranks: (number | null)[]): Buckets {
-  const buckets: Buckets = {
+function buildStatements(dataset: RawHskDataset, ranks: (number | null)[]): SeedStatements {
+  const statements: SeedStatements = {
     headwords: [],
     forms: [],
     glossFts: [],
@@ -72,48 +145,37 @@ function emit(dataset: RawHskDataset, ranks: (number | null)[]): Buckets {
     hanziFts: [],
   };
 
-  let headwordId = 0;
   let formId = 0;
 
   for (const [i, entry] of dataset.entries()) {
-    headwordId++;
-    const rarity = entry.frequency >= FREQUENCY_SENTINEL_THRESHOLD ? "off_chart" : "common";
-    const { newLevel, oldLevel } = deriveLevels(entry.level);
-    const rank = ranks[i] ?? null;
-    buckets.headwords.push(
-      `INSERT INTO headwords (id, simplified, radical, frequency, frequency_rank, frequency_rarity, pos_tags, level_tags, new_level, old_level) VALUES (${headwordId}, ${sqlString(entry.simplified)}, ${sqlString(entry.radical)}, ${entry.frequency}, ${sqlNullable(rank)}, ${sqlString(rarity)}, ${sqlString(JSON.stringify(entry.pos))}, ${sqlString(JSON.stringify(entry.level))}, ${sqlNullable(newLevel)}, ${sqlNullable(oldLevel)});`,
-    );
+    const headwordId = i + 1;
+    const headword = headwordRow(headwordId, entry, ranks[i] ?? null);
+    statements.headwords.push(insertStatement("headwords", headword));
 
-    for (const [j, form] of entry.forms.entries()) {
+    for (const [formIndex, rawForm] of entry.forms.entries()) {
       formId++;
-      const pinyin = form.transcriptions.pinyin;
-      const pinyinPlain = stripTones(pinyin);
-      const pinyinConcat = toConcat(pinyin);
-      const key = formKey(entry.simplified, form.traditional, pinyin);
-      const meaningsJson = JSON.stringify(form.meanings);
-      const classifiersJson = JSON.stringify(form.classifiers);
-      const glossEn = form.meanings.join("; ");
-      const hanziConcat = entry.simplified + form.traditional;
+      const form = formRow(formId, headwordId, formIndex, entry.simplified, rawForm);
+      statements.forms.push(insertStatement("forms", form));
 
-      buckets.forms.push(
-        `INSERT INTO forms (id, headword_id, form_index, form_key, traditional, pinyin, pinyin_plain, pinyin_concat, numeric, wadegiles, bopomofo, romatzyh, meanings_json, classifiers_json, gloss_en, hanzi_concat) VALUES (${formId}, ${headwordId}, ${j}, ${sqlString(key)}, ${sqlString(form.traditional)}, ${sqlString(pinyin)}, ${sqlString(pinyinPlain)}, ${sqlString(pinyinConcat)}, ${sqlString(form.transcriptions.numeric)}, ${sqlString(form.transcriptions.wadegiles)}, ${sqlString(form.transcriptions.bopomofo)}, ${sqlString(form.transcriptions.romatzyh)}, ${sqlString(meaningsJson)}, ${sqlString(classifiersJson)}, ${sqlString(glossEn)}, ${sqlString(hanziConcat)});`,
+      // Each search table copies one text column and reuses the form id as
+      // its rowid, so a search hit joins straight back to `forms`.
+      statements.glossFts.push(
+        insertStatement("gloss_fts", { rowid: formId, gloss_en: form.gloss_en }),
       );
-      buckets.glossFts.push(
-        `INSERT INTO gloss_fts (rowid, gloss_en) VALUES (${formId}, ${sqlString(glossEn)});`,
+      statements.pinyinFts.push(
+        insertStatement("pinyin_fts", { rowid: formId, pinyin_concat: form.pinyin_concat }),
       );
-      buckets.pinyinFts.push(
-        `INSERT INTO pinyin_fts (rowid, pinyin_concat) VALUES (${formId}, ${sqlString(pinyinConcat)});`,
-      );
-      buckets.hanziFts.push(
-        `INSERT INTO hanzi_fts (rowid, hanzi_concat) VALUES (${formId}, ${sqlString(hanziConcat)});`,
+      statements.hanziFts.push(
+        insertStatement("hanzi_fts", { rowid: formId, hanzi_concat: form.hanzi_concat }),
       );
     }
   }
 
-  return buckets;
+  return statements;
 }
 
-function assemble(buckets: Buckets): string {
+/** Join the statements into the text of seed.sql: headwords first, then forms. */
+function renderSeedFile(statements: SeedStatements): string {
   const lines: string[] = [
     "-- HSK MCP Server seed data",
     "-- Generated by scripts/build-seed.ts from complete.json.",
@@ -121,36 +183,37 @@ function assemble(buckets: Buckets): string {
     "-- Dataset: complete.json from drkameleon/complete-hsk-vocabulary",
     "",
     "-- headwords",
-    ...buckets.headwords,
+    ...statements.headwords,
     "",
     "-- forms",
-    ...buckets.forms,
+    ...statements.forms,
     "",
     "-- gloss_fts",
-    ...buckets.glossFts,
+    ...statements.glossFts,
     "",
     "-- pinyin_fts",
-    ...buckets.pinyinFts,
+    ...statements.pinyinFts,
     "",
     "-- hanzi_fts",
-    ...buckets.hanziFts,
+    ...statements.hanziFts,
     "",
   ];
   return lines.join("\n");
 }
 
+// ── Entry point ──────────────────────────────────────────────────────
+
 async function main(): Promise<void> {
-  const raw = await readFile(DATASET_PATH, "utf8");
-  const dataset = RawHskDatasetSchema.parse(JSON.parse(raw));
+  const { dataset } = await loadDataset();
   const ranks = buildFrequencyRanks(dataset);
-  const buckets = emit(dataset, ranks);
-  const sql = assemble(buckets);
-  await writeFile(OUTPUT_PATH, sql, "utf8");
+  const statements = buildStatements(dataset, ranks);
+  await writeFile(OUTPUT_PATH, renderSeedFile(statements), "utf8");
+
   const { size } = await stat(OUTPUT_PATH);
   console.log(`Wrote ${OUTPUT_PATH}`);
-  console.log(`  headwords:  ${buckets.headwords.length.toLocaleString()}`);
-  console.log(`  forms:      ${buckets.forms.length.toLocaleString()}`);
-  console.log(`  fts rows:   ${buckets.glossFts.length.toLocaleString()} per index × 3`);
+  console.log(`  headwords:  ${statements.headwords.length.toLocaleString()}`);
+  console.log(`  forms:      ${statements.forms.length.toLocaleString()}`);
+  console.log(`  fts rows:   ${statements.glossFts.length.toLocaleString()} per index × 3`);
   console.log(`  bytes:      ${size.toLocaleString()}`);
 }
 

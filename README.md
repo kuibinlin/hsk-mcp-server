@@ -329,6 +329,7 @@ database/
 scripts/
   build-seed.ts         # complete.json -> database/seed.sql
   verify-dataset.ts     # Dataset invariant checks
+  lib/dataset.ts        # Shared by both scripts: dataset loading, form keys
 ```
 
 ### Dataset integrity
