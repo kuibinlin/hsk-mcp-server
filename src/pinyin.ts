@@ -33,6 +33,10 @@ const TONE_MAP: Record<string, string> = {
   ǚ: "v",
   ǜ: "v",
   ü: "v",
+  // n carries the tone in syllables without a vowel, such as ǹg (嗯).
+  ń: "n",
+  ň: "n",
+  ǹ: "n",
   Ā: "a",
   Á: "a",
   Ǎ: "a",
@@ -58,9 +62,12 @@ const TONE_MAP: Record<string, string> = {
   Ǚ: "v",
   Ǜ: "v",
   Ü: "v",
+  Ń: "n",
+  Ň: "n",
+  Ǹ: "n",
 };
 
-/** Replace tone-marked vowels with plain ones (ü becomes v) and lower-case the rest. */
+/** Replace tone-marked letters with plain ones (ü becomes v) and lower-case the rest. */
 export function stripTones(input: string): string {
   let out = "";
   for (const ch of input) {

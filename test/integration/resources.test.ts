@@ -6,15 +6,19 @@ import type { WordBrief } from "../../src/shape.js";
 import { openTestDatabase } from "../helpers/d1.js";
 import { connectTestClient, TEST_DATASET_VERSION } from "../helpers/mcpClient.js";
 
-/** Number of words at each HSK 3.0 level in the dataset. */
+/**
+ * Number of words at each HSK 3.0 level in the dataset. A word the syllabus
+ * lists at two levels counts at both, and one it lists twice at the same
+ * level (two readings) counts once.
+ */
 const LEVEL_SIZES = [
   [1, 300],
-  [2, 197],
-  [3, 491],
-  [4, 990],
-  [5, 1579],
-  [6, 1777],
-  [7, 5562],
+  [2, 198],
+  [3, 499],
+  [4, 997],
+  [5, 1595],
+  [6, 1794],
+  [7, 5585],
 ] as const;
 
 let client: Client;
@@ -70,7 +74,8 @@ describe("hsk://level/{n}", () => {
 
     expect(list.level).toBe(level);
     expect(list.words).toHaveLength(size);
-    expect(list.words.every((w) => w.new_level === level)).toBe(true);
+    // new_level is a word's lowest level, so it is never above the list's level.
+    expect(list.words.every((w) => w.new_level <= level)).toBe(true);
   });
 
   it("starts with the most frequent word", async () => {
@@ -91,15 +96,24 @@ describe("hsk://level/{n}", () => {
     });
   });
 
-  it("covers every word that has an HSK 3.0 level, exactly once", async () => {
-    const total = LEVEL_SIZES.reduce((sum, [, size]) => sum + size, 0);
+  it("covers every word of the dataset", async () => {
     const lists = await Promise.all(
       LEVEL_SIZES.map(([level]) => readJson<LevelList>(`hsk://level/${level}`)),
     );
     const words = lists.flatMap((l) => l.words.map((w) => w.simplified));
 
-    expect(words).toHaveLength(total);
-    expect(new Set(words).size).toBe(total);
+    expect(new Set(words).size).toBe(HEADWORD_COUNT);
+  });
+
+  it("lists a word at every level the syllabus has it at", async () => {
+    // 好 is hǎo (good) at level 1 and hào (to like) at level 5.
+    const [level1, level5] = await Promise.all([
+      readJson<LevelList>("hsk://level/1"),
+      readJson<LevelList>("hsk://level/5"),
+    ]);
+
+    expect(level1.words.map((w) => w.simplified)).toContain("好");
+    expect(level5.words.map((w) => w.simplified)).toContain("好");
   });
 });
 

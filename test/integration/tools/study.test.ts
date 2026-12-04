@@ -46,6 +46,14 @@ describe("hsk_build_study_set", () => {
     expect(next_cursor).toEqual(expect.any(String));
   });
 
+  it("includes a word at each level the syllabus lists it at", async () => {
+    // 好 is hǎo (good) at level 1 and hào (to like) at level 5.
+    const level5 = await collectAllPages("hsk_build_study_set", { level: 5 });
+
+    expect(level5).toContain("好");
+    expect(level5).toHaveLength(1595);
+  });
+
   it("ignores the scheme argument that older clients may still send", async () => {
     // The tool once took scheme: "new" | "old". Only HSK 3.0 is left.
     expect(await studySet({ level: 2, scheme: "old" })).toEqual(await studySet({ level: 2 }));
@@ -59,11 +67,11 @@ describe("hsk_build_study_set", () => {
   });
 
   it("pages through the longest level without stopping early", async () => {
-    // HSK 3.0 level 7 is 5,562 words: 279 pages.
+    // HSK 3.0 level 7 is 5,585 words: 280 pages.
     const all = await collectAllPages("hsk_build_study_set", { level: 7 });
 
-    expect(all).toHaveLength(5562);
-    expect(new Set(all).size).toBe(5562);
+    expect(all).toHaveLength(5585);
+    expect(new Set(all).size).toBe(5585);
   });
 
   it.each([

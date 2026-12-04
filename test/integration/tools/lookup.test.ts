@@ -102,13 +102,16 @@ describe("hsk_lookup", () => {
   });
 
   // A query may write ü as "ü", "v" or "u:". complete.json writes erhua as a
-  // separate "r", and a query may also run its syllables together.
+  // separate "r", and a query may also run its syllables together. 嗯 is ǹg,
+  // a syllable with no vowel.
   it.each([
     ["略", "lüè"],
     ["略", "lve"],
     ["略", "lu:e4"],
     ["略", "lu:è"],
     ["闺女", "guī nü"],
+    ["嗯", "ǹg"],
+    ["嗯", "ng4"],
     ["没法儿", "méifǎr"],
     ["离谱儿", "li2 pu3r"],
     ["电动车", "diàndòngchē"],

@@ -17,7 +17,8 @@ export function register(server: McpServer, ctx: ToolContext): void {
       description:
         "Build a study set of HSK words for a given level, ordered by frequency (most common first). " +
         "Each word includes simplified/traditional characters, pinyin, part of speech, meanings, " +
-        "radical, frequency rank, and HSK levels. Paginated (20 per page).",
+        "radical, frequency rank, and HSK levels. A word the syllabus teaches at several levels " +
+        "is in the set of each one. Paginated (20 per page).",
       inputSchema: z.object({
         level: HskLevelSchema,
         cursor: CursorSchema,

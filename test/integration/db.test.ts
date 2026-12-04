@@ -216,6 +216,24 @@ describe("headwordsByLevel", () => {
     expect(rows.every((r) => r.new_level === 1)).toBe(true);
   });
 
+  it("returns a word at every level it is listed at", async () => {
+    // 好 is hǎo (good) at level 1 and hào (to like) at level 5.
+    const level1 = await headwordsByLevel(db, 1);
+    const level5 = await headwordsByLevel(db, 5);
+    const level3 = await headwordsByLevel(db, 3);
+
+    expect(level1.map((r) => r.simplified)).toContain("好");
+    expect(level5.map((r) => r.simplified)).toContain("好");
+    expect(level3.map((r) => r.simplified)).not.toContain("好");
+  });
+
+  it("returns only words tagged with the level", async () => {
+    const rows = await headwordsByLevel(db, 5);
+
+    expect(rows).toHaveLength(1595);
+    expect(rows.every((r) => (JSON.parse(r.level_tags) as string[]).includes("new-5"))).toBe(true);
+  });
+
   it("orders by frequency rank, with unranked words last", async () => {
     const rows = await headwordsByLevel(db, 1);
 

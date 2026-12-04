@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   buildFrequencyRanks,
   buildStatements,
-  deriveLevel,
   insertStatement,
+  levelNumbers,
   renderSeedFile,
 } from "../../../scripts/lib/seed.js";
 import type { RawHskEntry } from "../../../src/schemas/rawHsk.js";
@@ -56,14 +56,18 @@ describe("insertStatement", () => {
   });
 });
 
-describe("deriveLevel", () => {
+describe("levelNumbers", () => {
   it("reads the level from its tag", () => {
-    expect(deriveLevel(["new-4"])).toBe(4);
-    expect(deriveLevel(["new-7"])).toBe(7);
+    expect(levelNumbers(["new-4"])).toEqual([4]);
+    expect(levelNumbers(["new-7"])).toEqual([7]);
   });
 
-  it("takes the lowest level when a word is listed at several", () => {
-    expect(deriveLevel(["new-5", "new-1"])).toBe(1);
+  it("lists every level of a word, lowest first", () => {
+    expect(levelNumbers(["new-5", "new-1"])).toEqual([1, 5]);
+  });
+
+  it("lists a level once when it is tagged twice", () => {
+    expect(levelNumbers(["new-3", "new-3"])).toEqual([3]);
   });
 });
 
@@ -163,6 +167,14 @@ describe("buildStatements", () => {
     // 好 is tagged new-1 and new-5, 阿姨 new-4: (..., level_tags, new_level)
     expect(statements.headwords[0]).toMatch(/, 1\);$/);
     expect(statements.headwords[1]).toMatch(/, 4\);$/);
+  });
+
+  it("emits one level row for every level a word is listed at", () => {
+    expect(statements.headwordLevels).toEqual([
+      "INSERT INTO headword_levels (level, headword_id) VALUES (1, 1);",
+      "INSERT INTO headword_levels (level, headword_id) VALUES (5, 1);",
+      "INSERT INTO headword_levels (level, headword_id) VALUES (4, 2);",
+    ]);
   });
 });
 

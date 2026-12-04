@@ -4,8 +4,9 @@
 // writes the result to disk, and the integration tests load the same
 // statements into an in-memory database.
 //
-// Each dataset entry becomes one `headwords` row. Each of its pronunciations
-// becomes one `forms` row, plus one row in each of the three search tables.
+// Each dataset entry becomes one `headwords` row, plus one `headword_levels`
+// row for every level it is listed at. Each of its pronunciations becomes one
+// `forms` row, plus one row in each of the three search tables.
 
 import { normalize, toPlain } from "../../src/pinyin.js";
 import type { RawForm, RawHskDataset, RawHskEntry, RawHskLevel } from "../../src/schemas/rawHsk.js";
@@ -34,11 +35,12 @@ export function insertStatement(table: string, row: Record<string, SqlValue>): s
 // ── Derived values ───────────────────────────────────────────────────
 
 /**
- * Turn level tags such as ["new-1", "new-5"] into the word's HSK level.
- * A word listed at several levels gets the lowest one.
+ * Turn level tags such as ["new-5", "new-1"] into level numbers: [1, 5].
+ * Each level appears once, lowest first.
  */
-export function deriveLevel(levels: readonly RawHskLevel[]): number {
-  return Math.min(...levels.map((tag) => Number(tag.slice("new-".length))));
+export function levelNumbers(tags: readonly RawHskLevel[]): number[] {
+  const numbers = tags.map((tag) => Number(tag.slice("new-".length)));
+  return [...new Set(numbers)].sort((a, b) => a - b);
 }
 
 /**
@@ -74,7 +76,8 @@ function headwordRow(id: number, entry: RawHskEntry, rank: number | null) {
     frequency_rarity: isOffChart ? "off_chart" : "common",
     pos_tags: JSON.stringify(entry.pos),
     level_tags: JSON.stringify(entry.level),
-    new_level: deriveLevel(entry.level),
+    // The lowest level. Every level the word is listed at goes to headword_levels.
+    new_level: Math.min(...levelNumbers(entry.level)),
   };
 }
 
@@ -112,6 +115,7 @@ function formRow(
 /** The INSERT statements for each table, in the order they must run. */
 export type SeedStatements = {
   headwords: string[];
+  headwordLevels: string[];
   forms: string[];
   glossFts: string[];
   pinyinFts: string[];
@@ -121,6 +125,7 @@ export type SeedStatements = {
 export function buildStatements(dataset: RawHskDataset, ranks: (number | null)[]): SeedStatements {
   const statements: SeedStatements = {
     headwords: [],
+    headwordLevels: [],
     forms: [],
     glossFts: [],
     pinyinFts: [],
@@ -133,6 +138,12 @@ export function buildStatements(dataset: RawHskDataset, ranks: (number | null)[]
     const headwordId = i + 1;
     const headword = headwordRow(headwordId, entry, ranks[i] ?? null);
     statements.headwords.push(insertStatement("headwords", headword));
+
+    for (const level of levelNumbers(entry.level)) {
+      statements.headwordLevels.push(
+        insertStatement("headword_levels", { level, headword_id: headwordId }),
+      );
+    }
 
     for (const [formIndex, rawForm] of entry.forms.entries()) {
       formId++;
@@ -156,7 +167,7 @@ export function buildStatements(dataset: RawHskDataset, ranks: (number | null)[]
   return statements;
 }
 
-/** Join the statements into the text of seed.sql: headwords first, then forms. */
+/** Join the statements into the text of seed.sql: headwords first, then the rows that refer to them. */
 export function renderSeedFile(statements: SeedStatements): string {
   const lines: string[] = [
     "-- HSK MCP Server seed data",
@@ -166,6 +177,9 @@ export function renderSeedFile(statements: SeedStatements): string {
     "",
     "-- headwords",
     ...statements.headwords,
+    "",
+    "-- headword_levels",
+    ...statements.headwordLevels,
     "",
     "-- forms",
     ...statements.forms,

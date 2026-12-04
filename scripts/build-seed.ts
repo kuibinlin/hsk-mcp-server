@@ -40,6 +40,7 @@ async function main(): Promise<void> {
   const { size } = await stat(OUTPUT_PATH);
   console.log(`Wrote ${OUTPUT_PATH}`);
   console.log(`  headwords:  ${statements.headwords.length.toLocaleString()}`);
+  console.log(`  level rows: ${statements.headwordLevels.length.toLocaleString()}`);
   console.log(`  forms:      ${statements.forms.length.toLocaleString()}`);
   console.log(`  fts rows:   ${statements.glossFts.length.toLocaleString()} per index × 3`);
   console.log(`  bytes:      ${size.toLocaleString()}`);

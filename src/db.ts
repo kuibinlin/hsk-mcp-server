@@ -133,6 +133,11 @@ export async function headwordIdsByPinyinConcat(
 // between two pages.
 const FREQ_ORDER = "frequency_rank IS NULL, frequency_rank, id";
 
+// The words of one HSK level. A word listed at several levels has a row in
+// headword_levels for each, so it is found at every one of them.
+// `headwords.new_level` holds only the lowest and is for display.
+const IN_LEVEL = "id IN (SELECT headword_id FROM headword_levels WHERE level = ?)";
+
 export async function headwordsByRadical(
   db: D1Database,
   radical: string,
@@ -148,7 +153,7 @@ export async function headwordsByRadical(
 
 export async function headwordsByLevel(db: D1Database, level: number): Promise<HeadwordRow[]> {
   const { results } = await db
-    .prepare(`SELECT * FROM headwords WHERE new_level = ? ORDER BY ${FREQ_ORDER}`)
+    .prepare(`SELECT * FROM headwords WHERE ${IN_LEVEL} ORDER BY ${FREQ_ORDER}`)
     .bind(level)
     .all<HeadwordRow>();
   return results;
@@ -160,7 +165,7 @@ export async function formsByLevel(db: D1Database, level: number): Promise<FormR
     .prepare(
       `SELECT f.* FROM forms f
        JOIN headwords h ON h.id = f.headword_id
-       WHERE h.new_level = ?
+       WHERE h.${IN_LEVEL}
        ORDER BY h.frequency_rank IS NULL, h.frequency_rank, h.id, f.form_index`,
     )
     .bind(level)
@@ -177,7 +182,7 @@ export async function headwordsByLevelPaged(
   offset: number,
 ): Promise<HeadwordRow[]> {
   const { results } = await db
-    .prepare(`SELECT * FROM headwords WHERE new_level = ? ORDER BY ${FREQ_ORDER} LIMIT ? OFFSET ?`)
+    .prepare(`SELECT * FROM headwords WHERE ${IN_LEVEL} ORDER BY ${FREQ_ORDER} LIMIT ? OFFSET ?`)
     .bind(level, limit, offset)
     .all<HeadwordRow>();
   return results;
@@ -199,7 +204,7 @@ export async function suggestWords(
   const { results } = await db
     .prepare(
       `SELECT * FROM headwords
-       WHERE new_level = ? AND simplified NOT IN (SELECT value FROM json_each(?))
+       WHERE ${IN_LEVEL} AND simplified NOT IN (SELECT value FROM json_each(?))
        ORDER BY ${FREQ_ORDER} LIMIT ? OFFSET ?`,
     )
     .bind(level, JSON.stringify(excludeSimplified), limit, offset)

@@ -163,7 +163,8 @@ It takes any text and picks out the Chinese characters, simplified or traditiona
 **Notes:**
 
 - Tool names use underscores (`hsk_lookup`) instead of dot notation (`hsk.lookup`) for compatibility with Claude Desktop, which only allows `[a-zA-Z0-9_-]` in tool names.
-- `level` is an HSK 3.0 level from 1 to 7, where 7 stands for the 7-9 band. Results call it `new_level`, and `levels` lists every level a word appears at, such as `["new-1", "new-5"]`.
+- `level` is an HSK 3.0 level from 1 to 7, where 7 stands for the 7-9 band.
+- The syllabus lists 71 words at more than one level, one sense at each: 好 is hǎo (good) at level 1 and hào (to like) at level 5. Such a word appears in the study set and the list of every level it belongs to. In results, `levels` gives them all, such as `["new-1", "new-5"]`, and `new_level` is the lowest.
 - Paginated tools return 20 results per page with a `next_cursor` for fetching more.
 - All meanings are in English.
 
@@ -180,7 +181,7 @@ The server also exposes MCP resources — read-only data the client can fetch di
 **How to use resources:** MCP clients can read these URIs to get bulk data. Unlike tools (which the AI calls on your behalf), resources are fetched as context. For example:
 
 - `hsk://meta` — useful for checking the dataset version and total word count
-- `hsk://level/3` — returns the full HSK 3 vocabulary (491 words) with pinyin and meanings, which the AI can use as reference material for a study session
+- `hsk://level/3` — returns the full HSK 3 vocabulary (499 words) with pinyin and meanings, which the AI can use as reference material for a study session
 
 Resources return brief word data (simplified, pinyin, meanings, HSK level). For full details on a specific word (part of speech, transcriptions, frequency rank, classifiers), use the tools instead.
 
@@ -203,7 +204,7 @@ Each word entry includes:
 - **5 transcription systems**: pinyin (tone marks), numeric (tone numbers), Wade-Giles, Bopomofo/Zhuyin, Gwoyeu Romatzyh
 - **English meanings** and **measure words** (classifiers)
 - **Radical** (部首)
-- **HSK 3.0 level** (1-6, and 7 for the 7-9 band), following the 2025 syllabus
+- **HSK 3.0 level** (1-6, and 7 for the 7-9 band), following the 2025 syllabus; a word taught at several levels lists them all
 - **Frequency rank** among HSK vocabulary (1 = most common)
 - **Part of speech** tags
 - **Multiple pronunciation forms** for polyphones (e.g. 好 = hǎo / hào)
@@ -246,9 +247,11 @@ MCP Client (Claude, Cursor, etc.)
 
 ### Tables
 
-The database has two core tables and three search indexes:
+The database has three tables and three search indexes:
 
 **`headwords`** — one row per word (10,896 rows). Holds properties of the word itself: simplified characters (unique key), radical, frequency rank, HSK level, parts of speech. These don't change across pronunciations.
+
+**`headword_levels`** — one row per level a word is listed at (10,968 rows). Most words have one row. The 71 words the syllabus teaches at two or three levels have one for each, which is how a level's list finds all of its words. `headwords.new_level` keeps only the lowest level, for display.
 
 **`forms`** — one row per pronunciation (11,978 rows). A word can have multiple pronunciations (polyphones) — e.g. 好 has hǎo (good) and hào (to like). Each gets its own row with all 5 transcription systems, English meanings, and classifiers. Linked to headwords via `headword_id`.
 
@@ -517,6 +520,7 @@ Dataset: `complete.json` is maintained in this repository. It uses the file form
 
 - **Word list and levels:** they follow the 2025 HSK 3.0 syllabus only. The HSK 2.0 levels were removed, 839 words were added and 1,413 were removed.
 - **Readings:** corrected where the upstream reading was not the one the syllabus teaches, and each added word's romanisations were generated from its pinyin.
+- **Parts of speech:** 71 words that had none take theirs from the HSK 3.0 standard, as transcribed in [ivankra/hsk30](https://github.com/ivankra/hsk30).
 - **Unchanged from upstream:** the meanings, romanisations, frequencies and radicals of the words that were kept.
 
 Traditional forms and pinyin for the added words come from [CC-CEDICT](https://cc-cedict.org/wiki/) (CC BY-SA 4.0), and their radicals from [Make Me a Hanzi](https://github.com/skishore/makemeahanzi).

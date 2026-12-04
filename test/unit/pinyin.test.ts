@@ -70,6 +70,12 @@ describe("toPlain", () => {
     expect(toPlain("guī ˙nu:")).toBe("gui nv");
   });
 
+  it("keeps the n of a syllable that has no vowel", () => {
+    // 嗯 is ǹg: the tone mark sits on the n.
+    expect(toPlain("ǹg")).toBe("ng");
+    expect(toPlain("Ńg ňg")).toBe("ng ng");
+  });
+
   it("removes punctuation", () => {
     expect(toPlain("xī'ān, nǐ hǎo!")).toBe("xian ni hao");
   });

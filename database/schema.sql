@@ -16,10 +16,11 @@
 -- Verified zero collisions across 11,978 forms; tone-stripped variants collide on within-headword tone differences.
 
 -- ── Drop existing tables ─────────────────────────────────────────────
--- forms must be dropped before headwords, because forms.headword_id
--- references headwords. The three search tables can go in any order.
+-- forms and headword_levels must be dropped before headwords, because
+-- they reference it. The three search tables can go in any order.
 
 DROP TABLE IF EXISTS forms;
+DROP TABLE IF EXISTS headword_levels;
 DROP TABLE IF EXISTS headwords;
 DROP TABLE IF EXISTS hanzi_fts;
 DROP TABLE IF EXISTS pinyin_fts;
@@ -35,8 +36,9 @@ DROP TABLE IF EXISTS gloss_fts;
 --   pos_tags          JSON array of part-of-speech codes, e.g. ["n","v"].
 --   level_tags        JSON array of every level the word is listed at,
 --                     e.g. ["new-1","new-5"]. "new" means HSK 3.0.
---   new_level         HSK 3.0 level, 1-7: the lowest of level_tags.
---                     Level 7 stands for the 7-9 band.
+--   new_level         HSK 3.0 level, 1-7: the lowest of level_tags, shown
+--                     as the word's level. Level 7 stands for the 7-9 band.
+--                     To find the words of a level, use headword_levels.
 
 CREATE TABLE headwords (
   id               INTEGER PRIMARY KEY,
@@ -54,7 +56,18 @@ CREATE TABLE headwords (
 CREATE UNIQUE INDEX idx_headwords_simplified ON headwords(simplified);
 CREATE INDEX idx_headwords_radical    ON headwords(radical);
 CREATE INDEX idx_headwords_freq_rank  ON headwords(frequency_rank);
-CREATE INDEX idx_headwords_new_level  ON headwords(new_level);
+
+-- ── headword_levels: one row per level a word is listed at ───────────
+-- The syllabus lists some words at two or three levels, one sense at each:
+-- 好 is hǎo (good) at level 1 and hào (to like) at level 5. Such a word has
+-- one row here for each of its levels, so every level's list is complete.
+-- The primary key starts with level, so it also serves lookups by level.
+
+CREATE TABLE headword_levels (
+  level       INTEGER NOT NULL CHECK (level BETWEEN 1 AND 7),
+  headword_id INTEGER NOT NULL REFERENCES headwords(id),
+  PRIMARY KEY (level, headword_id)
+);
 
 -- ── forms: one row per pronunciation of a word ───────────────────────
 -- Most words have one form. Polyphones such as 好 (hǎo / hào) have several.
