@@ -410,6 +410,7 @@ view/strokes/
   sequence.ts           # Which character is current
   modes/                # One file per mode: watch.ts, practice.ts
   progressStrip.ts      # The row of small characters
+  scrollFade.ts         # Marks the edges of that row that hide more characters
   feedback.ts           # The line of text under the drawing
 ```
 

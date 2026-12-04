@@ -8,6 +8,7 @@ import { connectToHost, type Display, type Host } from "./host.js";
 import { createModes } from "./modes/index.js";
 import type { Mode, StartReason } from "./modes/mode.js";
 import { ProgressStrip } from "./progressStrip.js";
+import { fadeScrollEdges } from "./scrollFade.js";
 import { Sequence } from "./sequence.js";
 import { Stage } from "./stage.js";
 import { strings } from "./strings.js";
@@ -118,6 +119,7 @@ function showDisplay(next: Display): void {
 
 page.tabs.setAttribute("aria-label", strings.modes);
 page.strip.setAttribute("aria-label", strings.characters);
+fadeScrollEdges(page.strip);
 page.fullscreen.addEventListener("click", () => setFullscreen(!display.fullscreen));
 showNotice(strings.loading);
 

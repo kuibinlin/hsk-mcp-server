@@ -66,6 +66,7 @@
   --icon-size: 18px;
   --strip-item-size: 40px;
   --strip-item-radius: 12px;
+  --strip-fade-width: 36px; /* how far the fade reaches in where more characters are hidden */
 
   /* Type */
   --font: var(--font-sans, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
