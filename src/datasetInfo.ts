@@ -5,7 +5,7 @@
 // they cannot go stale without CI failing.
 
 export const HEADWORD_COUNT = 11_085;
-export const FORM_COUNT = 12_181;
+export const FORM_COUNT = 12_183;
 
 /** Format a count the way it is written in descriptions, e.g. 11,085. */
 export function formatCount(count: number): string {

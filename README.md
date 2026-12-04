@@ -2,7 +2,7 @@
 
 A remote [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that gives AI assistants structured access to the complete HSK Chinese vocabulary dataset. It exposes 14 tools and 9 resources covering word lookup, transcription conversion, frequency analysis, study set generation, stroke order, and more.
 
-**11,085 headwords / 12,181 pronunciation forms / HSK 1-9 (new 3.0) + HSK 1-6 (old 2.0)**
+**11,085 headwords / 12,183 pronunciation forms / HSK 1-9 (new 3.0) + HSK 1-6 (old 2.0)**
 
 > HSK 3.0 has 9 levels. Levels 1-6 are individual levels; levels 7-9 are grouped as a single advanced band. In this database, levels 7-9 are stored as level 7.
 
@@ -230,7 +230,7 @@ MCP Client (Claude, Cursor, etc.)
 |             |              |
 |         D1 (SQLite)        |
 |  11,085 headwords          |
-|  12,181 forms              |
+|  12,183 forms              |
 |  3 FTS5 indexes            |
 +---------------------------+
 ```
@@ -251,7 +251,7 @@ The database has two core tables and three search indexes:
 
 **`headwords`** — one row per word (11,085 rows). Holds properties of the word itself: simplified characters (unique key), radical, frequency rank, HSK levels, parts of speech. These don't change across pronunciations.
 
-**`forms`** — one row per pronunciation (12,181 rows). A word can have multiple pronunciations (polyphones) — e.g. 好 has hǎo (good) and hào (to like). Each gets its own row with all 5 transcription systems, English meanings, and classifiers. Linked to headwords via `headword_id`.
+**`forms`** — one row per pronunciation (12,183 rows). A word can have multiple pronunciations (polyphones) — e.g. 好 has hǎo (good) and hào (to like). Each gets its own row with all 5 transcription systems, English meanings, and classifiers. Linked to headwords via `headword_id`.
 
 ### Full-text search (FTS5)
 

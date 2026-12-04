@@ -99,15 +99,15 @@ export function runChecks(raw: Buffer, dataset: RawHskDataset): Check[] {
     {
       label: "file sha256",
       actual: createHash("sha256").update(raw).digest("hex"),
-      expected: "f831ddd08289ed973a301edbf0d994ebe1d34884b91924bf0e1e428eeef4718c",
+      expected: "2908cbcdfc2eeb21aa3f163373b612d04416e9a36189faf6ca5708eef09e4a86",
     },
     { label: "headwords", actual: dataset.length, expected: HEADWORD_COUNT },
     { label: "forms", actual: forms, expected: FORM_COUNT },
-    { label: "multi-form headwords", actual: multiFormHeadwords, expected: 834 },
+    { label: "multi-form headwords", actual: multiFormHeadwords, expected: 836 },
     {
       label: "polyphones",
       actual: polyphones,
-      expected: 591,
+      expected: 593,
       note: "distinct raw pinyin within a headword",
     },
     {
