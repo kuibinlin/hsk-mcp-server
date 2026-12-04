@@ -59,7 +59,7 @@ describe("hsk_lookup", () => {
       radical: "女",
       frequency_rank: 18,
       frequency_rarity: "common",
-      levels: ["new-1", "old-1"],
+      levels: ["new-1", "new-5", "old-1"],
       new_level: 1,
       old_level: 1,
     });
@@ -102,24 +102,25 @@ describe("hsk_lookup", () => {
     expect(simplified(await lookup(pinyin))).toEqual(["号", "好", "耗"].sort());
   });
 
-  // complete.json spells ü as "u:" in these words, and marks some neutral
-  // tones with a trailing 5.
+  // complete.json spells ü as "u:" in some of these words, writes erhua as
+  // a separate "r", and leaves a few words as one unbroken syllable string.
   it.each([
     ["略", "lüè"],
     ["略", "lve"],
     ["略", "lu:e4"],
     ["略", "lu:è"],
     ["闺女", "guī nü"],
-    ["胡同儿", "hútòngr"],
-    ["不一会儿", "bu4 yi1hui3r"],
+    ["没法儿", "méifǎr"],
+    ["离谱儿", "li2 pu3r"],
+    ["电动车", "diàn dòng chē"],
   ])("finds %s by pinyin written as %s", async (word, pinyin) => {
     expect(simplified(await lookup(pinyin))).toEqual([word]);
   });
 
   it("returns plain pinyin as letters and spaces only", async () => {
-    const { results } = await lookup("闺女");
+    const { results } = await lookup("略");
 
-    expect(results[0]?.forms[0]).toMatchObject({ pinyin: "guī ˙nu:", pinyin_plain: "gui nv" });
+    expect(results[0]?.forms[0]).toMatchObject({ pinyin: "lu:è", pinyin_plain: "lve" });
   });
 
   it("ignores punctuation around pinyin", async () => {

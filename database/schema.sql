@@ -11,9 +11,9 @@
 --
 -- Idempotent: every apply drops and recreates.
 -- Dataset: complete.json from drkameleon/complete-hsk-vocabulary
--- Invariants (see scripts/verify-dataset.ts): 11,470 headwords, 12,623 forms, 622 polyphones, 105 freq sentinels.
+-- Invariants (see scripts/verify-dataset.ts): 11,085 headwords, 12,181 forms, 591 polyphones, 887 freq sentinels.
 -- form_key derivation: sha256(simplified|traditional|pinyin)[:12] using the case-preserving tone-marked pinyin.
--- Verified zero collisions across 12,623 forms; tone-stripped variants collide on within-headword tone differences.
+-- Verified zero collisions across 12,181 forms; tone-stripped variants collide on within-headword tone differences.
 
 -- ── Drop existing tables ─────────────────────────────────────────────
 -- forms must be dropped before headwords, because forms.headword_id

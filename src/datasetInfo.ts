@@ -4,10 +4,10 @@
 // `pnpm verify-dataset` checks complete.json against these same numbers, so
 // they cannot go stale without CI failing.
 
-export const HEADWORD_COUNT = 11_470;
-export const FORM_COUNT = 12_623;
+export const HEADWORD_COUNT = 11_085;
+export const FORM_COUNT = 12_181;
 
-/** Format a count the way it is written in descriptions, e.g. 11,470. */
+/** Format a count the way it is written in descriptions, e.g. 11,085. */
 export function formatCount(count: number): string {
   return count.toLocaleString("en-US");
 }

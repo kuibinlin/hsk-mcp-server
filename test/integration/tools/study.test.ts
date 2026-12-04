@@ -60,16 +60,16 @@ describe("hsk_build_study_set", () => {
   it("pages through a whole level, each word exactly once", async () => {
     const all = await collectAllPages("hsk_build_study_set", { level: 1 });
 
-    expect(all).toHaveLength(506);
-    expect(new Set(all).size).toBe(506);
+    expect(all).toHaveLength(300);
+    expect(new Set(all).size).toBe(300);
   });
 
   it("pages through the longest level without stopping early", async () => {
-    // HSK 3.0 level 7 is 5,606 words: 281 pages.
+    // HSK 3.0 level 7 is 5,562 words: 279 pages.
     const all = await collectAllPages("hsk_build_study_set", { level: 7 });
 
-    expect(all).toHaveLength(5606);
-    expect(new Set(all).size).toBe(5606);
+    expect(all).toHaveLength(5562);
+    expect(new Set(all).size).toBe(5562);
   });
 
   it("returns an empty page for a level the scheme does not have", async () => {
@@ -164,7 +164,7 @@ describe("hsk_suggest_next", () => {
     const known = ["的", "了", "我"];
     const all = await collectAllPages("hsk_suggest_next", { level: 1, known });
 
-    expect(all).toHaveLength(506 - known.length);
+    expect(all).toHaveLength(300 - known.length);
     expect(all.filter((w) => known.includes(w))).toEqual([]);
   });
 

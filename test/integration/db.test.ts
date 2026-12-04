@@ -213,7 +213,7 @@ describe("headwordsByLevel", () => {
   it("returns every word of an HSK 3.0 level", async () => {
     const rows = await headwordsByLevel(db, "new", 1);
 
-    expect(rows).toHaveLength(506);
+    expect(rows).toHaveLength(300);
     expect(rows.every((r) => r.new_level === 1)).toBe(true);
   });
 
@@ -232,7 +232,7 @@ describe("headwordsByLevel", () => {
   });
 
   it("orders unranked words by id, so their order never changes between pages", async () => {
-    // HSK 3.0 level 7 has 63 words with no frequency rank.
+    // HSK 3.0 level 7 has 714 words with no frequency rank.
     const unranked = (await headwordsByLevel(db, "new", 7)).filter(
       (r) => r.frequency_rank === null,
     );
@@ -265,7 +265,7 @@ describe("headwordsByLevelPaged", () => {
   });
 
   it("returns a short page at the end of the level", async () => {
-    expect(await headwordsByLevelPaged(db, "new", 1, 20, 500)).toHaveLength(6);
+    expect(await headwordsByLevelPaged(db, "new", 1, 20, 290)).toHaveLength(10);
   });
 });
 

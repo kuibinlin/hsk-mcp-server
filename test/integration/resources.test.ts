@@ -8,13 +8,13 @@ import { connectTestClient, TEST_DATASET_VERSION } from "../helpers/mcpClient.js
 
 /** Number of words at each HSK 3.0 level in the dataset. */
 const LEVEL_SIZES = [
-  [1, 506],
-  [2, 750],
-  [3, 953],
-  [4, 972],
-  [5, 1059],
-  [6, 1123],
-  [7, 5606],
+  [1, 300],
+  [2, 197],
+  [3, 491],
+  [4, 990],
+  [5, 1579],
+  [6, 1777],
+  [7, 5562],
 ] as const;
 
 let client: Client;

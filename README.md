@@ -2,7 +2,7 @@
 
 A remote [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that gives AI assistants structured access to the complete HSK Chinese vocabulary dataset. It exposes 14 tools and 9 resources covering word lookup, transcription conversion, frequency analysis, study set generation, stroke order, and more.
 
-**11,470 headwords / 12,623 pronunciation forms / HSK 1-9 (new 3.0) + HSK 1-6 (old 2.0)**
+**11,085 headwords / 12,181 pronunciation forms / HSK 1-9 (new 3.0) + HSK 1-6 (old 2.0)**
 
 > HSK 3.0 has 9 levels. Levels 1-6 are individual levels; levels 7-9 are grouped as a single advanced band. In this database, levels 7-9 are stored as level 7.
 
@@ -181,7 +181,7 @@ The server also exposes MCP resources — read-only data the client can fetch di
 **How to use resources:** MCP clients can read these URIs to get bulk data. Unlike tools (which the AI calls on your behalf), resources are fetched as context. For example:
 
 - `hsk://meta` — useful for checking the dataset version and total word count
-- `hsk://level/3` — returns the full HSK 3 vocabulary (953 words) with pinyin and meanings, which the AI can use as reference material for a study session
+- `hsk://level/3` — returns the full HSK 3 vocabulary (491 words) with pinyin and meanings, which the AI can use as reference material for a study session
 
 Resources return brief word data (simplified, pinyin, meanings, HSK levels). For full details on a specific word (part of speech, transcriptions, frequency rank, classifiers), use the tools instead.
 
@@ -229,8 +229,8 @@ MCP Client (Claude, Cursor, etc.)
 |  +----------+-----------+  |
 |             |              |
 |         D1 (SQLite)        |
-|  11,470 headwords          |
-|  12,623 forms              |
+|  11,085 headwords          |
+|  12,181 forms              |
 |  3 FTS5 indexes            |
 +---------------------------+
 ```
@@ -249,9 +249,9 @@ MCP Client (Claude, Cursor, etc.)
 
 The database has two core tables and three search indexes:
 
-**`headwords`** — one row per word (11,470 rows). Holds properties of the word itself: simplified characters (unique key), radical, frequency rank, HSK levels, parts of speech. These don't change across pronunciations.
+**`headwords`** — one row per word (11,085 rows). Holds properties of the word itself: simplified characters (unique key), radical, frequency rank, HSK levels, parts of speech. These don't change across pronunciations.
 
-**`forms`** — one row per pronunciation (12,623 rows). A word can have multiple pronunciations (polyphones) — e.g. 好 has hǎo (good) and hào (to like). Each gets its own row with all 5 transcription systems, English meanings, and classifiers. Linked to headwords via `headword_id`.
+**`forms`** — one row per pronunciation (12,181 rows). A word can have multiple pronunciations (polyphones) — e.g. 好 has hǎo (good) and hào (to like). Each gets its own row with all 5 transcription systems, English meanings, and classifiers. Linked to headwords via `headword_id`.
 
 ### Full-text search (FTS5)
 

@@ -35,7 +35,7 @@ describe("hsk_compare", () => {
       simplified: "聪明",
       found: true,
       radical: "耳",
-      frequency_rank: 1451,
+      frequency_rank: 1385,
     });
     expect((results[0] as WordShape).forms.length).toBeGreaterThan(0);
   });
@@ -81,7 +81,7 @@ describe("hsk_diff", () => {
 
     expect(result.label_a).toBe("new-1");
     expect(result.label_b).toBe("old-1");
-    expect(result.counts).toEqual({ only_a: 370, only_b: 14, both: 136 });
+    expect(result.counts).toEqual({ only_a: 157, only_b: 7, both: 143 });
   });
 
   it("reports counts that match the lists and the level sizes", async () => {
@@ -90,7 +90,7 @@ describe("hsk_diff", () => {
     expect(result.only_a).toHaveLength(result.counts.only_a);
     expect(result.only_b).toHaveLength(result.counts.only_b);
     expect(result.both).toHaveLength(result.counts.both);
-    expect(result.counts.only_a + result.counts.both).toBe(506); // HSK 3.0 level 1
+    expect(result.counts.only_a + result.counts.both).toBe(300); // HSK 3.0 level 1
     expect(result.counts.only_b + result.counts.both).toBe(150); // HSK 2.0 level 1
   });
 
@@ -115,13 +115,13 @@ describe("hsk_diff", () => {
 
     expect(result.label_a).toBe("new-1");
     expect(result.label_b).toBe("new-2");
-    expect(result.counts).toEqual({ only_a: 506, only_b: 750, both: 0 });
+    expect(result.counts).toEqual({ only_a: 300, only_b: 197, both: 0 });
   });
 
   it("reports full overlap when a level is compared with itself", async () => {
     const result = await diff({ level_a: 1, level_b: 1 });
 
-    expect(result.counts).toEqual({ only_a: 0, only_b: 0, both: 506 });
+    expect(result.counts).toEqual({ only_a: 0, only_b: 0, both: 300 });
   });
 
   it("attaches the dataset version", async () => {
