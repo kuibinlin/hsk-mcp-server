@@ -164,7 +164,7 @@ It takes any text and picks out the Chinese characters, simplified or traditiona
 
 - Tool names use underscores (`hsk_lookup`) instead of dot notation (`hsk.lookup`) for compatibility with Claude Desktop, which only allows `[a-zA-Z0-9_-]` in tool names.
 - `level` is an HSK 3.0 level from 1 to 7, where 7 stands for the 7-9 band.
-- The syllabus lists 71 words at more than one level, one sense at each: 好 is hǎo (good) at level 1 and hào (to like) at level 5. Such a word appears in the study set and the list of every level it belongs to. In results, `levels` gives them all, such as `["new-1", "new-5"]`, and `new_level` is the lowest.
+- The syllabus lists 71 words at more than one level, one sense at each: 好 is hǎo (good) at level 1 and hào (to like) at level 5. Such a word appears in the study set and the list of every level it belongs to. In results, `levels` gives them all, such as `[1, 5]`, and `level` is the lowest.
 - Paginated tools return 20 results per page with a `next_cursor` for fetching more.
 - All meanings are in English.
 
@@ -209,7 +209,7 @@ Each word entry includes:
 - **Part of speech** tags
 - **Multiple pronunciation forms** for polyphones (e.g. 好 = hǎo / hào)
 
-Dataset: `complete.json`, maintained in this repository. It holds the HSK 3.0 vocabulary of the 2025 syllabus, in the file format of [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT). See [Attribution](#attribution).
+Dataset: `complete.json`, maintained in this repository. It holds the HSK 3.0 vocabulary of the 2025 syllabus, in a file format based on [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT). See [Attribution](#attribution).
 
 ## How it works
 
@@ -251,7 +251,7 @@ The database has three tables and three search indexes:
 
 **`headwords`** — one row per word (10,896 rows). Holds properties of the word itself: simplified characters (unique key), radical, frequency rank, HSK level, parts of speech. These don't change across pronunciations.
 
-**`headword_levels`** — one row per level a word is listed at (10,968 rows). Most words have one row. The 71 words the syllabus teaches at two or three levels have one for each, which is how a level's list finds all of its words. `headwords.new_level` keeps only the lowest level, for display.
+**`headword_levels`** — one row per level a word is listed at (10,968 rows). Most words have one row. The 71 words the syllabus teaches at two or three levels have one for each, which is how a level's list finds all of its words. `headwords.level` keeps only the lowest level, for display.
 
 **`forms`** — one row per pronunciation (11,978 rows). A word can have multiple pronunciations (polyphones) — e.g. 好 has hǎo (good) and hào (to like). Each gets its own row with all 5 transcription systems, English meanings, and classifiers. Linked to headwords via `headword_id`.
 
@@ -516,9 +516,10 @@ MIT
 
 ## Attribution
 
-Dataset: `complete.json` is maintained in this repository. It uses the file format of [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) by drkameleon (MIT) and started as a copy of that file. What changed since:
+Dataset: `complete.json` is maintained in this repository. Its file format is based on that of [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) by drkameleon (MIT), and it started as a copy of that file. What changed since:
 
 - **Word list and levels:** they follow the 2025 HSK 3.0 syllabus only. The HSK 2.0 levels were removed, 839 words were added and 1,413 were removed.
+- **Level field:** `level` holds plain numbers, such as `[1, 5]`, where upstream writes `["new-1", "new-5"]`. 7 stands for the 7-9 band.
 - **Readings:** corrected where the upstream reading was not the one the syllabus teaches, and each added word's romanisations were generated from its pinyin.
 - **Parts of speech:** 71 words that had none take theirs from the HSK 3.0 standard, as transcribed in [ivankra/hsk30](https://github.com/ivankra/hsk30).
 - **Unchanged from upstream:** the meanings, romanisations, frequencies and radicals of the words that were kept.

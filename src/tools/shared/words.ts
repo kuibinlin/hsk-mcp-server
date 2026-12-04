@@ -14,7 +14,7 @@ import {
 /** A single matched pronunciation, with the word it belongs to. */
 export interface FormMatch {
   simplified: string;
-  new_level: number | null;
+  level: number | null;
   form: FormShape;
 }
 
@@ -45,7 +45,7 @@ export async function loadFormMatches(db: D1Database, forms: FormRow[]): Promise
     const headword = headwordById.get(f.headword_id);
     return {
       simplified: headword?.simplified ?? "",
-      new_level: headword?.new_level ?? null,
+      level: headword?.level ?? null,
       form: shapeForm(f),
     };
   });

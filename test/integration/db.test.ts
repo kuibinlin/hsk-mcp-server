@@ -86,7 +86,7 @@ describe("headwordBySimplified", () => {
       radical: "女",
       frequency_rank: 18,
       frequency_rarity: "common",
-      new_level: 1,
+      level: 1,
     });
   });
 
@@ -213,7 +213,7 @@ describe("headwordsByLevel", () => {
     const rows = await headwordsByLevel(db, 1);
 
     expect(rows).toHaveLength(300);
-    expect(rows.every((r) => r.new_level === 1)).toBe(true);
+    expect(rows.every((r) => r.level === 1)).toBe(true);
   });
 
   it("returns a word at every level it is listed at", async () => {
@@ -231,7 +231,7 @@ describe("headwordsByLevel", () => {
     const rows = await headwordsByLevel(db, 5);
 
     expect(rows).toHaveLength(1595);
-    expect(rows.every((r) => (JSON.parse(r.level_tags) as string[]).includes("new-5"))).toBe(true);
+    expect(rows.every((r) => (JSON.parse(r.levels) as number[]).includes(5))).toBe(true);
   });
 
   it("orders by frequency rank, with unranked words last", async () => {
@@ -284,7 +284,7 @@ describe("suggestWords", () => {
 
     expect(words).not.toContain("的");
     expect(words).not.toContain("了");
-    expect(rows.every((r) => r.new_level === 1)).toBe(true);
+    expect(rows.every((r) => r.level === 1)).toBe(true);
   });
 
   it("matches the plain level query when nothing is excluded", async () => {

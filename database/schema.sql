@@ -10,7 +10,7 @@
 --   pnpm exec wrangler d1 execute DB --local --file=database/seed.sql
 --
 -- Idempotent: every apply drops and recreates.
--- Dataset: complete.json, the HSK 3.0 vocabulary of the 2025 syllabus, in the format of drkameleon/complete-hsk-vocabulary
+-- Dataset: complete.json, the HSK 3.0 vocabulary of the 2025 syllabus, in a format based on drkameleon/complete-hsk-vocabulary
 -- Invariants (see scripts/verify-dataset.ts): 10,896 headwords, 11,978 forms, 583 polyphones, 879 freq sentinels.
 -- form_key derivation: sha256(simplified|traditional|pinyin)[:12] using the case-preserving tone-marked pinyin.
 -- Verified zero collisions across 11,978 forms; tone-stripped variants collide on within-headword tone differences.
@@ -34,10 +34,10 @@ DROP TABLE IF EXISTS gloss_fts;
 --   frequency_rank    1 = most common. NULL when the word is off the chart.
 --   frequency_rarity  common, or off_chart when frequency is 100000 or above.
 --   pos_tags          JSON array of part-of-speech codes, e.g. ["n","v"].
---   level_tags        JSON array of every level the word is listed at,
---                     e.g. ["new-1","new-5"]. "new" means HSK 3.0.
---   new_level         HSK 3.0 level, 1-7: the lowest of level_tags, shown
---                     as the word's level. Level 7 stands for the 7-9 band.
+--   levels            JSON array of every HSK 3.0 level the word is listed
+--                     at, lowest first, e.g. [1,5]. Level 7 stands for the
+--                     7-9 band.
+--   level             The lowest of levels, shown as the word's level.
 --                     To find the words of a level, use headword_levels.
 
 CREATE TABLE headwords (
@@ -48,8 +48,8 @@ CREATE TABLE headwords (
   frequency_rank   INTEGER,
   frequency_rarity TEXT    NOT NULL CHECK (frequency_rarity IN ('common', 'off_chart')),
   pos_tags         TEXT    NOT NULL,
-  level_tags       TEXT    NOT NULL,
-  new_level        INTEGER NOT NULL CHECK (new_level BETWEEN 1 AND 7)
+  levels           TEXT    NOT NULL,
+  level            INTEGER NOT NULL CHECK (level BETWEEN 1 AND 7)
 );
 
 -- The unique index also enforces one row per simplified word.

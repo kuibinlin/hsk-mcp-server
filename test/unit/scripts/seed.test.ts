@@ -3,7 +3,6 @@ import {
   buildFrequencyRanks,
   buildStatements,
   insertStatement,
-  levelNumbers,
   renderSeedFile,
 } from "../../../scripts/lib/seed.js";
 import type { RawHskEntry } from "../../../src/schemas/rawHsk.js";
@@ -13,7 +12,7 @@ function makeEntry(overrides: Partial<RawHskEntry> = {}): RawHskEntry {
   return {
     simplified: "好",
     radical: "女",
-    level: ["new-1", "new-5"],
+    level: [1, 5],
     frequency: 20,
     pos: ["a"],
     forms: [
@@ -53,21 +52,6 @@ describe("insertStatement", () => {
     expect(insertStatement("t", { gloss: "one's own" })).toBe(
       "INSERT INTO t (gloss) VALUES ('one''s own');",
     );
-  });
-});
-
-describe("levelNumbers", () => {
-  it("reads the level from its tag", () => {
-    expect(levelNumbers(["new-4"])).toEqual([4]);
-    expect(levelNumbers(["new-7"])).toEqual([7]);
-  });
-
-  it("lists every level of a word, lowest first", () => {
-    expect(levelNumbers(["new-5", "new-1"])).toEqual([1, 5]);
-  });
-
-  it("lists a level once when it is tagged twice", () => {
-    expect(levelNumbers(["new-3", "new-3"])).toEqual([3]);
   });
 });
 
@@ -111,7 +95,7 @@ describe("buildStatements", () => {
       },
     ],
   });
-  const dataset = [polyphone, makeEntry({ simplified: "阿姨", level: ["new-4"], frequency: 4355 })];
+  const dataset = [polyphone, makeEntry({ simplified: "阿姨", level: [4], frequency: 4355 })];
   const statements = buildStatements(dataset, buildFrequencyRanks(dataset));
 
   it("emits one headword per entry and one form per pronunciation", () => {
@@ -164,7 +148,7 @@ describe("buildStatements", () => {
   });
 
   it("stores each word's lowest level in the last column", () => {
-    // 好 is tagged new-1 and new-5, 阿姨 new-4: (..., level_tags, new_level)
+    // 好 is at levels 1 and 5, 阿姨 at level 4: (..., levels, level)
     expect(statements.headwords[0]).toMatch(/, 1\);$/);
     expect(statements.headwords[1]).toMatch(/, 4\);$/);
   });

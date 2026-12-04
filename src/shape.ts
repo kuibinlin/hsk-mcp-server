@@ -28,8 +28,10 @@ export interface WordShape {
   frequency_rank: number | null;
   frequency_rarity: string;
   pos: PosTag[];
-  levels: string[];
-  new_level: number;
+  /** Every HSK 3.0 level the word is listed at, lowest first. 7 is the 7-9 band. */
+  levels: number[];
+  /** The lowest of `levels`. */
+  level: number;
   forms: FormShape[];
 }
 
@@ -37,7 +39,8 @@ export interface WordBrief {
   simplified: string;
   pinyin: string;
   meanings: string[];
-  new_level: number;
+  /** The lowest HSK 3.0 level the word is listed at. */
+  level: number;
 }
 
 // ── Shaping functions ────────────────────────────────────────────────
@@ -67,8 +70,8 @@ export function shapeWord(hw: HeadwordRow, forms: FormRow[]): WordShape {
     frequency_rank: hw.frequency_rank,
     frequency_rarity: hw.frequency_rarity,
     pos: (JSON.parse(hw.pos_tags) as string[]).map(resolvePos),
-    levels: JSON.parse(hw.level_tags) as string[],
-    new_level: hw.new_level,
+    levels: JSON.parse(hw.levels) as number[],
+    level: hw.level,
     forms: forms.map(shapeForm),
   };
 }
@@ -79,7 +82,7 @@ export function shapeWordBrief(hw: HeadwordRow, forms: FormRow[]): WordBrief {
     simplified: hw.simplified,
     pinyin: primary?.pinyin ?? "",
     meanings: primary ? (JSON.parse(primary.meanings_json) as string[]) : [],
-    new_level: hw.new_level,
+    level: hw.level,
   };
 }
 

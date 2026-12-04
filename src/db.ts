@@ -11,8 +11,8 @@ export interface HeadwordRow {
   frequency_rank: number | null;
   frequency_rarity: string;
   pos_tags: string;
-  level_tags: string;
-  new_level: number;
+  levels: string;
+  level: number;
 }
 
 export interface FormRow {
@@ -135,7 +135,7 @@ const FREQ_ORDER = "frequency_rank IS NULL, frequency_rank, id";
 
 // The words of one HSK level. A word listed at several levels has a row in
 // headword_levels for each, so it is found at every one of them.
-// `headwords.new_level` holds only the lowest and is for display.
+// `headwords.level` holds only the lowest and is for display.
 const IN_LEVEL = "id IN (SELECT headword_id FROM headword_levels WHERE level = ?)";
 
 export async function headwordsByRadical(

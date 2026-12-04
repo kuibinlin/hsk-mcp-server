@@ -40,7 +40,7 @@ describe("hsk_search_meaning", () => {
     const match = results.find((r) => r.simplified === "推荐");
 
     expect(match).toMatchObject({ simplified: "推荐", form: { pinyin: "tuī jiàn" } });
-    expect(match).toHaveProperty("new_level");
+    expect(match).toHaveProperty("level");
   });
 
   it("returns 20 results and a cursor when there are more", async () => {

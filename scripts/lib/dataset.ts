@@ -99,7 +99,7 @@ export function runChecks(raw: Buffer, dataset: RawHskDataset): Check[] {
     {
       label: "file sha256",
       actual: createHash("sha256").update(raw).digest("hex"),
-      expected: "94a8696f95e5dc093875502365e03a8fe01d1569170f6a2a4f2170bf49702f86",
+      expected: "c6ce6d8d8cb186ca8e6eb9e0856e267e4d892d3402bd1847518810dbcb7de40d",
     },
     { label: "headwords", actual: dataset.length, expected: HEADWORD_COUNT },
     { label: "forms", actual: forms, expected: FORM_COUNT },

@@ -74,8 +74,8 @@ describe("hsk://level/{n}", () => {
 
     expect(list.level).toBe(level);
     expect(list.words).toHaveLength(size);
-    // new_level is a word's lowest level, so it is never above the list's level.
-    expect(list.words.every((w) => w.new_level <= level)).toBe(true);
+    // A word's level is its lowest one, so it is never above the list's level.
+    expect(list.words.every((w) => w.level <= level)).toBe(true);
   });
 
   it("starts with the most frequent word", async () => {
@@ -92,7 +92,7 @@ describe("hsk://level/{n}", () => {
       simplified: "好",
       pinyin: "hǎo",
       meanings: expect.arrayContaining(["good"]),
-      new_level: 1,
+      level: 1,
     });
   });
 

@@ -42,7 +42,7 @@ describe("hsk_build_study_set", () => {
 
     expect(results).toHaveLength(20);
     expect(words({ results } as ListBody<WordShape>).slice(0, 3)).toEqual(["的", "了", "我"]);
-    expect(results.every((w) => w.new_level === 1)).toBe(true);
+    expect(results.every((w) => w.level === 1)).toBe(true);
     expect(next_cursor).toEqual(expect.any(String));
   });
 

@@ -52,7 +52,8 @@ describe("shapeWord", () => {
       { code: "a", label: "adjective" },
       { code: "v", label: "verb" },
     ]);
-    expect(result.levels).toEqual(["new-1", "new-5"]);
+    expect(result.levels).toEqual([1, 5]);
+    expect(result.level).toBe(1);
     expect(result.forms).toHaveLength(2);
     expect(result.forms[0]?.pinyin).toBe("hǎo");
     expect(result.forms[1]?.pinyin).toBe("hào");
@@ -62,7 +63,6 @@ describe("shapeWord", () => {
     const result = shapeWord(HW, [FORM_A]);
     expect(result).not.toHaveProperty("id");
     expect(result).not.toHaveProperty("pos_tags");
-    expect(result).not.toHaveProperty("level_tags");
   });
 
   it("handles empty forms array", () => {
@@ -89,7 +89,7 @@ describe("shapeWordBrief", () => {
     expect(result.simplified).toBe("好");
     expect(result.pinyin).toBe("hǎo");
     expect(result.meanings).toEqual(["good", "well"]);
-    expect(result.new_level).toBe(1);
+    expect(result.level).toBe(1);
   });
 
   it("handles empty forms gracefully", () => {

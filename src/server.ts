@@ -36,6 +36,7 @@ const SERVER_INSTRUCTIONS = [
   '- For how to write a character or word by hand, writing practice, and stroke order: hsk_how_to_write (opens an interactive view that draws each stroke; use it even when the user does not say "stroke")',
   "",
   "The word tools return structured JSON with pinyin, part of speech, meanings (English), frequency rank, and HSK levels.",
+  "In results, `level` is a word's HSK 3.0 level (7 means the 7-9 band). `levels` lists every level it is taught at; for most words that is one.",
   "Paginated tools return 20 results per page. Pass the next_cursor value to fetch more.",
   "Present results in a clear format — tables work well for study sets and comparisons.",
 ].join("\n");

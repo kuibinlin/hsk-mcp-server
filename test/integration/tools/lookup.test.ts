@@ -59,8 +59,8 @@ describe("hsk_lookup", () => {
       radical: "女",
       frequency_rank: 18,
       frequency_rarity: "common",
-      levels: ["new-1", "new-5"],
-      new_level: 1,
+      levels: [1, 5],
+      level: 1,
     });
   });
 
