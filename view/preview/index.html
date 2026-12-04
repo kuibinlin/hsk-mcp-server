@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stroke-order view: preview</title>
+    <link rel="stylesheet" href="./preview.css" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <strong>Preview host</strong>
+      <form id="send">
+        <input id="text" value="你好世界" aria-label="Text to send to the view" />
+        <button type="submit">Show</button>
+      </form>
+      <label>
+        Theme
+        <select id="theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <label>
+        Width
+        <select id="width">
+          <option value="720">Chat (720px)</option>
+          <option value="360">Phone (360px)</option>
+        </select>
+      </label>
+      <label><input id="mobile" type="checkbox" /> Mobile host</label>
+    </header>
+
+    <p class="hint">
+      A stand-in for Claude or ChatGPT. It loads view/strokes/ in a frame and sends it what
+      hsk_stroke_order would return for the text above. Edits to the view reload here.
+    </p>
+
+    <main id="chat" class="chat"></main>
+
+    <script type="module" src="./preview.ts"></script>
+  </body>
+</html>

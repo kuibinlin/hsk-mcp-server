@@ -4,6 +4,13 @@ main = "src/index.ts"
 compatibility_date = "2026-04-01"
 compatibility_flags = ["nodejs_compat"]
 
+# The stroke-order view (view/strokes/) is built into one HTML file before the
+# Worker is bundled, for both `wrangler dev` and `wrangler deploy`. In dev, it
+# is rebuilt when a file under view/ changes.
+[build]
+command = "pnpm build:view"
+watch_dir = "view"
+
 # Observability (Workers Logs) — free tier
 [observability]
 enabled = true

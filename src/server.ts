@@ -8,6 +8,7 @@ import { z } from "zod";
 import { FORM_COUNT, formatCount, HEADWORD_COUNT } from "./datasetInfo.js";
 import { registerLevelLists } from "./resources/levelLists.js";
 import { registerMeta } from "./resources/meta.js";
+import { registerStrokeOrderView } from "./resources/strokeOrderView.js";
 import { SERVER_NAME, SERVER_VERSION } from "./serverInfo.js";
 import { registerTools, TOOL_COUNT } from "./tools/index.js";
 import type { ToolContext } from "./tools/shared/context.js";
@@ -33,8 +34,9 @@ const SERVER_INSTRUCTIONS = [
   "- For personalized suggestions: hsk_suggest_next (pass known words to exclude them)",
   "- For side-by-side word comparison: hsk_compare",
   "- For level overlap/differences: hsk_diff",
+  "- For how to write characters, stroke by stroke: hsk_stroke_order (opens an interactive view)",
   "",
-  "All tools return structured JSON with pinyin, part of speech, meanings (English), frequency rank, and HSK levels.",
+  "The word tools return structured JSON with pinyin, part of speech, meanings (English), frequency rank, and HSK levels.",
   "Paginated tools return 20 results per page. Pass the next_cursor value to fetch more.",
   "Present results in a clear format — tables work well for study sets and comparisons.",
 ].join("\n");
@@ -61,6 +63,7 @@ export function buildServer(env: Env): McpServer {
   registerTools(server, toolContext);
   registerMeta(server, env.DB, env);
   registerLevelLists(server, env.DB);
+  registerStrokeOrderView(server);
   registerPrompts(server);
 
   return server;

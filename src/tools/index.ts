@@ -11,6 +11,7 @@ import { register as lookupWord } from "./lookupWord.js";
 import { register as polyphones } from "./polyphones.js";
 import { register as searchMeaning } from "./searchMeaning.js";
 import type { RegisterTool, ToolContext } from "./shared/context.js";
+import { register as strokeOrder } from "./strokeOrder.js";
 import { register as suggestNextWords } from "./suggestNextWords.js";
 import { register as wordsByRadical } from "./wordsByRadical.js";
 
@@ -39,6 +40,9 @@ const TOOLS: RegisterTool[] = [
   // Comparison
   compareWords,
   hskDiff,
+
+  // Writing (opens an interactive view)
+  strokeOrder,
 ];
 
 /** Number of tools, for text that mentions it. Each `register` adds exactly one. */

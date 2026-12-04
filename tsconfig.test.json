@@ -11,5 +11,5 @@
     "vitest.config.ts",
     "package.json"
   ],
-  "exclude": ["node_modules", ".wrangler", "dist"]
+  "exclude": ["node_modules", ".wrangler", "dist", "test/unit/view"]
 }

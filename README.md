@@ -1,6 +1,6 @@
 # HSK MCP Server
 
-A remote [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that gives AI assistants structured access to the complete HSK Chinese vocabulary dataset. It exposes 13 tools and 8 resources covering word lookup, transcription conversion, frequency analysis, study set generation, and more.
+A remote [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that gives AI assistants structured access to the complete HSK Chinese vocabulary dataset. It exposes 14 tools and 9 resources covering word lookup, transcription conversion, frequency analysis, study set generation, stroke order, and more.
 
 **11,470 headwords / 12,623 pronunciation forms / HSK 1-9 (new 3.0) + HSK 1-6 (old 2.0)**
 
@@ -64,7 +64,7 @@ Restart Claude Desktop after saving. The HSK tools will be available in all conv
 claude mcp add hsk --transport http https://hsk-mcp.linsnotes.com/mcp
 ```
 
-This registers the server in `~/.claude.json`. Every new Claude Code session will connect to it and have access to all 13 tools. To remove it later: `claude mcp remove hsk`.
+This registers the server in `~/.claude.json`. Every new Claude Code session will connect to it and have access to all 14 tools. To remove it later: `claude mcp remove hsk`.
 
 ### Cursor
 
@@ -105,6 +105,7 @@ Once connected, just talk to your AI assistant naturally. The assistant will cal
 - "I know 外卖, 高铁, and 请客 — suggest what I should learn next at HSK 3, include frequency rank"
 - "Compare 聪明 and 简历 side by side — show frequency, HSK level, part of speech, and all meanings"
 - "What classifier (measure word) goes with 航班?"
+- "How do I write 你好? Show me the stroke order"
 
 > **Tip:** Each tool returns rich structured data (pinyin, traditional characters, part of speech, frequency rank, HSK levels, transcriptions, meanings, classifiers). The AI decides what to show based on your prompt — so **be specific about what fields and format you want**. For example, "give me HSK 2 words" will return a basic list, but "give me HSK 2 words as a table with pinyin, part of speech, and meaning" will produce a much more useful result.
 
@@ -143,6 +144,20 @@ Once connected, just talk to your AI assistant naturally. The assistant will cal
 | `hsk_compare`  | Compare 2-5 words side by side (frequency, levels, meanings, radicals). | `words[]`                                      |
 | `hsk_diff`     | Compare two HSK levels to see vocabulary overlap and differences.       | `level_a`, `scheme_a?`, `level_b`, `scheme_b?` |
 
+### Writing (interactive view)
+
+| Tool               | Description                                                                                          | Input  |
+| ------------------ | ---------------------------------------------------------------------------------------------------- | ------ |
+| `hsk_stroke_order` | Show how to write one or more characters, stroke by stroke, in an interactive view inside the chat.  | `text` |
+
+`hsk_stroke_order` opens a view in clients that support [MCP Apps](https://github.com/modelcontextprotocol/ext-apps), such as Claude and ChatGPT:
+
+- **Watch:** the characters are drawn one after another. You can pause, resume, replay, or tap a character to jump to it.
+- **Practice:** you draw each stroke with a finger or the mouse. A correct stroke shows green, a wrong one red, and after three wrong tries the stroke is shown as a hint.
+- **Full screen:** on a phone, practice asks for full screen, because a finger dragged over a view inside the chat scrolls the chat.
+
+It takes any text and picks out the Chinese characters, simplified or traditional, up to 30 per call. The characters do not have to be in the HSK lists. In a client without MCP Apps the tool returns only a short text and no view.
+
 **Notes:**
 
 - Tool names use underscores (`hsk_lookup`) instead of dot notation (`hsk.lookup`) for compatibility with Claude Desktop, which only allows `[a-zA-Z0-9_-]` in tool names.
@@ -158,6 +173,7 @@ The server also exposes MCP resources — read-only data the client can fetch di
 | --------------------------------------- | ------------------------------------------------------------------ |
 | `hsk://meta`                            | Server metadata: dataset version, tool count, headword/form counts |
 | `hsk://level/1` through `hsk://level/7` | Full vocabulary list for each HSK 3.0 level                        |
+| `ui://hsk/stroke-order/v1.html`         | The interactive view that `hsk_stroke_order` opens (HTML)          |
 
 **How to use resources:** MCP clients can read these URIs to get bulk data. Unlike tools (which the AI calls on your behalf), resources are fetched as context. For example:
 
@@ -205,8 +221,8 @@ MCP Client (Claude, Cursor, etc.)
 |  | CORS    | Rate limit|  |
 |  +---------+-----------+  |
 |  | MCP Protocol Handler |  |
-|  |  - 13 tools          |  |
-|  |  - 8 resources       |  |
+|  |  - 14 tools          |  |
+|  |  - 9 resources       |  |
 |  +----------+-----------+  |
 |             |              |
 |         D1 (SQLite)        |
@@ -221,6 +237,8 @@ MCP Client (Claude, Cursor, etc.)
 3. The MCP handler routes to the right tool
 4. The tool queries Cloudflare D1 (SQLite at the edge) using prepared statements
 5. Results are shaped into a clean JSON response with dataset version metadata
+
+`hsk_stroke_order` is the exception: it reads nothing from D1. It returns the characters to draw, and the client loads the view from the server and shows it. The view downloads the stroke data for each character from a public CDN, in the user's browser.
 
 ## Database design
 
@@ -273,6 +291,7 @@ FTS tables store their own copy of the indexed text alongside the search index. 
 | Database   | [Cloudflare D1](https://developers.cloudflare.com/d1/) (SQLite at the edge)                                                           |
 | Protocol   | [MCP](https://modelcontextprotocol.io) revision 2026-07-28 via stateless Streamable HTTP; clients on the 2025 revisions are served too |
 | MCP SDK    | [@modelcontextprotocol/server](https://www.npmjs.com/package/@modelcontextprotocol/server) + [agents](https://www.npmjs.com/package/agents) |
+| Chat view  | [MCP Apps](https://www.npmjs.com/package/@modelcontextprotocol/ext-apps) + [Hanzi Writer](https://hanziwriter.org), built into one HTML file with [Vite](https://vite.dev) |
 | Language   | TypeScript                                                                                                                            |
 | Validation | [Zod](https://zod.dev)                                                                                                                |
 | Testing    | [Vitest](https://vitest.dev) (unit + integration against a real SQLite copy of the database)                                          |
@@ -288,6 +307,9 @@ pnpm install
 
 # Start local dev server
 pnpm dev
+
+# Work on the stroke-order view in a browser, with live reload
+pnpm dev:view
 
 # Seed local D1 database
 pnpm build-seed
@@ -325,14 +347,19 @@ src/
   shape.ts              # DB row -> clean response shaping
   response.ts           # MCP response formatting helpers
   pinyin.ts             # Plain pinyin and the search key, shared by the seed script and the tools
+  strokeOrderContract.ts # What hsk_stroke_order sends to its view; imported by the Worker and the view
   pos.ts                # POS tag code-to-label mapping
   middleware/
     cors.ts             # CORS headers
     errorWrap.ts        # Last-resort handler: unexpected error -> JSON-RPC -32603
     rateLimit.ts        # Per-IP rate limiting (30/min via Workers Rate Limiting binding)
-  tools/                # 13 tool handlers (one file each)
+  tools/                # 14 tool handlers (one file each)
     shared/             # Used by several tools: context, pagination, input schemas, result builders
-  resources/            # MCP resources (meta, level lists)
+  resources/            # MCP resources (meta, level lists, the stroke-order view)
+view/                   # Browser code, built into dist/view/ (see "The stroke-order view")
+  strokes/              # The view hsk_stroke_order opens in the chat
+  preview/              # A stand-in chat host for working on the view locally
+  vite.config.ts        # Build and preview settings
 database/
   schema.sql            # D1 DDL (tables, indexes, FTS5)
 scripts/
@@ -342,20 +369,59 @@ scripts/
   lib/seed.ts           # Turns the dataset into INSERT statements and the seed file text
 test/
   unit/                 # Pure logic: no database, no network
-  integration/          # Queries, resources and all 13 tools through a real MCP client
+  integration/          # Queries, resources and all 14 tools through a real MCP client
   helpers/              # D1 stand-in over node:sqlite, MCP test client, fixtures
-  setup/                # Builds the test database once per run from schema.sql + complete.json
+  setup/                # Builds the test database and the view once per run
 ```
 
 ### Tests
 
-Unit tests cover pure functions. Integration tests build a temporary SQLite database from `database/schema.sql` and `complete.json` (the same code path as `pnpm build-seed`), then call the real server through an in-memory MCP client. `test/integration/http.test.ts` goes one layer further out and sends HTTP requests through the whole Worker, as a client on the 2025 revisions, a client on 2026-07-28 and a browser would. Nothing needs Wrangler or a network.
+Unit tests cover pure functions, including the parts of the view that need no browser. Integration tests build a temporary SQLite database from `database/schema.sql` and `complete.json` (the same code path as `pnpm build-seed`), then call the real server through an in-memory MCP client. `test/integration/http.test.ts` goes one layer further out and sends HTTP requests through the whole Worker, as a client on the 2025 revisions, a client on 2026-07-28 and a browser would. Nothing needs Wrangler or a network.
 
 To record a bug before fixing it, write the test for the correct behaviour and mark it `it.fails`: it passes while the bug exists and reports "expected to fail" once it is fixed.
 
+### The stroke-order view
+
+`hsk_stroke_order` opens a small web page inside the chat. Its source is `view/strokes/`. `pnpm build:view` turns it into one self-contained HTML file, `dist/view/strokes/index.html`, which the Worker bundles and serves as a resource. You rarely run that command yourself: `pnpm dev`, `pnpm deploy` and the test commands build the view first.
+
+To work on the view, run `pnpm dev:view`. It opens a preview page that plays the part of the chat host: type some characters, switch between light and dark, and see your edits as you save.
+
+```
+view/strokes/
+  index.html            # The page: markup only
+  styles/tokens.css     # Every colour, size and timing. Change the look here
+  styles/layout.css     # How the parts are arranged
+  config.ts             # Behaviour: speeds, delays, hint threshold
+  strings.ts            # Every piece of text shown
+  main.ts               # Start-up: connects the parts below
+  host.ts               # The only file that talks to the chat host (MCP Apps)
+  strokeData.ts         # The only file that knows where stroke data comes from
+  stage.ts              # The only file that uses Hanzi Writer
+  sequence.ts           # Which character is current
+  modes/                # One file per mode: watch.ts, practice.ts
+  progressStrip.ts      # The row of small characters
+  feedback.ts           # The line of text under the drawing
+```
+
+| To change                          | Edit                                                                  |
+| ---------------------------------- | --------------------------------------------------------------------- |
+| Colours, sizes, the green and red  | `styles/tokens.css`                                                   |
+| Speed, delays, hints               | `config.ts`                                                           |
+| Wording                            | `strings.ts`                                                          |
+| Add a mode                         | Create `modes/<name>.ts` and add it to the list in `modes/index.ts`   |
+| What the tool sends to the view    | `src/strokeOrderContract.ts`, used by both the tool and the view      |
+| Where stroke data is downloaded    | `strokeData.ts` and `STROKE_DATA_ORIGIN` in the contract file         |
+
+Things to know:
+
+- **Colours follow the host.** Claude passes its theme as CSS variables. Each token in `tokens.css` uses the host's value when there is one and its own otherwise.
+- **Hosts cache the view.** ChatGPT keeps a view for up to an hour under its address. If you change the view in a way an old copy could not cope with, such as a new field in the contract, raise the version in `STROKE_ORDER_VIEW_URI` (`src/resources/strokeOrderView.ts`).
+- **The view may reach one site.** The resource allows only the stroke-data CDN in its content security policy. A new outside address must be added there, or the host blocks it.
+- **Stroke data** is [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data), which comes from [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) and is under the Arphic Public License. It is not stored in this repository; the view downloads it from jsDelivr.
+
 ### Upgrading the MCP packages
 
-`agents` works with one exact version of `@modelcontextprotocol/server` and `@modelcontextprotocol/client`, so the three are pinned and must be upgraded together: check the peer dependencies of the new `agents` release and install the versions it names.
+`agents` works with one exact version of `@modelcontextprotocol/server` and `@modelcontextprotocol/client`, so the three are pinned and must be upgraded together: check the peer dependencies of the new `agents` release and install the versions it names. `@modelcontextprotocol/ext-apps` (the stroke-order view) is pinned too; when upgrading, check that its peer dependencies accept those versions.
 
 When an upgrade adds a newer MCP revision, update `MCP_PROTOCOL_VERSION` in `src/serverInfo.ts`. `test/integration/http.test.ts` fails if that constant is not a revision the server really offers.
 
@@ -374,3 +440,5 @@ MIT
 ## Attribution
 
 Dataset: [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) by drkameleon, licensed under MIT.
+
+Stroke-order view: drawn with [Hanzi Writer](https://github.com/chanind/hanzi-writer) by David Chanin (MIT). Stroke data from [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data), derived from [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (Arphic Public License), loaded at run time from jsDelivr.

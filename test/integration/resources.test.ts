@@ -1,6 +1,7 @@
 import type { Client } from "@modelcontextprotocol/client";
 import { beforeAll, describe, expect, it } from "vitest";
 import { FORM_COUNT, HEADWORD_COUNT } from "../../src/datasetInfo.js";
+import { STROKE_ORDER_VIEW_URI } from "../../src/resources/strokeOrderView.js";
 import type { WordBrief } from "../../src/shape.js";
 import { openTestDatabase } from "../helpers/d1.js";
 import { connectTestClient, TEST_DATASET_VERSION } from "../helpers/mcpClient.js";
@@ -31,11 +32,15 @@ async function readJson<Body>(uri: string): Promise<Body> {
 }
 
 describe("resource list", () => {
-  it("lists the meta resource and one resource per HSK 3.0 level", async () => {
+  it("lists the meta resource, one resource per HSK 3.0 level, and the stroke-order view", async () => {
     const { resources } = await client.listResources();
 
     expect(resources.map((r) => r.uri).sort()).toEqual(
-      ["hsk://meta", ...LEVEL_SIZES.map(([level]) => `hsk://level/${level}`)].sort(),
+      [
+        "hsk://meta",
+        ...LEVEL_SIZES.map(([level]) => `hsk://level/${level}`),
+        STROKE_ORDER_VIEW_URI,
+      ].sort(),
     );
   });
 

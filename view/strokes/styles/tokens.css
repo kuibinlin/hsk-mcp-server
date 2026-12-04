@@ -1,0 +1,54 @@
+/*
+ * The look of the stroke-order view: every colour, size and timing.
+ * Change values here; layout.css only arranges things and uses these names.
+ *
+ * Colours follow the chat host. A host that supports theming passes its own
+ * colours as variables such as --color-text-primary (the MCP Apps standard
+ * names). Each token below takes the host's value when there is one and the
+ * fallback after the comma when there is not. light-dark(a, b) picks `a` in
+ * a light theme and `b` in a dark one.
+ */
+
+:root {
+  /* Text and surfaces */
+  --text-color: var(--color-text-primary, light-dark(#141413, #faf9f5));
+  --text-muted-color: var(--color-text-secondary, light-dark(#6b6a65, #a9a79e));
+  --surface-color: var(--color-background-primary, light-dark(#ffffff, #262624));
+  --surface-sunken-color: var(--color-background-secondary, light-dark(#f3f2ec, #1f1e1d));
+  --border-color: var(--color-border-primary, light-dark(#d6d4ca, #4b4a46));
+  --accent-color: var(--color-text-info, light-dark(#1d5fd1, #7fb0ff));
+  --focus-ring-color: var(--color-ring-primary, var(--accent-color));
+
+  /* Feedback in practice mode */
+  --correct-color: var(--color-text-success, light-dark(#1a7f37, #5fd38a));
+  --wrong-color: var(--color-text-danger, light-dark(#c62828, #ff8a80));
+
+  /* The drawing. stage.ts passes these five to Hanzi Writer. */
+  --stroke-color: var(--text-color);
+  --stroke-outline-color: light-dark(#dddbd2, #4b4a46);
+  --stroke-drawing-color: var(--accent-color);
+  --stroke-hint-color: var(--accent-color);
+  --stroke-complete-color: var(--correct-color);
+
+  /* The dashed guide lines behind the character */
+  --guide-color: light-dark(#e4e2d9, #3b3a37);
+
+  /* Sizes */
+  --stage-size: 280px; /* largest side of the drawing area in the chat */
+  --stage-size-fullscreen: 520px; /* and when the view is full screen */
+  --page-padding: 12px;
+  --gap: 12px;
+  --radius: var(--border-radius-md, 8px);
+  --control-height: 44px; /* tall enough for a finger */
+  --strip-item-size: 44px;
+
+  /* Type */
+  --font: var(--font-sans, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  --font-size: var(--font-text-md-size, 15px);
+  --font-size-small: var(--font-text-sm-size, 13px);
+  --hanzi-font:
+    "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+
+  /* Timing */
+  --feedback-speed: 150ms; /* how fast the frame changes colour */
+}

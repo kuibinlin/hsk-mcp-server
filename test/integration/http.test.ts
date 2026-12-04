@@ -8,6 +8,7 @@
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { describe, expect, it } from "vitest";
 import worker from "../../src/index.js";
+import { STROKE_ORDER_VIEW_URI } from "../../src/resources/strokeOrderView.js";
 import { MCP_PROTOCOL_VERSION } from "../../src/serverInfo.js";
 import { TOOL_COUNT } from "../../src/tools/index.js";
 import { openTestDatabase } from "../helpers/d1.js";
@@ -185,6 +186,34 @@ describe(`clients on ${MCP_PROTOCOL_VERSION}`, () => {
     );
 
     expect(reply.status).toBe(400);
+  });
+});
+
+describe("the stroke-order view", () => {
+  // A host that shows the view makes these three requests, in this order.
+  it.each([
+    ["the 2025 revisions", post2025],
+    [MCP_PROTOCOL_VERSION, post2026],
+  ])("is linked, filled and served to a client on %s", async (_revision, post) => {
+    const list = await post("tools/list");
+    const tools = list.result?.tools as {
+      name: string;
+      _meta?: { ui?: { resourceUri?: string } };
+    }[];
+    const tool = tools.find((t) => t.name === "hsk_stroke_order");
+    expect(tool?._meta?.ui?.resourceUri).toBe(STROKE_ORDER_VIEW_URI);
+
+    const call = await post("tools/call", {
+      name: "hsk_stroke_order",
+      arguments: { text: "你好" },
+    });
+    expect(call.result?.structuredContent).toEqual({ characters: ["你", "好"], omitted: 0 });
+    expect(firstText(call)).toContain("你好");
+
+    const read = await post("resources/read", { uri: STROKE_ORDER_VIEW_URI });
+    const [view] = read.result?.contents as { mimeType: string; text: string }[];
+    expect(view?.mimeType).toBe("text/html;profile=mcp-app");
+    expect(view?.text).toMatch(/^<!doctype html>/i);
   });
 });
 

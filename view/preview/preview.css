@@ -1,0 +1,65 @@
+/* Styles for the preview page only. The view's own styles are in view/strokes/styles/. */
+
+body {
+  margin: 0;
+  background: #f3f2ec;
+  color: #141413;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+body[data-theme="dark"] {
+  background: #1f1e1d;
+  color: #faf9f5;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #8884;
+}
+
+.toolbar form {
+  display: flex;
+  gap: 6px;
+}
+
+.hint {
+  max-width: 720px;
+  margin: 12px auto;
+  padding: 0 16px;
+  opacity: 0.7;
+}
+
+.chat {
+  width: 720px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+  box-sizing: border-box;
+}
+
+.chat iframe {
+  display: block;
+  width: 100%;
+  border: 1px solid #8886;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+body[data-theme="dark"] .chat iframe {
+  background: #262624;
+}
+
+/* Full screen, as a host would show it. */
+.chat iframe[data-display="fullscreen"] {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}

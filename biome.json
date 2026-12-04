@@ -10,6 +10,8 @@
       "src/**/*.ts",
       "scripts/**/*.ts",
       "test/**/*.ts",
+      "view/**/*.ts",
+      "view/**/*.css",
       "*.json",
       "!!**/complete.json",
       "!!**/database/seed.sql"

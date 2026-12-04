@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Stroke order</title>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/layout.css" />
+  </head>
+  <body>
+    <!-- Shown instead of the view while it loads, or when there is nothing to show. -->
+    <p class="notice" id="notice" role="status"></p>
+
+    <main class="app" id="app" hidden>
+      <header class="bar">
+        <div class="tabs" id="modes" role="group"></div>
+        <span class="bar__position" id="position"></span>
+        <button class="button button--quiet" id="fullscreen" type="button" hidden></button>
+      </header>
+
+      <div class="stage" id="stage">
+        <svg class="stage__drawing" id="drawing" role="img"></svg>
+        <!-- The character in an ordinary font, for when it cannot be drawn. -->
+        <span class="stage__placeholder" id="placeholder" lang="zh" aria-hidden="true"></span>
+      </div>
+
+      <p class="feedback" id="feedback" role="status"></p>
+      <div class="controls" id="controls"></div>
+      <nav class="strip" id="strip"></nav>
+      <p class="note" id="note" hidden></p>
+    </main>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

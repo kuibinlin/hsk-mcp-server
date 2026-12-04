@@ -1,9 +1,27 @@
-import { defineConfig } from "vitest/config";
+import { readFileSync } from "node:fs";
+import { defineConfig, type Plugin } from "vitest/config";
+
+/**
+ * Makes `import html from "./file.html"` give the file's text, as Wrangler
+ * does when it bundles the Worker. The server imports its view this way.
+ */
+const htmlAsText: Plugin = {
+  name: "html-as-text",
+  enforce: "pre",
+  load(id) {
+    if (!id.endsWith(".html")) return null;
+    return `export default ${JSON.stringify(readFileSync(id, "utf8"))};`;
+  },
+};
 
 export default defineConfig({
   test: {
+    // Builds the stroke-order view, which the server imports. Set here and
+    // not on a project, so it runs once however many projects run.
+    globalSetup: ["test/setup/buildView.ts"],
     projects: [
       {
+        plugins: [htmlAsText],
         // Pure logic: no database, no network. Runs in milliseconds.
         test: {
           name: "unit",
@@ -12,6 +30,7 @@ export default defineConfig({
         },
       },
       {
+        plugins: [htmlAsText],
         // Tools, queries and resources against a real SQLite copy of the
         // database, built once per run by the global setup.
         test: {

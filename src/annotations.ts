@@ -1,5 +1,5 @@
 // Tool annotation constants for MCP clients.
-// All HSK tools are read-only queries against a local D1 database.
+// Every tool is read-only: it queries the D1 database or works on its input alone.
 
 export const READONLY = {
   readOnlyHint: true,
