@@ -24,9 +24,9 @@ directory = "public"
 enabled = true
 head_sampling_rate = 1.0
 
-# Public env vars (not secrets). DATASET_VERSION filled at build time from upstream commit SHA.
+# Public env vars (not secrets). DATASET_VERSION is the date complete.json last changed.
 [vars]
-DATASET_VERSION = "2026-04-11"
+DATASET_VERSION = "2026-12-04"
 ENVIRONMENT = "development"
 
 # D1 database binding — created via `pnpm exec wrangler d1 create hsk_db`, paste ID below.
@@ -45,7 +45,7 @@ simple = { limit = 30, period = 60 }
 # Staging uses the default *.workers.dev URL.
 [env.production]
 name = "hsk-mcp"
-vars = { ENVIRONMENT = "production", DATASET_VERSION = "2026-04-11" }
+vars = { ENVIRONMENT = "production", DATASET_VERSION = "2026-12-04" }
 
 [[env.production.routes]]
 pattern = "hsk-mcp.linsnotes.com"

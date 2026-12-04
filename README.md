@@ -209,7 +209,7 @@ Each word entry includes:
 - **Part of speech** tags
 - **Multiple pronunciation forms** for polyphones (e.g. 好 = hǎo / hào)
 
-Dataset: [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT).
+Dataset: based on [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT), with the HSK 3.0 levels revised to the 2025 syllabus. See [Attribution](#attribution).
 
 ## How it works
 
@@ -514,7 +514,7 @@ MIT
 
 ## Attribution
 
-Dataset: [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) by drkameleon, licensed under MIT.
+Dataset: based on [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) by drkameleon, licensed under MIT, and modified. The HSK 3.0 levels follow the revised 2025 syllabus: 839 words were added, 1,224 were removed, and some readings were corrected. Traditional forms and pinyin for the added words come from [CC-CEDICT](https://cc-cedict.org/wiki/), and their radicals from [Make Me a Hanzi](https://github.com/skishore/makemeahanzi).
 
 Stroke-order view: drawn with [Hanzi Writer](https://github.com/chanind/hanzi-writer) by David Chanin (MIT). The view's file includes the licence notices of every library built into it.
 
