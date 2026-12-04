@@ -52,7 +52,7 @@ describe("shapeWord", () => {
       { code: "a", label: "adjective" },
       { code: "v", label: "verb" },
     ]);
-    expect(result.levels).toEqual(["new-1", "old-1"]);
+    expect(result.levels).toEqual(["new-1", "new-5"]);
     expect(result.forms).toHaveLength(2);
     expect(result.forms[0]?.pinyin).toBe("hǎo");
     expect(result.forms[1]?.pinyin).toBe("hào");
@@ -70,16 +70,11 @@ describe("shapeWord", () => {
     expect(result.forms).toEqual([]);
   });
 
-  it("keeps a null rank and level for an off-chart word outside a scheme", () => {
-    const offChart = makeHeadword({
-      frequency_rank: null,
-      frequency_rarity: "off_chart",
-      old_level: null,
-    });
+  it("keeps a null rank for an off-chart word", () => {
+    const offChart = makeHeadword({ frequency_rank: null, frequency_rarity: "off_chart" });
     const result = shapeWord(offChart, [FORM_A]);
     expect(result.frequency_rank).toBeNull();
     expect(result.frequency_rarity).toBe("off_chart");
-    expect(result.old_level).toBeNull();
   });
 
   it("falls back to the code for an unknown part-of-speech tag", () => {
@@ -95,7 +90,6 @@ describe("shapeWordBrief", () => {
     expect(result.pinyin).toBe("hǎo");
     expect(result.meanings).toEqual(["good", "well"]);
     expect(result.new_level).toBe(1);
-    expect(result.old_level).toBe(1);
   });
 
   it("handles empty forms gracefully", () => {

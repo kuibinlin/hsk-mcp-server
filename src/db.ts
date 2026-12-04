@@ -1,20 +1,6 @@
 // Typed D1 query helpers for the HSK vocabulary database.
 // Thin wrappers around prepared statements — no business logic.
 
-// ── HSK schemes ──────────────────────────────────────────────────────
-
-/** The two HSK standards: "new" is HSK 3.0, "old" is HSK 2.0. */
-export const HSK_SCHEMES = ["new", "old"] as const;
-export type HskScheme = (typeof HSK_SCHEMES)[number];
-
-/**
- * The headwords column that holds a word's level in the given scheme.
- * Safe to interpolate into SQL: it can only be one of these two fixed names.
- */
-function levelColumn(scheme: HskScheme): "new_level" | "old_level" {
-  return scheme === "new" ? "new_level" : "old_level";
-}
-
 // ── Row types (mirror database/schema.sql) ────────────────────────────────
 
 export interface HeadwordRow {
@@ -26,8 +12,7 @@ export interface HeadwordRow {
   frequency_rarity: string;
   pos_tags: string;
   level_tags: string;
-  new_level: number | null;
-  old_level: number | null;
+  new_level: number;
 }
 
 export interface FormRow {
@@ -161,31 +146,21 @@ export async function headwordsByRadical(
   return results;
 }
 
-export async function headwordsByLevel(
-  db: D1Database,
-  scheme: HskScheme,
-  level: number,
-): Promise<HeadwordRow[]> {
-  const col = levelColumn(scheme);
+export async function headwordsByLevel(db: D1Database, level: number): Promise<HeadwordRow[]> {
   const { results } = await db
-    .prepare(`SELECT * FROM headwords WHERE ${col} = ? ORDER BY ${FREQ_ORDER}`)
+    .prepare(`SELECT * FROM headwords WHERE new_level = ? ORDER BY ${FREQ_ORDER}`)
     .bind(level)
     .all<HeadwordRow>();
   return results;
 }
 
 /** Fetch all forms for a given HSK level via JOIN (avoids large IN clauses). */
-export async function formsByLevel(
-  db: D1Database,
-  scheme: HskScheme,
-  level: number,
-): Promise<FormRow[]> {
-  const col = levelColumn(scheme);
+export async function formsByLevel(db: D1Database, level: number): Promise<FormRow[]> {
   const { results } = await db
     .prepare(
       `SELECT f.* FROM forms f
        JOIN headwords h ON h.id = f.headword_id
-       WHERE h.${col} = ?
+       WHERE h.new_level = ?
        ORDER BY h.frequency_rank IS NULL, h.frequency_rank, h.id, f.form_index`,
     )
     .bind(level)
@@ -197,14 +172,12 @@ export async function formsByLevel(
 
 export async function headwordsByLevelPaged(
   db: D1Database,
-  scheme: HskScheme,
   level: number,
   limit: number,
   offset: number,
 ): Promise<HeadwordRow[]> {
-  const col = levelColumn(scheme);
   const { results } = await db
-    .prepare(`SELECT * FROM headwords WHERE ${col} = ? ORDER BY ${FREQ_ORDER} LIMIT ? OFFSET ?`)
+    .prepare(`SELECT * FROM headwords WHERE new_level = ? ORDER BY ${FREQ_ORDER} LIMIT ? OFFSET ?`)
     .bind(level, limit, offset)
     .all<HeadwordRow>();
   return results;
@@ -212,23 +185,21 @@ export async function headwordsByLevelPaged(
 
 export async function suggestWords(
   db: D1Database,
-  scheme: HskScheme,
   level: number,
   excludeSimplified: string[],
   limit: number,
   offset: number,
 ): Promise<HeadwordRow[]> {
   if (excludeSimplified.length === 0) {
-    return headwordsByLevelPaged(db, scheme, level, limit, offset);
+    return headwordsByLevelPaged(db, level, limit, offset);
   }
 
   // The list is passed as one JSON array and unpacked by json_each, because
   // a learner can know far more words than D1's 100 bound parameters allow.
-  const col = levelColumn(scheme);
   const { results } = await db
     .prepare(
       `SELECT * FROM headwords
-       WHERE ${col} = ? AND simplified NOT IN (SELECT value FROM json_each(?))
+       WHERE new_level = ? AND simplified NOT IN (SELECT value FROM json_each(?))
        ORDER BY ${FREQ_ORDER} LIMIT ? OFFSET ?`,
     )
     .bind(level, JSON.stringify(excludeSimplified), limit, offset)

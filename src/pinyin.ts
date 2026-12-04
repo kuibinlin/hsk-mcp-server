@@ -1,6 +1,6 @@
 // Pinyin in the forms the server compares and stores.
 //
-//   as written   "Lu:è duó"   what the dataset and users type, in any style
+//   as written   "Lu:è duó"   what users type, in any style
 //   plain        "lve duo"    toPlain(): letters and spaces only
 //   key          "lveduo"     normalize(): letters only, used for matching
 //

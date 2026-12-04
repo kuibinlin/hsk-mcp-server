@@ -29,8 +29,7 @@ export interface WordShape {
   frequency_rarity: string;
   pos: PosTag[];
   levels: string[];
-  new_level: number | null;
-  old_level: number | null;
+  new_level: number;
   forms: FormShape[];
 }
 
@@ -38,8 +37,7 @@ export interface WordBrief {
   simplified: string;
   pinyin: string;
   meanings: string[];
-  new_level: number | null;
-  old_level: number | null;
+  new_level: number;
 }
 
 // ── Shaping functions ────────────────────────────────────────────────
@@ -71,7 +69,6 @@ export function shapeWord(hw: HeadwordRow, forms: FormRow[]): WordShape {
     pos: (JSON.parse(hw.pos_tags) as string[]).map(resolvePos),
     levels: JSON.parse(hw.level_tags) as string[],
     new_level: hw.new_level,
-    old_level: hw.old_level,
     forms: forms.map(shapeForm),
   };
 }
@@ -83,7 +80,6 @@ export function shapeWordBrief(hw: HeadwordRow, forms: FormRow[]): WordBrief {
     pinyin: primary?.pinyin ?? "",
     meanings: primary ? (JSON.parse(primary.meanings_json) as string[]) : [],
     new_level: hw.new_level,
-    old_level: hw.old_level,
   };
 }
 

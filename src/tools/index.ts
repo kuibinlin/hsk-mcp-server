@@ -6,7 +6,6 @@ import { register as convertCharacters } from "./convertCharacters.js";
 import { register as convertScript } from "./convertScript.js";
 import { register as frequencyRank } from "./frequencyRank.js";
 import { register as homophoneDrill } from "./homophoneDrill.js";
-import { register as hskDiff } from "./hskDiff.js";
 import { register as lookupWord } from "./lookupWord.js";
 import { register as polyphones } from "./polyphones.js";
 import { register as searchMeaning } from "./searchMeaning.js";
@@ -39,7 +38,6 @@ const TOOLS: RegisterTool[] = [
 
   // Comparison
   compareWords,
-  hskDiff,
 
   // Writing (opens an interactive view)
   strokeOrder,

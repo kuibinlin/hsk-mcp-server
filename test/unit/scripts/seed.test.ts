@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildFrequencyRanks,
   buildStatements,
-  deriveLevels,
+  deriveLevel,
   insertStatement,
   renderSeedFile,
 } from "../../../scripts/lib/seed.js";
@@ -13,7 +13,7 @@ function makeEntry(overrides: Partial<RawHskEntry> = {}): RawHskEntry {
   return {
     simplified: "好",
     radical: "女",
-    level: ["new-1", "old-1"],
+    level: ["new-1", "new-5"],
     frequency: 20,
     pos: ["a"],
     forms: [
@@ -56,22 +56,14 @@ describe("insertStatement", () => {
   });
 });
 
-describe("deriveLevels", () => {
-  it("reads one level per scheme", () => {
-    expect(deriveLevels(["new-4", "old-3"])).toEqual({ newLevel: 4, oldLevel: 3 });
+describe("deriveLevel", () => {
+  it("reads the level from its tag", () => {
+    expect(deriveLevel(["new-4"])).toBe(4);
+    expect(deriveLevel(["new-7"])).toBe(7);
   });
 
-  it("leaves a scheme null when the word is not in it", () => {
-    expect(deriveLevels(["new-7"])).toEqual({ newLevel: 7, oldLevel: null });
-    expect(deriveLevels(["old-2"])).toEqual({ newLevel: null, oldLevel: 2 });
-  });
-
-  it("takes the lowest level when a scheme is tagged twice", () => {
-    expect(deriveLevels(["old-5", "old-3"])).toEqual({ newLevel: null, oldLevel: 3 });
-  });
-
-  it("returns nulls for no tags", () => {
-    expect(deriveLevels([])).toEqual({ newLevel: null, oldLevel: null });
+  it("takes the lowest level when a word is listed at several", () => {
+    expect(deriveLevel(["new-5", "new-1"])).toBe(1);
   });
 });
 
@@ -167,9 +159,10 @@ describe("buildStatements", () => {
     expect(pinyinFts[0]).toContain("'lveduo'");
   });
 
-  it("stores a null level for a scheme the word is not in", () => {
-    // 阿姨 is tagged new-4 only: (..., new_level, old_level)
-    expect(statements.headwords[1]).toMatch(/, 4, NULL\);$/);
+  it("stores each word's lowest level in the last column", () => {
+    // 好 is tagged new-1 and new-5, 阿姨 new-4: (..., level_tags, new_level)
+    expect(statements.headwords[0]).toMatch(/, 1\);$/);
+    expect(statements.headwords[1]).toMatch(/, 4\);$/);
   });
 });
 

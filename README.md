@@ -1,8 +1,8 @@
 # HSK MCP Server
 
-A remote [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that gives AI assistants structured access to the complete HSK Chinese vocabulary dataset. It exposes 14 tools and 9 resources covering word lookup, transcription conversion, frequency analysis, study set generation, stroke order, and more.
+A remote [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that gives AI assistants structured access to the complete HSK Chinese vocabulary dataset. It exposes 13 tools and 9 resources covering word lookup, transcription conversion, frequency analysis, study set generation, stroke order, and more.
 
-**11,085 headwords / 12,183 pronunciation forms / HSK 1-9 (new 3.0) + HSK 1-6 (old 2.0)**
+**10,896 headwords / 11,978 pronunciation forms / HSK 3.0 levels 1-9 (2025 syllabus)**
 
 > HSK 3.0 has 9 levels. Levels 1-6 are individual levels; levels 7-9 are grouped as a single advanced band. In this database, levels 7-9 are stored as level 7.
 
@@ -10,7 +10,7 @@ A remote [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server 
 
 MCP is an open protocol that lets AI assistants (like Claude) call external tools and read external data in a standardized way. This server turns the HSK vocabulary into a set of tools that any MCP-compatible client can use.
 
-When you connect this server to Claude (or any MCP client), the AI can look up Chinese words, search by meaning, compare HSK levels, find homophones, suggest study vocabulary, and more — all backed by a real database instead of relying on training data.
+When you connect this server to Claude (or any MCP client), the AI can look up Chinese words, search by meaning, find homophones, suggest study vocabulary, and more — all backed by a real database instead of relying on training data.
 
 ## Connecting to the server
 
@@ -64,7 +64,7 @@ Restart Claude Desktop after saving. The HSK tools will be available in all conv
 claude mcp add hsk --transport http https://hsk-mcp.linsnotes.com/mcp
 ```
 
-This registers the server in `~/.claude.json`. Every new Claude Code session will connect to it and have access to all 14 tools. To remove it later: `claude mcp remove hsk`.
+This registers the server in `~/.claude.json`. Every new Claude Code session will connect to it and have access to all 13 tools. To remove it later: `claude mcp remove hsk`.
 
 ### Cursor
 
@@ -133,17 +133,16 @@ Once connected, just talk to your AI assistant naturally. The assistant will cal
 
 ### Study tools (paginated)
 
-| Tool                 | Description                                                    | Input                                    |
-| -------------------- | -------------------------------------------------------------- | ---------------------------------------- |
-| `hsk_build_study_set`| Build a study set for a level, ordered by frequency.           | `level`, `scheme?`, `cursor?`            |
-| `hsk_suggest_next`   | Suggest next words to learn, excluding words you already know. | `level`, `scheme?`, `known[]`, `cursor?` |
+| Tool                 | Description                                                    | Input                         |
+| -------------------- | -------------------------------------------------------------- | ----------------------------- |
+| `hsk_build_study_set`| Build a study set for a level, ordered by frequency.           | `level`, `cursor?`            |
+| `hsk_suggest_next`   | Suggest next words to learn, excluding words you already know. | `level`, `known[]`, `cursor?` |
 
 ### Comparison
 
-| Tool           | Description                                                             | Input                                          |
-| -------------- | ----------------------------------------------------------------------- | ---------------------------------------------- |
-| `hsk_compare`  | Compare 2-5 words side by side (frequency, levels, meanings, radicals). | `words[]`                                      |
-| `hsk_diff`     | Compare two HSK levels to see vocabulary overlap and differences.       | `level_a`, `scheme_a?`, `level_b`, `scheme_b?` |
+| Tool           | Description                                                             | Input     |
+| -------------- | ----------------------------------------------------------------------- | --------- |
+| `hsk_compare`  | Compare 2-5 words side by side (frequency, levels, meanings, radicals). | `words[]` |
 
 ### Writing (interactive view)
 
@@ -164,7 +163,7 @@ It takes any text and picks out the Chinese characters, simplified or traditiona
 **Notes:**
 
 - Tool names use underscores (`hsk_lookup`) instead of dot notation (`hsk.lookup`) for compatibility with Claude Desktop, which only allows `[a-zA-Z0-9_-]` in tool names.
-- `scheme` is `"new"` (HSK 3.0, levels 1-7) or `"old"` (HSK 2.0, levels 1-6). Defaults to `"new"`.
+- `level` is an HSK 3.0 level from 1 to 7, where 7 stands for the 7-9 band. Results call it `new_level`, and `levels` lists every level a word appears at, such as `["new-1", "new-5"]`.
 - Paginated tools return 20 results per page with a `next_cursor` for fetching more.
 - All meanings are in English.
 
@@ -183,7 +182,7 @@ The server also exposes MCP resources — read-only data the client can fetch di
 - `hsk://meta` — useful for checking the dataset version and total word count
 - `hsk://level/3` — returns the full HSK 3 vocabulary (491 words) with pinyin and meanings, which the AI can use as reference material for a study session
 
-Resources return brief word data (simplified, pinyin, meanings, HSK levels). For full details on a specific word (part of speech, transcriptions, frequency rank, classifiers), use the tools instead.
+Resources return brief word data (simplified, pinyin, meanings, HSK level). For full details on a specific word (part of speech, transcriptions, frequency rank, classifiers), use the tools instead.
 
 ## Prompts
 
@@ -204,12 +203,12 @@ Each word entry includes:
 - **5 transcription systems**: pinyin (tone marks), numeric (tone numbers), Wade-Giles, Bopomofo/Zhuyin, Gwoyeu Romatzyh
 - **English meanings** and **measure words** (classifiers)
 - **Radical** (部首)
-- **HSK levels**: both new 3.0 (levels 1-7) and old 2.0 (levels 1-6)
+- **HSK 3.0 level** (1-6, and 7 for the 7-9 band), following the 2025 syllabus
 - **Frequency rank** among HSK vocabulary (1 = most common)
 - **Part of speech** tags
 - **Multiple pronunciation forms** for polyphones (e.g. 好 = hǎo / hào)
 
-Dataset: based on [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT), with the HSK 3.0 levels revised to the 2025 syllabus. See [Attribution](#attribution).
+Dataset: `complete.json`, maintained in this repository. It holds the HSK 3.0 vocabulary of the 2025 syllabus, in the file format of [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT). See [Attribution](#attribution).
 
 ## How it works
 
@@ -224,13 +223,13 @@ MCP Client (Claude, Cursor, etc.)
 |  | CORS    | Rate limit|  |
 |  +---------+-----------+  |
 |  | MCP Protocol Handler |  |
-|  |  - 14 tools          |  |
+|  |  - 13 tools          |  |
 |  |  - 9 resources       |  |
 |  +----------+-----------+  |
 |             |              |
 |         D1 (SQLite)        |
-|  11,085 headwords          |
-|  12,183 forms              |
+|  10,896 headwords          |
+|  11,978 forms              |
 |  3 FTS5 indexes            |
 +---------------------------+
 ```
@@ -249,9 +248,9 @@ MCP Client (Claude, Cursor, etc.)
 
 The database has two core tables and three search indexes:
 
-**`headwords`** — one row per word (11,085 rows). Holds properties of the word itself: simplified characters (unique key), radical, frequency rank, HSK levels, parts of speech. These don't change across pronunciations.
+**`headwords`** — one row per word (10,896 rows). Holds properties of the word itself: simplified characters (unique key), radical, frequency rank, HSK level, parts of speech. These don't change across pronunciations.
 
-**`forms`** — one row per pronunciation (12,183 rows). A word can have multiple pronunciations (polyphones) — e.g. 好 has hǎo (good) and hào (to like). Each gets its own row with all 5 transcription systems, English meanings, and classifiers. Linked to headwords via `headword_id`.
+**`forms`** — one row per pronunciation (11,978 rows). A word can have multiple pronunciations (polyphones) — e.g. 好 has hǎo (good) and hào (to like). Each gets its own row with all 5 transcription systems, English meanings, and classifiers. Linked to headwords via `headword_id`.
 
 ### Full-text search (FTS5)
 
@@ -359,7 +358,7 @@ src/
     cors.ts             # CORS headers
     errorWrap.ts        # Last-resort handler: unexpected error -> JSON-RPC -32603
     rateLimit.ts        # Per-IP rate limiting (30/min via Workers Rate Limiting binding)
-  tools/                # 14 tool handlers (one file each)
+  tools/                # 13 tool handlers (one file each)
     shared/             # Used by several tools: context, pagination, input schemas, result builders
   resources/            # MCP resources (meta, level lists, the stroke-order view)
 view/                   # Browser code, built into dist/view/ (see "The stroke-order view")
@@ -381,7 +380,7 @@ scripts/
   lib/strokeData.ts     # Chooses, names and copies the stroke-data files
 test/
   unit/                 # Pure logic: no database, no network
-  integration/          # Queries, resources and all 14 tools through a real MCP client
+  integration/          # Queries, resources and all 13 tools through a real MCP client
   helpers/              # D1 stand-in over node:sqlite, MCP test client, fixtures
   setup/                # Builds the test database and the view once per run
 ```
@@ -514,7 +513,13 @@ MIT
 
 ## Attribution
 
-Dataset: based on [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) by drkameleon, licensed under MIT, and modified. The HSK 3.0 levels follow the revised 2025 syllabus: 839 words were added, 1,224 were removed, and some readings were corrected. Traditional forms and pinyin for the added words come from [CC-CEDICT](https://cc-cedict.org/wiki/), and their radicals from [Make Me a Hanzi](https://github.com/skishore/makemeahanzi).
+Dataset: `complete.json` is maintained in this repository. It uses the file format of [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) by drkameleon (MIT) and started as a copy of that file. What changed since:
+
+- **Word list and levels:** they follow the 2025 HSK 3.0 syllabus only. The HSK 2.0 levels were removed, 839 words were added and 1,413 were removed.
+- **Readings:** corrected where the upstream reading was not the one the syllabus teaches, and each added word's romanisations were generated from its pinyin.
+- **Unchanged from upstream:** the meanings, romanisations, frequencies and radicals of the words that were kept.
+
+Traditional forms and pinyin for the added words come from [CC-CEDICT](https://cc-cedict.org/wiki/) (CC BY-SA 4.0), and their radicals from [Make Me a Hanzi](https://github.com/skishore/makemeahanzi).
 
 Stroke-order view: drawn with [Hanzi Writer](https://github.com/chanind/hanzi-writer) by David Chanin (MIT). The view's file includes the licence notices of every library built into it.
 

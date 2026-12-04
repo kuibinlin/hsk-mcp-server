@@ -35,13 +35,12 @@ describe("hsk_search_meaning", () => {
     expect(next_cursor).toBeNull();
   });
 
-  it("returns the matched form with the word's levels", async () => {
+  it("returns the matched form with the word's level", async () => {
     const { results } = await search("recommend");
     const match = results.find((r) => r.simplified === "推荐");
 
     expect(match).toMatchObject({ simplified: "推荐", form: { pinyin: "tuī jiàn" } });
     expect(match).toHaveProperty("new_level");
-    expect(match).toHaveProperty("old_level");
   });
 
   it("returns 20 results and a cursor when there are more", async () => {

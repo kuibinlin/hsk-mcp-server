@@ -76,7 +76,6 @@ describe("tool list", () => {
       "hsk_build_study_set",
       "hsk_suggest_next",
       "hsk_compare",
-      "hsk_diff",
       "hsk_how_to_write",
     ]);
   });

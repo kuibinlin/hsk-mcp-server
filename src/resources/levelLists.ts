@@ -12,8 +12,8 @@ export function registerLevelLists(server: McpServer, db: D1Database): void {
       },
       async () => {
         const [hws, forms] = await Promise.all([
-          headwordsByLevel(db, "new", level),
-          formsByLevel(db, "new", level),
+          headwordsByLevel(db, level),
+          formsByLevel(db, level),
         ]);
         const grouped = groupFormsByHeadword(forms);
         const words = hws.map((h) => shapeWordBrief(h, grouped.get(h.id) ?? []));
@@ -23,7 +23,7 @@ export function registerLevelLists(server: McpServer, db: D1Database): void {
             {
               uri: `hsk://level/${level}`,
               mimeType: "application/json",
-              text: JSON.stringify({ level, scheme: "new", words }, null, 2),
+              text: JSON.stringify({ level, words }, null, 2),
             },
           ],
         };

@@ -4,7 +4,7 @@ import { READONLY } from "../annotations.js";
 import { headwordsByLevelPaged } from "../db.js";
 import type { ToolContext } from "./shared/context.js";
 import { paginate } from "./shared/pagination.js";
-import { CursorSchema, HskLevelSchema, HskSchemeSchema } from "./shared/schemas.js";
+import { CursorSchema, HskLevelSchema } from "./shared/schemas.js";
 import { loadWords } from "./shared/words.js";
 
 export function register(server: McpServer, ctx: ToolContext): void {
@@ -20,17 +20,16 @@ export function register(server: McpServer, ctx: ToolContext): void {
         "radical, frequency rank, and HSK levels. Paginated (20 per page).",
       inputSchema: z.object({
         level: HskLevelSchema,
-        scheme: HskSchemeSchema,
         cursor: CursorSchema,
       }),
       annotations: READONLY,
     },
-    ({ level, scheme, cursor }) =>
+    ({ level, cursor }) =>
       paginate({
         cursor,
         ctx,
-        scope: { level, scheme },
-        fetchRows: (limit, offset) => headwordsByLevelPaged(db, scheme, level, limit, offset),
+        scope: { level },
+        fetchRows: (limit, offset) => headwordsByLevelPaged(db, level, limit, offset),
         toItems: (headwords) => loadWords(db, headwords),
       }),
   );

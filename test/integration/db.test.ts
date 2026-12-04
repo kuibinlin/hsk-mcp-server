@@ -87,7 +87,6 @@ describe("headwordBySimplified", () => {
       frequency_rank: 18,
       frequency_rarity: "common",
       new_level: 1,
-      old_level: 1,
     });
   });
 
@@ -211,21 +210,14 @@ describe("headwordsByRadical", () => {
 
 describe("headwordsByLevel", () => {
   it("returns every word of an HSK 3.0 level", async () => {
-    const rows = await headwordsByLevel(db, "new", 1);
+    const rows = await headwordsByLevel(db, 1);
 
     expect(rows).toHaveLength(300);
     expect(rows.every((r) => r.new_level === 1)).toBe(true);
   });
 
-  it("returns every word of an HSK 2.0 level", async () => {
-    const rows = await headwordsByLevel(db, "old", 6);
-
-    expect(rows).toHaveLength(2500);
-    expect(rows.every((r) => r.old_level === 6)).toBe(true);
-  });
-
   it("orders by frequency rank, with unranked words last", async () => {
-    const rows = await headwordsByLevel(db, "new", 1);
+    const rows = await headwordsByLevel(db, 1);
 
     expect(rows.some((r) => r.frequency_rank === null)).toBe(true);
     expect(isOrderedByFrequency(rows)).toBe(true);
@@ -233,24 +225,22 @@ describe("headwordsByLevel", () => {
 
   it("orders unranked words by id, so their order never changes between pages", async () => {
     // HSK 3.0 level 7 has 714 words with no frequency rank.
-    const unranked = (await headwordsByLevel(db, "new", 7)).filter(
-      (r) => r.frequency_rank === null,
-    );
+    const unranked = (await headwordsByLevel(db, 7)).filter((r) => r.frequency_rank === null);
     const ids = unranked.map((r) => r.id);
 
     expect(unranked.length).toBeGreaterThan(1);
     expect(ids).toEqual([...ids].sort((a, b) => a - b));
   });
 
-  it("returns nothing for a level the scheme does not have", async () => {
-    expect(await headwordsByLevel(db, "old", 7)).toEqual([]);
+  it("returns nothing for a level that does not exist", async () => {
+    expect(await headwordsByLevel(db, 8)).toEqual([]);
   });
 });
 
 describe("formsByLevel", () => {
   it("returns the forms of exactly the words at that level", async () => {
-    const headwordIds = new Set((await headwordsByLevel(db, "new", 1)).map((h) => h.id));
-    const forms = await formsByLevel(db, "new", 1);
+    const headwordIds = new Set((await headwordsByLevel(db, 1)).map((h) => h.id));
+    const forms = await formsByLevel(db, 1);
 
     expect(new Set(forms.map((f) => f.headword_id))).toEqual(headwordIds);
   });
@@ -258,20 +248,20 @@ describe("formsByLevel", () => {
 
 describe("headwordsByLevelPaged", () => {
   it("returns the same rows as the matching slice of the full level", async () => {
-    const all = await headwordsByLevel(db, "new", 2);
-    const page = await headwordsByLevelPaged(db, "new", 2, 20, 40);
+    const all = await headwordsByLevel(db, 2);
+    const page = await headwordsByLevelPaged(db, 2, 20, 40);
 
     expect(page.map((r) => r.id)).toEqual(all.slice(40, 60).map((r) => r.id));
   });
 
   it("returns a short page at the end of the level", async () => {
-    expect(await headwordsByLevelPaged(db, "new", 1, 20, 290)).toHaveLength(10);
+    expect(await headwordsByLevelPaged(db, 1, 20, 290)).toHaveLength(10);
   });
 });
 
 describe("suggestWords", () => {
   it("leaves out the excluded words", async () => {
-    const rows = await suggestWords(db, "new", 1, ["的", "了"], 20, 0);
+    const rows = await suggestWords(db, 1, ["的", "了"], 20, 0);
     const words = rows.map((r) => r.simplified);
 
     expect(words).not.toContain("的");
@@ -280,33 +270,33 @@ describe("suggestWords", () => {
   });
 
   it("matches the plain level query when nothing is excluded", async () => {
-    const suggested = await suggestWords(db, "new", 1, [], 20, 0);
-    const level = await headwordsByLevelPaged(db, "new", 1, 20, 0);
+    const suggested = await suggestWords(db, 1, [], 20, 0);
+    const level = await headwordsByLevelPaged(db, 1, 20, 0);
 
     expect(suggested).toEqual(level);
   });
 
   it("ignores excluded words that are not at the level", async () => {
-    const withUnknown = await suggestWords(db, "new", 1, ["zzz"], 20, 0);
-    const level = await headwordsByLevelPaged(db, "new", 1, 20, 0);
+    const withUnknown = await suggestWords(db, 1, ["zzz"], 20, 0);
+    const level = await headwordsByLevelPaged(db, 1, 20, 0);
 
     expect(withUnknown).toEqual(level);
   });
 
   it("accepts more excluded words than D1 allows bound parameters", async () => {
     // D1 allows 100 parameters per query; a learner can know far more words.
-    const level = await headwordsByLevel(db, "new", 1);
+    const level = await headwordsByLevel(db, 1);
     const known = level.slice(0, 300).map((r) => r.simplified);
 
-    const suggested = await suggestWords(db, "new", 1, known, 20, 0);
+    const suggested = await suggestWords(db, 1, known, 20, 0);
 
     expect(suggested).toEqual(level.slice(300, 320));
   });
 
   it("treats a word containing quotes or commas as plain text", async () => {
-    const level = await headwordsByLevelPaged(db, "new", 1, 20, 0);
+    const level = await headwordsByLevelPaged(db, 1, 20, 0);
 
-    expect(await suggestWords(db, "new", 1, [`a"b`, "c,d", "e'f"], 20, 0)).toEqual(level);
+    expect(await suggestWords(db, 1, [`a"b`, "c,d", "e'f"], 20, 0)).toEqual(level);
   });
 });
 

@@ -63,13 +63,12 @@ describe("hsk://meta", () => {
 });
 
 describe("hsk://level/{n}", () => {
-  type LevelList = { level: number; scheme: string; words: WordBrief[] };
+  type LevelList = { level: number; words: WordBrief[] };
 
   it.each(LEVEL_SIZES)("level %i lists its %i words", async (level, size) => {
     const list = await readJson<LevelList>(`hsk://level/${level}`);
 
     expect(list.level).toBe(level);
-    expect(list.scheme).toBe("new");
     expect(list.words).toHaveLength(size);
     expect(list.words.every((w) => w.new_level === level)).toBe(true);
   });
@@ -80,7 +79,7 @@ describe("hsk://level/{n}", () => {
     expect(list.words[0]?.simplified).toBe("的");
   });
 
-  it("gives each word in brief form: characters, pinyin, meanings, levels", async () => {
+  it("gives each word in brief form: characters, pinyin, meanings, level", async () => {
     const list = await readJson<LevelList>("hsk://level/1");
     const word = list.words.find((w) => w.simplified === "好");
 
@@ -89,7 +88,6 @@ describe("hsk://level/{n}", () => {
       pinyin: "hǎo",
       meanings: expect.arrayContaining(["good"]),
       new_level: 1,
-      old_level: 1,
     });
   });
 

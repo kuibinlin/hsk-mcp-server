@@ -15,6 +15,7 @@ export const RawFormSchema = z.object({
   classifiers: z.array(z.string()),
 });
 
+/** HSK 3.0 level tags. "new-7" stands for the 7-9 band. A word can carry several. */
 export const RawHskLevelSchema = z.enum([
   "new-1",
   "new-2",
@@ -23,12 +24,6 @@ export const RawHskLevelSchema = z.enum([
   "new-5",
   "new-6",
   "new-7",
-  "old-1",
-  "old-2",
-  "old-3",
-  "old-4",
-  "old-5",
-  "old-6",
 ]);
 
 export const RawHskEntrySchema = z.object({

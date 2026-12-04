@@ -10,10 +10,10 @@
 --   pnpm exec wrangler d1 execute DB --local --file=database/seed.sql
 --
 -- Idempotent: every apply drops and recreates.
--- Dataset: complete.json, based on drkameleon/complete-hsk-vocabulary and revised to the 2025 HSK syllabus
--- Invariants (see scripts/verify-dataset.ts): 11,085 headwords, 12,183 forms, 593 polyphones, 887 freq sentinels.
+-- Dataset: complete.json, the HSK 3.0 vocabulary of the 2025 syllabus, in the format of drkameleon/complete-hsk-vocabulary
+-- Invariants (see scripts/verify-dataset.ts): 10,896 headwords, 11,978 forms, 583 polyphones, 879 freq sentinels.
 -- form_key derivation: sha256(simplified|traditional|pinyin)[:12] using the case-preserving tone-marked pinyin.
--- Verified zero collisions across 12,183 forms; tone-stripped variants collide on within-headword tone differences.
+-- Verified zero collisions across 11,978 forms; tone-stripped variants collide on within-headword tone differences.
 
 -- ── Drop existing tables ─────────────────────────────────────────────
 -- forms must be dropped before headwords, because forms.headword_id
@@ -33,10 +33,10 @@ DROP TABLE IF EXISTS gloss_fts;
 --   frequency_rank    1 = most common. NULL when the word is off the chart.
 --   frequency_rarity  common, or off_chart when frequency is 100000 or above.
 --   pos_tags          JSON array of part-of-speech codes, e.g. ["n","v"].
---   level_tags        JSON array of every level tag, e.g. ["new-4","old-3"].
---   new_level         HSK 3.0 level, 1-7. Level 7 stands for the 7-9 band.
---                     NULL if the word is not in HSK 3.0.
---   old_level         HSK 2.0 level, 1-6. NULL if the word is not in HSK 2.0.
+--   level_tags        JSON array of every level the word is listed at,
+--                     e.g. ["new-1","new-5"]. "new" means HSK 3.0.
+--   new_level         HSK 3.0 level, 1-7: the lowest of level_tags.
+--                     Level 7 stands for the 7-9 band.
 
 CREATE TABLE headwords (
   id               INTEGER PRIMARY KEY,
@@ -47,8 +47,7 @@ CREATE TABLE headwords (
   frequency_rarity TEXT    NOT NULL CHECK (frequency_rarity IN ('common', 'off_chart')),
   pos_tags         TEXT    NOT NULL,
   level_tags       TEXT    NOT NULL,
-  new_level        INTEGER CHECK (new_level IS NULL OR new_level BETWEEN 1 AND 7),
-  old_level        INTEGER CHECK (old_level IS NULL OR old_level BETWEEN 1 AND 6)
+  new_level        INTEGER NOT NULL CHECK (new_level BETWEEN 1 AND 7)
 );
 
 -- The unique index also enforces one row per simplified word.
@@ -56,7 +55,6 @@ CREATE UNIQUE INDEX idx_headwords_simplified ON headwords(simplified);
 CREATE INDEX idx_headwords_radical    ON headwords(radical);
 CREATE INDEX idx_headwords_freq_rank  ON headwords(frequency_rank);
 CREATE INDEX idx_headwords_new_level  ON headwords(new_level);
-CREATE INDEX idx_headwords_old_level  ON headwords(old_level);
 
 -- ── forms: one row per pronunciation of a word ───────────────────────
 -- Most words have one form. Polyphones such as 好 (hǎo / hào) have several.

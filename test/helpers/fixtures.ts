@@ -12,9 +12,8 @@ export function makeHeadword(overrides: Partial<HeadwordRow> = {}): HeadwordRow 
     frequency_rank: 1,
     frequency_rarity: "common",
     pos_tags: '["a","v"]',
-    level_tags: '["new-1","old-1"]',
+    level_tags: '["new-1","new-5"]',
     new_level: 1,
-    old_level: 1,
     ...overrides,
   };
 }

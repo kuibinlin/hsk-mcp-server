@@ -15,7 +15,6 @@ import {
 export interface FormMatch {
   simplified: string;
   new_level: number | null;
-  old_level: number | null;
   form: FormShape;
 }
 
@@ -47,7 +46,6 @@ export async function loadFormMatches(db: D1Database, forms: FormRow[]): Promise
     return {
       simplified: headword?.simplified ?? "",
       new_level: headword?.new_level ?? null,
-      old_level: headword?.old_level ?? null,
       form: shapeForm(f),
     };
   });

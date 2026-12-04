@@ -46,15 +46,9 @@ describe("hsk_build_study_set", () => {
     expect(next_cursor).toEqual(expect.any(String));
   });
 
-  it("defaults to the HSK 3.0 scheme", async () => {
-    expect(await studySet({ level: 2 })).toEqual(await studySet({ level: 2, scheme: "new" }));
-  });
-
-  it("uses HSK 2.0 levels when asked", async () => {
-    const { results } = await studySet({ level: 6, scheme: "old" });
-
-    expect(results).toHaveLength(20);
-    expect(results.every((w) => w.old_level === 6)).toBe(true);
+  it("ignores the scheme argument that older clients may still send", async () => {
+    // The tool once took scheme: "new" | "old". Only HSK 3.0 is left.
+    expect(await studySet({ level: 2, scheme: "old" })).toEqual(await studySet({ level: 2 }));
   });
 
   it("pages through a whole level, each word exactly once", async () => {
@@ -72,18 +66,10 @@ describe("hsk_build_study_set", () => {
     expect(new Set(all).size).toBe(5562);
   });
 
-  it("returns an empty page for a level the scheme does not have", async () => {
-    expect(await studySet({ level: 7, scheme: "old" })).toMatchObject({
-      results: [],
-      next_cursor: null,
-    });
-  });
-
   it.each([
     ["a level above 7", { level: 8 }],
     ["a level below 1", { level: 0 }],
     ["a fractional level", { level: 1.5 }],
-    ["an unknown scheme", { level: 1, scheme: "hsk4" }],
     ["a missing level", {}],
   ])("rejects %s", async (_case, args) => {
     expect(await callToolError(client, "hsk_build_study_set", args)).toContain(

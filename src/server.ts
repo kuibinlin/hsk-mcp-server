@@ -18,7 +18,7 @@ const DEV_CURSOR_SECRET = "hsk-mcp-dev-cursor-key";
 
 const SERVER_INSTRUCTIONS = [
   "You are connected to the HSK Chinese Vocabulary MCP server.",
-  `It provides ${TOOL_COUNT} read-only tools covering ${formatCount(HEADWORD_COUNT)} headwords and ${formatCount(FORM_COUNT)} pronunciation forms across HSK 1-7 (new 3.0) and HSK 1-6 (old 2.0).`,
+  `It provides ${TOOL_COUNT} read-only tools covering ${formatCount(HEADWORD_COUNT)} headwords and ${formatCount(FORM_COUNT)} pronunciation forms of HSK 3.0: levels 1-6, and level 7 for the 7-9 band.`,
   "",
   "Tool routing guide:",
   "- For word lookup by characters or pinyin: hsk_lookup",
@@ -33,7 +33,6 @@ const SERVER_INSTRUCTIONS = [
   "- For level word lists: hsk_build_study_set",
   "- For personalized suggestions: hsk_suggest_next (pass known words to exclude them)",
   "- For side-by-side word comparison: hsk_compare",
-  "- For level overlap/differences: hsk_diff",
   '- For how to write a character or word by hand, writing practice, and stroke order: hsk_how_to_write (opens an interactive view that draws each stroke; use it even when the user does not say "stroke")',
   "",
   "The word tools return structured JSON with pinyin, part of speech, meanings (English), frequency rank, and HSK levels.",
