@@ -1,4 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import { formatCount, HEADWORD_COUNT } from "../datasetInfo.js";
@@ -21,11 +21,11 @@ export function register(server: McpServer, { db, meta }: ToolContext): void {
         "Convert a Chinese word between simplified and traditional characters. " +
         "Accepts either script and returns both with pinyin and meanings. " +
         `Covers ${formatCount(HEADWORD_COUNT)} HSK words. Meanings are in English.`,
-      inputSchema: {
+      inputSchema: z.object({
         word: z
           .string()
           .describe("Chinese word in simplified or traditional. Example: '国' or '國'."),
-      },
+      }),
       annotations: READONLY,
     },
     async ({ word }) => {

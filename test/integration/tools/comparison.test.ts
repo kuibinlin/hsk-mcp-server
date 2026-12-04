@@ -1,6 +1,6 @@
 // The two comparison tools.
 
-import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import type { Client } from "@modelcontextprotocol/client";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { WordBrief, WordShape } from "../../../src/shape.js";
 import { openTestDatabase } from "../../helpers/d1.js";

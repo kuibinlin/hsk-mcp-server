@@ -1,4 +1,4 @@
-import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import type { Client } from "@modelcontextprotocol/client";
 import { beforeAll, describe, expect, it } from "vitest";
 import { FORM_COUNT, HEADWORD_COUNT } from "../../src/datasetInfo.js";
 import type { WordBrief } from "../../src/shape.js";

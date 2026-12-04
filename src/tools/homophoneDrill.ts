@@ -1,4 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import { formsByPinyinPlain, searchPinyin } from "../db.js";
@@ -19,14 +19,14 @@ export function register(server: McpServer, ctx: ToolContext): void {
         "Find HSK words sharing the same pinyin pronunciation (homophones). " +
         "Useful for drilling tone-pair distinctions. Each result includes simplified characters, " +
         "pinyin, all transcription systems, meanings, and HSK levels. Paginated (20 per page).",
-      inputSchema: {
+      inputSchema: z.object({
         pinyin: z
           .string()
           .describe(
             "Pinyin to search for. Accepts tone marks (yì), tone numbers (yi4), or plain (yi).",
           ),
         cursor: CursorSchema,
-      },
+      }),
       annotations: READONLY,
     },
     ({ pinyin, cursor }) => {

@@ -1,6 +1,6 @@
 // The two paginated study tools, and cursor handling end to end.
 
-import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import type { Client } from "@modelcontextprotocol/client";
 import { beforeAll, describe, expect, it } from "vitest";
 import { HEADWORD_COUNT } from "../../../src/datasetInfo.js";
 import type { WordShape } from "../../../src/shape.js";

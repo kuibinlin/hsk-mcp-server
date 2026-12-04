@@ -1,6 +1,6 @@
 // The five single-word lookup tools, called through a real MCP client.
 
-import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import type { Client } from "@modelcontextprotocol/client";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { WordShape } from "../../../src/shape.js";
 import { openTestDatabase } from "../../helpers/d1.js";

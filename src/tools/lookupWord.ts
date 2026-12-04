@@ -1,4 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import {
@@ -24,13 +24,13 @@ export function register(server: McpServer, { db, meta }: ToolContext): void {
         "Returns all pronunciation forms with meanings, frequency rank, and HSK level. " +
         "Pinyin input accepts tone marks (hǎo), tone numbers (hao3), or plain ASCII (hao). " +
         "Meanings are in English.",
-      inputSchema: {
+      inputSchema: z.object({
         word: z
           .string()
           .describe(
             "Chinese word to look up. Accepts simplified (好), traditional (國), or pinyin (hǎo / hao3 / hao).",
           ),
-      },
+      }),
       annotations: READONLY,
     },
     async ({ word }) => {

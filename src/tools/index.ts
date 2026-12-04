@@ -1,4 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
 import { register as buildStudySet } from "./buildStudySet.js";
 import { register as classifierFor } from "./classifierFor.js";
 import { register as compareWords } from "./compareWords.js";

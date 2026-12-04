@@ -1,4 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import { searchGloss } from "../db.js";
@@ -18,12 +18,12 @@ export function register(server: McpServer, ctx: ToolContext): void {
         "Search for HSK words by English meaning using full-text search. " +
         "Each result includes simplified characters, pinyin, all transcription systems, meanings, " +
         "classifiers, and HSK levels. Ordered by relevance. Paginated (20 per page).",
-      inputSchema: {
+      inputSchema: z.object({
         query: z
           .string()
           .describe("English meaning to search for. Example: 'recommend', 'beautiful', 'to eat'."),
         cursor: CursorSchema,
-      },
+      }),
       annotations: READONLY,
     },
     ({ query, cursor }) =>

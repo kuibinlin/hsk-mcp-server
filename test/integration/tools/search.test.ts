@@ -1,6 +1,6 @@
 // The four paginated search and filter tools.
 
-import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import type { Client } from "@modelcontextprotocol/client";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { WordShape } from "../../../src/shape.js";
 import type { FormMatch } from "../../../src/tools/shared/words.js";

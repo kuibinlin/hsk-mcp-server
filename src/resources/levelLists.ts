@@ -1,4 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
 import { formsByLevel, headwordsByLevel } from "../db.js";
 import { groupFormsByHeadword, shapeWordBrief } from "../shape.js";
 

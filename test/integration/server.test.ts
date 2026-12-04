@@ -1,7 +1,7 @@
 // What the server announces to a client: identity, instructions, tool list
 // and prompts.
 
-import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import type { Client } from "@modelcontextprotocol/client";
 import { beforeAll, describe, expect, it } from "vitest";
 import { FORM_COUNT, formatCount, HEADWORD_COUNT } from "../../src/datasetInfo.js";
 import { SERVER_VERSION } from "../../src/serverInfo.js";
@@ -28,6 +28,14 @@ describe("server identity", () => {
   it("reports its name and the package version", () => {
     expect(client.getServerVersion()).toMatchObject({ name: "hsk-mcp", version: SERVER_VERSION });
     expect(SERVER_VERSION).toMatch(/^\d+\.\d+\.\d+/);
+  });
+});
+
+describe("unknown names", () => {
+  it("rejects a call to a tool that does not exist", async () => {
+    await expect(client.callTool({ name: "hsk_nope", arguments: {} })).rejects.toMatchObject({
+      code: -32602,
+    });
   });
 });
 

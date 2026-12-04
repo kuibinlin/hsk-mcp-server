@@ -3,8 +3,7 @@
 // Tests call tools the way a client does, so input validation, defaults and
 // error handling in the MCP SDK are exercised along with the tool itself.
 
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import { buildServer } from "../../src/server.js";
 import type { Env } from "../../src/types.js";
 

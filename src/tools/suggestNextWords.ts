@@ -1,4 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import { HEADWORD_COUNT } from "../datasetInfo.js";
@@ -20,7 +20,7 @@ export function register(server: McpServer, ctx: ToolContext): void {
         "Each word includes simplified/traditional characters, pinyin, part of speech, meanings, " +
         "radical, frequency rank, and HSK levels. Ordered by frequency (most useful first). " +
         "Paginated (20 per page).",
-      inputSchema: {
+      inputSchema: z.object({
         level: HskLevelSchema.describe("Target HSK level. Range: 1-7."),
         scheme: HskSchemeSchema,
         known: z
@@ -32,7 +32,7 @@ export function register(server: McpServer, ctx: ToolContext): void {
             "Simplified Chinese words the learner already knows. Example: ['你好', '谢谢', '外卖'].",
           ),
         cursor: CursorSchema,
-      },
+      }),
       annotations: READONLY,
     },
     ({ level, scheme, known, cursor }) => {

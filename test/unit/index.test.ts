@@ -1,10 +1,10 @@
-// Routing in src/index.ts. The MCP handler itself needs the Workers runtime,
-// so it is replaced with a stub here; what the server contains is covered by
-// the integration tests.
+// Routing in src/index.ts, with the MCP handler replaced by a stub.
+// test/integration/http.test.ts sends requests through the real handler.
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import worker from "../../src/index.js";
 import { handleMcp } from "../../src/mcp.js";
+import { MCP_PROTOCOL_VERSION } from "../../src/serverInfo.js";
 import { TOOL_COUNT } from "../../src/tools/index.js";
 import type { Env } from "../../src/types.js";
 
@@ -72,6 +72,7 @@ describe("GET /.well-known/mcp.json", () => {
     expect(body.name).toBe("hsk-mcp");
     expect(body.url).toBe(`${ORIGIN}/mcp`);
     expect(body.transport).toBe("streamable-http");
+    expect(body.protocolVersion).toBe(MCP_PROTOCOL_VERSION);
   });
 
   it("states the real number of tools", async () => {
@@ -81,8 +82,8 @@ describe("GET /.well-known/mcp.json", () => {
 });
 
 describe("/mcp", () => {
-  it.each(["/mcp", "/mcp/anything"])("hands %s to the MCP handler", async (path) => {
-    const response = await send(path, { method: "POST" });
+  it("hands the request to the MCP handler", async () => {
+    const response = await send("/mcp", { method: "POST" });
 
     expect(handleMcp).toHaveBeenCalledOnce();
     expect(await response.text()).toBe("mcp-response");
@@ -113,6 +114,7 @@ describe("unknown paths", () => {
     "/",
     "/nope",
     "/mcpx",
+    "/mcp/anything",
     "/.well-known/mcp/server-card.json",
   ])("returns 404 for %s", async (path) => {
     const response = await send(path);

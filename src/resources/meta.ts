@@ -1,4 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
 import { countForms, countHeadwords } from "../db.js";
 import { TOOL_COUNT } from "../tools/index.js";
 import type { Env } from "../types.js";

@@ -3,7 +3,7 @@
 // This file has no Cloudflare-specific imports, so tests can build the same
 // server the Worker serves. The HTTP side lives in mcp.ts.
 
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { FORM_COUNT, formatCount, HEADWORD_COUNT } from "./datasetInfo.js";
 import { registerLevelLists } from "./resources/levelLists.js";
@@ -47,7 +47,7 @@ export function buildServer(env: Env): McpServer {
   const server = new McpServer(
     { name: SERVER_NAME, version: SERVER_VERSION },
     {
-      capabilities: { tools: {}, resources: {} },
+      capabilities: { tools: {}, resources: {}, prompts: {} },
       instructions: SERVER_INSTRUCTIONS,
     },
   );
@@ -74,9 +74,9 @@ function registerPrompts(server: McpServer): void {
       description:
         "Start a guided HSK study session. Builds a study set for your level, " +
         "lets you exclude words you already know, and presents vocabulary as a structured table.",
-      argsSchema: {
+      argsSchema: z.object({
         level: z.string().describe("HSK level (1-7). Example: '3'."),
-      },
+      }),
     },
     ({ level }) => ({
       messages: [
@@ -103,9 +103,9 @@ function registerPrompts(server: McpServer): void {
       description:
         "Get comprehensive details about a Chinese word: all transcription systems, " +
         "frequency rank, part of speech, classifiers, and homophones.",
-      argsSchema: {
+      argsSchema: z.object({
         word: z.string().describe("Chinese word to explore. Example: '翻译'."),
-      },
+      }),
     },
     ({ word }) => ({
       messages: [

@@ -271,8 +271,8 @@ FTS tables store their own copy of the indexed text alongside the search index. 
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | Runtime    | [Cloudflare Workers](https://workers.cloudflare.com)                                                                                  |
 | Database   | [Cloudflare D1](https://developers.cloudflare.com/d1/) (SQLite at the edge)                                                           |
-| Protocol   | [MCP](https://modelcontextprotocol.io) via Streamable HTTP                                                                            |
-| MCP SDK    | [@modelcontextprotocol/sdk](https://www.npmjs.com/package/@modelcontextprotocol/sdk) + [agents](https://www.npmjs.com/package/agents) |
+| Protocol   | [MCP](https://modelcontextprotocol.io) revision 2026-07-28 via stateless Streamable HTTP; clients on the 2025 revisions are served too |
+| MCP SDK    | [@modelcontextprotocol/server](https://www.npmjs.com/package/@modelcontextprotocol/server) + [agents](https://www.npmjs.com/package/agents) |
 | Language   | TypeScript                                                                                                                            |
 | Validation | [Zod](https://zod.dev)                                                                                                                |
 | Testing    | [Vitest](https://vitest.dev) (unit + integration against a real SQLite copy of the database)                                          |
@@ -314,10 +314,10 @@ pnpm lint
 ```
 src/
   index.ts              # Request router (healthz, well-known, MCP)
-  mcp.ts                # HTTP handler for /mcp (the only file that needs the Workers runtime)
+  mcp.ts                # HTTP handler for /mcp
   server.ts             # MCP server setup + tool/resource/prompt registration + server instructions
   types.ts              # Env interface (D1, rate limit, secrets)
-  serverInfo.ts         # Server name and version (version read from package.json)
+  serverInfo.ts         # Server name, version, endpoint path and MCP revision
   datasetInfo.ts        # Dataset size quoted to clients, checked by verify-dataset
   annotations.ts        # Tool annotation constants (readOnlyHint, etc.)
   cursor.ts             # HMAC-signed pagination cursors
@@ -349,9 +349,15 @@ test/
 
 ### Tests
 
-Unit tests cover pure functions. Integration tests build a temporary SQLite database from `database/schema.sql` and `complete.json` (the same code path as `pnpm build-seed`), then call the real server through an in-memory MCP client, so nothing needs Wrangler or a network.
+Unit tests cover pure functions. Integration tests build a temporary SQLite database from `database/schema.sql` and `complete.json` (the same code path as `pnpm build-seed`), then call the real server through an in-memory MCP client. `test/integration/http.test.ts` goes one layer further out and sends HTTP requests through the whole Worker, as a client on the 2025 revisions, a client on 2026-07-28 and a browser would. Nothing needs Wrangler or a network.
 
 To record a bug before fixing it, write the test for the correct behaviour and mark it `it.fails`: it passes while the bug exists and reports "expected to fail" once it is fixed.
+
+### Upgrading the MCP packages
+
+`agents` works with one exact version of `@modelcontextprotocol/server` and `@modelcontextprotocol/client`, so the three are pinned and must be upgraded together: check the peer dependencies of the new `agents` release and install the versions it names.
+
+When an upgrade adds a newer MCP revision, update `MCP_PROTOCOL_VERSION` in `src/serverInfo.ts`. `test/integration/http.test.ts` fails if that constant is not a revision the server really offers.
 
 ### Dataset integrity
 

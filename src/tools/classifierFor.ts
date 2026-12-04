@@ -1,4 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import { formsByHeadwordId, headwordBySimplified } from "../db.js";
@@ -14,9 +14,9 @@ export function register(server: McpServer, { db, meta }: ToolContext): void {
         "Find the measure word (classifier / 量词) for a Chinese noun. " +
         "Returns all classifiers associated with the word. " +
         "Empty list if no classifiers exist in the dataset.",
-      inputSchema: {
+      inputSchema: z.object({
         word: z.string().describe("Simplified Chinese noun. Example: '书', '航班', '猫'."),
-      },
+      }),
       annotations: READONLY,
     },
     async ({ word }) => {

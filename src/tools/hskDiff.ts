@@ -1,4 +1,5 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
+import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import { formsByLevel, headwordsByLevel } from "../db.js";
 import { jsonResult } from "../response.js";
@@ -15,7 +16,7 @@ export function register(server: McpServer, { db, meta }: ToolContext): void {
         "Compare two HSK levels to see vocabulary overlap and differences. " +
         "Shows words exclusive to each level and words shared by both. " +
         "Useful for comparing old (HSK 2.0) vs new (HSK 3.0) standards.",
-      inputSchema: {
+      inputSchema: z.object({
         level_a: HskLevelSchema.describe("First HSK level. Range: 1-7."),
         scheme_a: HskSchemeSchema.describe(
           "HSK scheme for level_a. 'new' = HSK 3.0, 'old' = HSK 2.0. Default: 'new'.",
@@ -24,7 +25,7 @@ export function register(server: McpServer, { db, meta }: ToolContext): void {
         scheme_b: HskSchemeSchema.describe(
           "HSK scheme for level_b. 'new' = HSK 3.0, 'old' = HSK 2.0. Default: 'new'.",
         ),
-      },
+      }),
       annotations: READONLY,
     },
     async ({ level_a, scheme_a, level_b, scheme_b }) => {

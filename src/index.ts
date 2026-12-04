@@ -2,7 +2,7 @@ import { handleMcp } from "./mcp.js";
 import { corsPreflight, withCors } from "./middleware/cors.js";
 import { withErrorWrap } from "./middleware/errorWrap.js";
 import { checkRateLimit } from "./middleware/rateLimit.js";
-import { SERVER_NAME } from "./serverInfo.js";
+import { MCP_PATH, MCP_PROTOCOL_VERSION, SERVER_NAME } from "./serverInfo.js";
 import { TOOL_COUNT } from "./tools/index.js";
 import type { Env } from "./types.js";
 
@@ -27,8 +27,8 @@ export default {
       const body = {
         name: SERVER_NAME,
         description: `HSK Chinese vocabulary MCP server — ${TOOL_COUNT} tutor-oriented tools for Claude`,
-        url: `${url.origin}/mcp`,
-        protocolVersion: "2025-11-25",
+        url: `${url.origin}${MCP_PATH}`,
+        protocolVersion: MCP_PROTOCOL_VERSION,
         transport: "streamable-http",
       };
       return withCors(
@@ -39,7 +39,7 @@ export default {
       );
     }
 
-    if (url.pathname === "/mcp" || url.pathname.startsWith("/mcp/")) {
+    if (url.pathname === MCP_PATH) {
       const rateLimited = await checkRateLimit(request, env);
       if (rateLimited) return withCors(rateLimited);
 

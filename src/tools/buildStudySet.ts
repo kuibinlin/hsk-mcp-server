@@ -1,4 +1,5 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
+import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import { headwordsByLevelPaged } from "../db.js";
 import type { ToolContext } from "./shared/context.js";
@@ -17,11 +18,11 @@ export function register(server: McpServer, ctx: ToolContext): void {
         "Build a study set of HSK words for a given level, ordered by frequency (most common first). " +
         "Each word includes simplified/traditional characters, pinyin, part of speech, meanings, " +
         "radical, frequency rank, and HSK levels. Paginated (20 per page).",
-      inputSchema: {
+      inputSchema: z.object({
         level: HskLevelSchema,
         scheme: HskSchemeSchema,
         cursor: CursorSchema,
-      },
+      }),
       annotations: READONLY,
     },
     ({ level, scheme, cursor }) =>

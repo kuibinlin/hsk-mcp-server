@@ -4,7 +4,7 @@
 // tools hold no global state. A new dependency is added here once, not as an
 // extra parameter on every tool.
 
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
 import type { ResponseMeta } from "../../response.js";
 
 export interface ToolContext {

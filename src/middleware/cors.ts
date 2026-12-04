@@ -1,9 +1,18 @@
+// CORS headers for every response, so MCP clients that run in a browser can
+// call the server from any website.
+
+// Request headers a browser client may send. A header missing from this list
+// makes the browser block the request before it is sent.
 const ALLOW_HEADERS = [
   "content-type",
-  "mcp-session-id",
-  "mcp-protocol-version",
-  "authorization",
   "accept",
+  "authorization",
+  "mcp-protocol-version",
+  // Required on every request by the 2026-07-28 revision.
+  "mcp-method",
+  "mcp-name",
+  // Sent by some clients on the 2025 revisions.
+  "mcp-session-id",
 ].join(", ");
 
 const BASE_CORS: Record<string, string> = {

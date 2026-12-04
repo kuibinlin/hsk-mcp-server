@@ -1,4 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import { formsByHeadwordId, headwordBySimplified } from "../db.js";
@@ -15,9 +15,9 @@ export function register(server: McpServer, { db, meta }: ToolContext): void {
         "Get the frequency ranking and usage statistics for a Chinese word. " +
         "Returns the word's rank among HSK vocabulary (1 = most frequent), " +
         "raw frequency score, rarity class, and HSK level.",
-      inputSchema: {
+      inputSchema: z.object({
         word: z.string().describe("Simplified Chinese word. Example: '的', '好', '准备'."),
-      },
+      }),
       annotations: READONLY,
     },
     async ({ word }) => {

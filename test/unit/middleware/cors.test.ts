@@ -16,7 +16,14 @@ describe("corsPreflight", () => {
 
   it("allows the MCP request headers", () => {
     const allowed = corsPreflight().headers.get("Access-Control-Allow-Headers") ?? "";
-    for (const header of ["content-type", "mcp-session-id", "mcp-protocol-version", "accept"]) {
+    for (const header of [
+      "content-type",
+      "accept",
+      "mcp-protocol-version",
+      "mcp-method",
+      "mcp-name",
+      "mcp-session-id",
+    ]) {
       expect(allowed).toContain(header);
     }
   });

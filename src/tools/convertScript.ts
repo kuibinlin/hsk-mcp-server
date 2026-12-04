@@ -1,4 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { READONLY } from "../annotations.js";
 import { formsByHeadwordId, headwordBySimplified } from "../db.js";
@@ -17,9 +17,9 @@ export function register(server: McpServer, { db, meta }: ToolContext): void {
         "Convert a Chinese word to all 5 transcription systems: pinyin (tone marks), " +
         "numeric (tone numbers), Wade-Giles, Bopomofo/Zhuyin, and Gwoyeu Romatzyh. " +
         "Returns all systems for every pronunciation form.",
-      inputSchema: {
+      inputSchema: z.object({
         word: z.string().describe("Simplified Chinese word. Example: '翻译', '好'."),
-      },
+      }),
       annotations: READONLY,
     },
     async ({ word }) => {

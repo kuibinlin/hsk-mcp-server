@@ -26,8 +26,6 @@ export default defineConfig({
       provider: "v8",
       include: ["src/**/*.ts", "scripts/lib/**/*.ts"],
       exclude: [
-        // Needs the Cloudflare Workers runtime to load; covered by `wrangler dev`.
-        "src/mcp.ts",
         // Types only.
         "src/types.ts",
         "src/tools/shared/context.ts",
