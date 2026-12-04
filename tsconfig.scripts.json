@@ -10,7 +10,9 @@
     "src/schemas/**/*.ts",
     "src/pinyin.ts",
     "src/datasetInfo.ts",
-    "view/vite.config.ts"
+    "src/strokeOrderContract.ts",
+    "view/vite.config.ts",
+    "view/thirdPartyNotices.ts"
   ],
   "exclude": ["node_modules", ".wrangler", "dist"]
 }

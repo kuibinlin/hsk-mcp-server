@@ -211,9 +211,16 @@ describe("the stroke-order view", () => {
     expect(firstText(call)).toContain("你好");
 
     const read = await post("resources/read", { uri: STROKE_ORDER_VIEW_URI });
-    const [view] = read.result?.contents as { mimeType: string; text: string }[];
+    const [view] = read.result?.contents as {
+      mimeType: string;
+      text: string;
+      _meta?: { ui?: { csp?: { connectDomains?: string[] } } };
+    }[];
     expect(view?.mimeType).toBe("text/html;profile=mcp-app");
     expect(view?.text).toMatch(/^<!doctype html>/i);
+    // The view loads its stroke data from the address the request came to.
+    expect(view?._meta?.ui?.csp?.connectDomains).toEqual([ORIGIN]);
+    expect(view?.text).toContain(`content="${ORIGIN}"`);
   });
 });
 

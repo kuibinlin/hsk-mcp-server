@@ -9,6 +9,8 @@ import type { Env } from "../../src/types.js";
 
 export const TEST_DATASET_VERSION = "test-dataset";
 export const TEST_CURSOR_SECRET = "test-cursor-secret";
+/** The address the test server is told it is reached at. */
+export const TEST_ORIGIN = "https://hsk.test";
 
 /** A Worker environment for tests, with rate limiting always allowing. */
 export function testEnv(db: D1Database): Env {
@@ -23,7 +25,7 @@ export function testEnv(db: D1Database): Env {
 
 /** Build the server for `db` and return a client connected to it. */
 export async function connectTestClient(db: D1Database): Promise<Client> {
-  const server = buildServer(testEnv(db));
+  const server = buildServer(testEnv(db), TEST_ORIGIN);
   const client = new Client({ name: "test-client", version: "0.0.0" });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);

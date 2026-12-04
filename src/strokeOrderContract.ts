@@ -5,10 +5,27 @@
 // free of Worker-only and browser-only APIs.
 
 /**
- * The site the view downloads stroke data from. The view resource allows it
- * in its content security policy, and the view builds its URLs from it.
+ * Where the server keeps stroke data, one JSON file per character, under its
+ * own address. The files are static assets (public/stroke-data/), written by
+ * `pnpm build:stroke-data`.
  */
-export const STROKE_DATA_ORIGIN = "https://cdn.jsdelivr.net";
+export const STROKE_DATA_PATH = "/stroke-data";
+
+/**
+ * The name of the meta tag that tells the view which site to load stroke
+ * data from. The server adds the tag, with its own address, when it serves
+ * the view (src/resources/strokeOrderView.ts).
+ */
+export const STROKE_DATA_ORIGIN_META = "stroke-data-origin";
+
+/**
+ * The path of one character's stroke data. Files are named by code point in
+ * hexadecimal, so the paths are plain ASCII: 你 is /stroke-data/4f60.json.
+ */
+export function strokeDataPath(character: string): string {
+  const codePoint = character.codePointAt(0) ?? 0;
+  return `${STROKE_DATA_PATH}/${codePoint.toString(16)}.json`;
+}
 
 /** The most characters one call shows. */
 export const MAX_STROKE_CHARACTERS = 30;

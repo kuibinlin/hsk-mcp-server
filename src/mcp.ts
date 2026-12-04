@@ -7,9 +7,11 @@ import { MCP_PATH } from "./serverInfo.js";
 import type { Env } from "./types.js";
 
 export function handleMcp(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  const { origin } = new URL(request.url);
+
   // The handler is stateless: it calls the factory to build a server for
   // every request, and keeps nothing between requests.
-  const handler = createMcpHandler(() => buildServer(env), {
+  const handler = createMcpHandler(() => buildServer(env, origin), {
     route: MCP_PATH,
 
     // index.ts adds the CORS headers, the same ones for every route.

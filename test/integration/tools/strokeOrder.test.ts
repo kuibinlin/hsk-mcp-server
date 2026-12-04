@@ -6,10 +6,10 @@ import { STROKE_ORDER_VIEW_URI } from "../../../src/resources/strokeOrderView.js
 import {
   isStrokeOrderPayload,
   MAX_STROKE_CHARACTERS,
-  STROKE_DATA_ORIGIN,
+  STROKE_DATA_PATH,
 } from "../../../src/strokeOrderContract.js";
 import { openTestDatabase } from "../../helpers/d1.js";
-import { connectTestClient } from "../../helpers/mcpClient.js";
+import { connectTestClient, TEST_ORIGIN } from "../../helpers/mcpClient.js";
 
 /** The MIME type that marks a resource as an MCP Apps view. */
 const VIEW_MIME_TYPE = "text/html;profile=mcp-app";
@@ -157,19 +157,33 @@ describe("the stroke-order view", () => {
     expect(text).not.toMatch(/<link[^>]+rel="stylesheet"/i);
   });
 
-  it("may reach the stroke-data site and nothing else", async () => {
+  it("may reach the server it came from and nothing else", async () => {
     const view = await readView();
 
     expect(view._meta).toEqual({
-      ui: { csp: { connectDomains: [STROKE_DATA_ORIGIN] }, prefersBorder: true },
+      ui: { csp: { connectDomains: [TEST_ORIGIN] }, prefersBorder: true },
     });
-    expect(STROKE_DATA_ORIGIN).toMatch(/^https:\/\/[a-z0-9.-]+$/);
   });
 
-  it("loads its stroke data from the site it is allowed to reach", async () => {
+  it("is told the server's address, to load its stroke data from", async () => {
     const { text } = await readView();
 
-    expect(text).toContain(`${STROKE_DATA_ORIGIN}/npm/hanzi-writer-data@`);
+    expect(text).toContain(`<meta name="stroke-data-origin" content="${TEST_ORIGIN}" />`);
+    expect(text.match(/<meta name="stroke-data-origin"/g)).toHaveLength(1);
+    expect(text).toContain(STROKE_DATA_PATH);
+  });
+
+  it("carries the licence notices of the libraries built into it", async () => {
+    const { text } = await readView();
+    const notices = text.slice(text.lastIndexOf("<!--"));
+
+    expect(notices).toContain("This page includes the open-source software listed below.");
+    expect(notices).toMatch(/^hanzi-writer \d+\.\d+\.\d+ \(MIT\)$/m);
+    expect(notices).toContain("Copyright (c) 2014 David Chanin");
+    expect(notices).toMatch(/^@modelcontextprotocol\/ext-apps \d+\.\d+\.\d+ \(MIT\)$/m);
+    expect(notices).toMatch(/^zod \d+\.\d+\.\d+ \(MIT\)$/m);
+    // The comment is closed, and the page still ends as a page.
+    expect(notices).toMatch(/-->\s*<\/body>\s*<\/html>\s*$/);
   });
 
   it("does not set a sandbox domain, which each host wants in its own form", async () => {

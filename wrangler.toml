@@ -4,12 +4,20 @@ main = "src/index.ts"
 compatibility_date = "2026-04-01"
 compatibility_flags = ["nodejs_compat"]
 
-# The stroke-order view (view/strokes/) is built into one HTML file before the
-# Worker is bundled, for both `wrangler dev` and `wrangler deploy`. In dev, it
-# is rebuilt when a file under view/ changes.
+# Run before the Worker is bundled, for both `wrangler dev` and
+# `wrangler deploy`. It builds the stroke-order view (view/strokes/) into one
+# HTML file, which the Worker bundles, and fills public/stroke-data/. In dev,
+# it runs again when a file under view/ changes.
 [build]
-command = "pnpm build:view"
+command = "pnpm build"
 watch_dir = "view"
+
+# Static files, served without running the Worker: the stroke data the view
+# downloads (public/stroke-data/, about 9,500 files). Requests for them are
+# free and do not count towards the Worker's daily limit. Their response
+# headers are in public/_headers.
+[assets]
+directory = "public"
 
 # Observability (Workers Logs) — free tier
 [observability]

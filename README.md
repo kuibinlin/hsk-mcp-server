@@ -173,7 +173,7 @@ The server also exposes MCP resources — read-only data the client can fetch di
 | --------------------------------------- | ------------------------------------------------------------------ |
 | `hsk://meta`                            | Server metadata: dataset version, tool count, headword/form counts |
 | `hsk://level/1` through `hsk://level/7` | Full vocabulary list for each HSK 3.0 level                        |
-| `ui://hsk/stroke-order/v1.html`         | The interactive view that `hsk_stroke_order` opens (HTML)          |
+| `ui://hsk/stroke-order/v2.html`         | The interactive view that `hsk_stroke_order` opens (HTML)          |
 
 **How to use resources:** MCP clients can read these URIs to get bulk data. Unlike tools (which the AI calls on your behalf), resources are fetched as context. For example:
 
@@ -238,7 +238,7 @@ MCP Client (Claude, Cursor, etc.)
 4. The tool queries Cloudflare D1 (SQLite at the edge) using prepared statements
 5. Results are shaped into a clean JSON response with dataset version metadata
 
-`hsk_stroke_order` is the exception: it reads nothing from D1. It returns the characters to draw, and the client loads the view from the server and shows it. The view downloads the stroke data for each character from a public CDN, in the user's browser.
+`hsk_stroke_order` is the exception: it reads nothing from D1. It returns the characters to draw, and the client loads the view from the server and shows it. The view downloads the stroke data for each character from this server, which serves it as static files (`/stroke-data/…`), in the user's browser.
 
 ## Database design
 
@@ -311,6 +311,9 @@ pnpm dev
 # Work on the stroke-order view in a browser, with live reload
 pnpm dev:view
 
+# Build the view and copy the stroke data (pnpm dev and pnpm run deploy do this themselves)
+pnpm build
+
 # Seed local D1 database
 pnpm build-seed
 pnpm exec wrangler d1 execute DB --local --file=database/schema.sql
@@ -335,7 +338,7 @@ pnpm lint
 
 ```
 src/
-  index.ts              # Request router (healthz, well-known, MCP)
+  index.ts              # Request router (healthz, well-known, MCP); static files never reach it
   mcp.ts                # HTTP handler for /mcp
   server.ts             # MCP server setup + tool/resource/prompt registration + server instructions
   types.ts              # Env interface (D1, rate limit, secrets)
@@ -347,7 +350,7 @@ src/
   shape.ts              # DB row -> clean response shaping
   response.ts           # MCP response formatting helpers
   pinyin.ts             # Plain pinyin and the search key, shared by the seed script and the tools
-  strokeOrderContract.ts # What hsk_stroke_order sends to its view; imported by the Worker and the view
+  strokeOrderContract.ts # What the tool, the view and the stroke-data script agree on
   pos.ts                # POS tag code-to-label mapping
   middleware/
     cors.ts             # CORS headers
@@ -360,13 +363,19 @@ view/                   # Browser code, built into dist/view/ (see "The stroke-o
   strokes/              # The view hsk_stroke_order opens in the chat
   preview/              # A stand-in chat host for working on the view locally
   vite.config.ts        # Build and preview settings
+  thirdPartyNotices.ts  # Build step: writes the bundled libraries' licence notices into the view
+public/                 # Static files the Worker serves as they are
+  _headers              # Their response headers (CORS and caching for the stroke data)
+  stroke-data/          # One JSON file per character; generated, not in git
 database/
   schema.sql            # D1 DDL (tables, indexes, FTS5)
 scripts/
   build-seed.ts         # complete.json -> database/seed.sql
+  build-stroke-data.ts  # hanzi-writer-data package -> public/stroke-data/
   verify-dataset.ts     # Dataset invariant checks
-  lib/dataset.ts        # Shared by both scripts: dataset loading, form keys, dataset checks
+  lib/dataset.ts        # Shared by the dataset scripts: dataset loading, form keys, dataset checks
   lib/seed.ts           # Turns the dataset into INSERT statements and the seed file text
+  lib/strokeData.ts     # Chooses, names and copies the stroke-data files
 test/
   unit/                 # Pure logic: no database, no network
   integration/          # Queries, resources and all 14 tools through a real MCP client
@@ -382,7 +391,7 @@ To record a bug before fixing it, write the test for the correct behaviour and m
 
 ### The stroke-order view
 
-`hsk_stroke_order` opens a small web page inside the chat. Its source is `view/strokes/`. `pnpm build:view` turns it into one self-contained HTML file, `dist/view/strokes/index.html`, which the Worker bundles and serves as a resource. You rarely run that command yourself: `pnpm dev`, `pnpm deploy` and the test commands build the view first.
+`hsk_stroke_order` opens a small web page inside the chat. Its source is `view/strokes/`. `pnpm build:view` turns it into one self-contained HTML file, `dist/view/strokes/index.html`, which the Worker bundles and serves as a resource. You rarely run that command yourself: `pnpm dev`, `pnpm run deploy` and the test commands build the view first.
 
 To work on the view, run `pnpm dev:view`. It opens a preview page that plays the part of the chat host: type some characters, switch between light and dark, and see your edits as you save.
 
@@ -403,21 +412,78 @@ view/strokes/
   feedback.ts           # The line of text under the drawing
 ```
 
-| To change                          | Edit                                                                  |
-| ---------------------------------- | --------------------------------------------------------------------- |
-| Colours, sizes, the green and red  | `styles/tokens.css`                                                   |
-| Speed, delays, hints               | `config.ts`                                                           |
-| Wording                            | `strings.ts`                                                          |
-| Add a mode                         | Create `modes/<name>.ts` and add it to the list in `modes/index.ts`   |
-| What the tool sends to the view    | `src/strokeOrderContract.ts`, used by both the tool and the view      |
-| Where stroke data is downloaded    | `strokeData.ts` and `STROKE_DATA_ORIGIN` in the contract file         |
+| To change                         | Edit                                                                             |
+| --------------------------------- | -------------------------------------------------------------------------------- |
+| Colours, sizes, the green and red | `styles/tokens.css`                                                              |
+| Speed, delays, hints              | `config.ts`                                                                      |
+| Wording                           | `strings.ts`                                                                     |
+| Add a mode                        | Create `modes/<name>.ts` and add it to the list in `modes/index.ts`              |
+| What the tool sends to the view   | `src/strokeOrderContract.ts`, used by both the tool and the view                 |
+| Where stroke data is served       | `STROKE_DATA_PATH` in the contract file, and the rule in `public/_headers`       |
+| The stroke data itself            | Upgrade `hanzi-writer-data` (see "Stroke data" below)                            |
 
 Things to know:
 
 - **Colours follow the host.** Claude passes its theme as CSS variables. Each token in `tokens.css` uses the host's value when there is one and its own otherwise.
-- **Hosts cache the view.** ChatGPT keeps a view for up to an hour under its address. If you change the view in a way an old copy could not cope with, such as a new field in the contract, raise the version in `STROKE_ORDER_VIEW_URI` (`src/resources/strokeOrderView.ts`).
-- **The view may reach one site.** The resource allows only the stroke-data CDN in its content security policy. A new outside address must be added there, or the host blocks it.
-- **Stroke data** is [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data), which comes from [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) and is under the Arphic Public License. It is not stored in this repository; the view downloads it from jsDelivr.
+- **Hosts cache the view.** ChatGPT keeps a view for up to an hour under its address. If you change the view in a way an old copy could not cope with, such as a new field in the contract or a new place to load stroke data from, raise the version in `STROKE_ORDER_VIEW_URI` (`src/resources/strokeOrderView.ts`).
+- **The view may reach one site: this server.** The resource allows only the server's own address in its content security policy. An outside address must be added there, or the host blocks it.
+- **The view carries its libraries' licence notices.** The build puts Hanzi Writer, the MCP Apps SDK and the packages they use inside the view's one file. `view/thirdPartyNotices.ts` lists what was really included and writes each package's licence text into the page as an HTML comment, so nothing needs updating by hand when a dependency changes.
+- **Stroke data keeps its licence too.** The data comes from [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) and is under the Arphic Public License. The files are served unchanged, with the licence text next to them at `/stroke-data/ARPHICPL.TXT`.
+- **The first deploy uploads about 9,600 files.** Later deploys send only files that changed. The free Workers plan allows 20,000 static files.
+- **Hanzi Writer's own download address is unused.** The library carries a default address on jsDelivr in its code, so the word appears in the built view. The view always supplies the data itself, and the content security policy would block the request anyway.
+
+### Stroke data
+
+The strokes the view draws are not part of the view. The view downloads them, one small JSON file per character, from the server it came from.
+
+How it is organised:
+
+- **One source.** The data is the [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) npm package, pinned to an exact version in `package.json`. Nothing is copied into git.
+- **One script.** `pnpm build:stroke-data` (`scripts/build-stroke-data.ts`) copies the package's character files into `public/stroke-data/`, which is git-ignored. `pnpm dev` and `pnpm run deploy` run it through `pnpm build`. A second run copies nothing.
+- **One naming rule.** A file is named by its character's code point in hexadecimal, so 你 is `4f60.json`. The rule is `strokeDataPath` in `src/strokeOrderContract.ts`, used by both the script and the view, so the two cannot disagree.
+
+How it reaches the view:
+
+1. Wrangler uploads `public/` as static assets. Cloudflare serves them without running the Worker, so they cost no Worker requests and are not rate limited.
+2. `public/_headers` lets other sites read the files, because the view runs inside the chat host's page, and lets browsers keep a file for a week.
+3. When the server sends the view, it adds a meta tag with its own address and allows that address in the view's content security policy. The view reads the tag to know where to download from.
+
+A character the data set does not have is a 404, which the view reports as "no stroke data".
+
+To get a newer version of the data:
+
+```bash
+pnpm add -D -E hanzi-writer-data@<new version>
+git push           # deploys run from git; by hand it is `pnpm run deploy`
+```
+
+The build sees that the version changed and replaces the whole folder. To check which version a server is serving, open `/stroke-data/source.json`:
+
+```bash
+curl https://hsk-mcp.linsnotes.com/stroke-data/source.json
+# {"package":"hanzi-writer-data","version":"2.0.1","characters":9574}
+```
+
+After an upgrade, a browser that already has a character may show the old strokes for up to a week. If a new release lays out its files differently (today: one `<character>.json` per character in the package root), adjust `charactersIn` in `scripts/lib/strokeData.ts`.
+
+### The MCP Registry listing
+
+`server.json` is this server's entry in the [MCP Registry](https://registry.modelcontextprotocol.io), the public list that MCP catalogues read. It holds the listing's name, title, description, version and the address of the MCP endpoint. Nothing in the server reads it; only the `mcp-publisher` tool does.
+
+To publish or update the listing:
+
+```bash
+brew install mcp-publisher
+mcp-publisher validate       # checks server.json
+mcp-publisher login github   # proves you own the io.github.<username> part of the name
+mcp-publisher publish
+```
+
+Things to know:
+
+- **The name is permanent.** A different name creates a second entry; an old entry can be marked deleted but not removed.
+- **A published version cannot be edited.** To change the description or the address, raise `version` in `package.json` and `server.json` together and publish again. `test/unit/serverJson.test.ts` fails if the two versions, the repository or the endpoint address disagree.
+- **The registry is in preview**, and its documentation warns that entries may be reset.
 
 ### Upgrading the MCP packages
 
@@ -441,4 +507,6 @@ MIT
 
 Dataset: [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) by drkameleon, licensed under MIT.
 
-Stroke-order view: drawn with [Hanzi Writer](https://github.com/chanind/hanzi-writer) by David Chanin (MIT). Stroke data from [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data), derived from [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (Arphic Public License), loaded at run time from jsDelivr.
+Stroke-order view: drawn with [Hanzi Writer](https://github.com/chanind/hanzi-writer) by David Chanin (MIT). The view's file includes the licence notices of every library built into it.
+
+Stroke data: [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) by David Chanin, derived from [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (copyright 1999 Arphic Technology Co., Ltd., copyright 2016 Shaunak Kishore) and the Arphic PL KaitiM GB and UKai fonts (copyright 1999 Arphic Technology Co., Ltd.). It is licensed under the [Arphic Public License](https://github.com/chanind/hanzi-writer-data/blob/master/ARPHICPL.TXT), and this server serves an unchanged copy of the package's character files together with that licence.

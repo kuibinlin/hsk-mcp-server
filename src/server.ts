@@ -44,8 +44,11 @@ const SERVER_INSTRUCTIONS = [
 /**
  * Build a server with every tool, resource and prompt registered.
  * A new one is built for each request (see mcp.ts).
+ *
+ * @param origin The address the server is reached at, such as
+ *   `https://example.com`. The stroke-order view loads its stroke data from it.
  */
-export function buildServer(env: Env): McpServer {
+export function buildServer(env: Env, origin: string): McpServer {
   const server = new McpServer(
     { name: SERVER_NAME, version: SERVER_VERSION },
     {
@@ -63,7 +66,7 @@ export function buildServer(env: Env): McpServer {
   registerTools(server, toolContext);
   registerMeta(server, env.DB, env);
   registerLevelLists(server, env.DB);
-  registerStrokeOrderView(server);
+  registerStrokeOrderView(server, origin);
   registerPrompts(server);
 
   return server;

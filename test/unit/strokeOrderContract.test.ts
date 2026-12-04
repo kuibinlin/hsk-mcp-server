@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   isStrokeOrderPayload,
   MAX_STROKE_CHARACTERS,
+  STROKE_DATA_PATH,
+  strokeDataPath,
   toStrokeOrderPayload,
 } from "../../src/strokeOrderContract.js";
 
@@ -63,5 +65,20 @@ describe("isStrokeOrderPayload", () => {
     ["omitted as text", { characters: ["你"], omitted: "0" }],
   ])("rejects %s", (_name, value) => {
     expect(isStrokeOrderPayload(value)).toBe(false);
+  });
+});
+
+describe("strokeDataPath", () => {
+  it("names a character's file by its code point in hexadecimal", () => {
+    expect(strokeDataPath("你")).toBe(`${STROKE_DATA_PATH}/4f60.json`);
+    expect(strokeDataPath("一")).toBe(`${STROKE_DATA_PATH}/4e00.json`);
+  });
+
+  it("handles characters outside the basic plane", () => {
+    expect(strokeDataPath("𠀀")).toBe(`${STROKE_DATA_PATH}/20000.json`);
+  });
+
+  it("uses only characters that need no escaping in a URL", () => {
+    expect(strokeDataPath("龘")).toMatch(/^\/[a-z-]+\/[0-9a-f]+\.json$/);
   });
 });

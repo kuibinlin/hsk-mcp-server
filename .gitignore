@@ -155,3 +155,6 @@ docs/
 
 # Generated D1 seed (regenerable via `pnpm build-seed`)                                                
 database/seed.sql
+
+# Stroke data copied from hanzi-writer-data (regenerable via `pnpm build:stroke-data`)
+public/stroke-data/

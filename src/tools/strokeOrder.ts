@@ -16,7 +16,8 @@ const MAX_TEXT_LENGTH = 500;
 /**
  * Unlike the other tools, this one reads nothing from the database. It picks
  * the Chinese characters out of the text and hands them to the view
- * (view/strokes/), which loads the stroke data itself and draws them.
+ * (view/strokes/), which loads the stroke data itself, from this server's
+ * static files, and draws them.
  */
 export function register(server: McpServer): void {
   registerAppTool(

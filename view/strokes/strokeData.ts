@@ -1,14 +1,18 @@
 // Where stroke data comes from. Nothing else in the view knows.
 //
-// The data is the hanzi-writer-data set, one JSON file per character, read
-// from a public CDN. To serve it from somewhere else, change the address
-// here and STROKE_DATA_ORIGIN in src/strokeOrderContract.ts, which the server
-// uses to allow the view to reach that site.
+// The data is the hanzi-writer-data set, one JSON file per character. The
+// MCP server serves the files itself, and names its address in a meta tag
+// when it sends the view. In the preview (`pnpm dev:view`) there is no such
+// tag, and the files come from the preview's own site.
 
 import type { CharacterJson } from "hanzi-writer";
-import { STROKE_DATA_ORIGIN } from "../../src/strokeOrderContract.js";
+import { STROKE_DATA_ORIGIN_META, strokeDataPath } from "../../src/strokeOrderContract.js";
 
-const DATA_PACKAGE = "hanzi-writer-data@2.0.1";
+/** The site that serves the stroke data. */
+function dataOrigin(): string {
+  const tag = document.querySelector<HTMLMetaElement>(`meta[name="${STROKE_DATA_ORIGIN_META}"]`);
+  return tag?.content || location.origin;
+}
 
 export type StrokeData = CharacterJson;
 
@@ -41,7 +45,7 @@ export function preloadStrokeData(characters: readonly string[]): void {
 }
 
 async function download(character: string): Promise<StrokeDataResult> {
-  const url = `${STROKE_DATA_ORIGIN}/npm/${DATA_PACKAGE}/${encodeURIComponent(character)}.json`;
+  const url = dataOrigin() + strokeDataPath(character);
   try {
     const response = await fetch(url);
     if (response.status === 404) return { status: "missing" };

@@ -1,0 +1,10 @@
+# Response headers for the static files in this folder, which the Worker
+# serves (see [assets] in wrangler.toml).
+
+# Stroke data. The stroke-order view reads it from inside the chat host's
+# page, which is another site, so every site is allowed to read it. It only
+# changes when the hanzi-writer-data package is upgraded, so a browser may
+# keep a file for a week.
+/stroke-data/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=604800

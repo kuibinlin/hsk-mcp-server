@@ -7,43 +7,61 @@
 import { RESOURCE_MIME_TYPE, registerAppResource } from "@modelcontextprotocol/ext-apps/server";
 import type { McpServer } from "@modelcontextprotocol/server";
 import viewHtml from "../../dist/view/strokes/index.html";
-import { STROKE_DATA_ORIGIN } from "../strokeOrderContract.js";
+import { STROKE_DATA_ORIGIN_META } from "../strokeOrderContract.js";
 
 /**
  * The address of the view. hsk_stroke_order points to it.
  *
  * Hosts may keep a copy of a view under its address (ChatGPT does, for up to
  * an hour). Raise the version when the view changes in a way an old copy
- * could not cope with, such as a new shape of StrokeOrderPayload, so hosts
- * fetch the new one. Changes to looks alone do not need it.
+ * could not cope with, such as a new shape of StrokeOrderPayload or a new
+ * place to load stroke data from, so hosts fetch the new one. Changes to
+ * looks alone do not need it.
  */
-export const STROKE_ORDER_VIEW_URI = "ui://hsk/stroke-order/v1.html";
+export const STROKE_ORDER_VIEW_URI = "ui://hsk/stroke-order/v2.html";
 
 const DESCRIPTION =
   "Interactive stroke-order view for hsk_stroke_order: animation, pause, replay and writing practice.";
 
 /** How the host should frame and sandbox the view. */
-const VIEW_SETTINGS = {
-  // The view may only reach the site that serves the stroke data.
-  csp: { connectDomains: [STROKE_DATA_ORIGIN] },
-  // The host draws the card around the view, so it matches other views.
-  // Stated because hosts differ when it is left out.
-  prefersBorder: true,
-};
+function viewSettings(origin: string) {
+  return {
+    // The view may only reach this server, which serves the stroke data.
+    csp: { connectDomains: [origin] },
+    // The host draws the card around the view, so it matches other views.
+    // Stated because hosts differ when it is left out.
+    prefersBorder: true,
+  };
+}
 
-export function registerStrokeOrderView(server: McpServer): void {
+/**
+ * The view's HTML, with a meta tag that names this server. The view runs on
+ * the host's own site, so it cannot tell where its stroke data is otherwise.
+ */
+function viewDocument(origin: string): string {
+  // An origin is a scheme, a host and a port, so it needs no escaping.
+  const tag = `<meta name="${STROKE_DATA_ORIGIN_META}" content="${origin}" />`;
+  return viewHtml.replace("<head>", `<head>\n    ${tag}`);
+}
+
+/**
+ * @param origin This server's own address, such as `https://example.com`.
+ */
+export function registerStrokeOrderView(server: McpServer, origin: string): void {
+  const settings = viewSettings(origin);
+
   registerAppResource(
     server,
     "stroke-order-view",
     STROKE_ORDER_VIEW_URI,
-    { description: DESCRIPTION, _meta: { ui: VIEW_SETTINGS } },
+    { description: DESCRIPTION, _meta: { ui: settings } },
     async () => ({
       contents: [
         {
           uri: STROKE_ORDER_VIEW_URI,
           mimeType: RESOURCE_MIME_TYPE,
-          text: viewHtml,
-          _meta: { ui: VIEW_SETTINGS },
+          text: viewDocument(origin),
+          _meta: { ui: settings },
         },
       ],
     }),
