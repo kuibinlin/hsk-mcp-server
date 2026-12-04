@@ -205,7 +205,8 @@ Each word entry includes:
 - **English meanings** and **measure words** (classifiers)
 - **Radical** (部首)
 - **HSK 3.0 level** (1-6, and 7 for the 7-9 band), following the 2025 syllabus; a word taught at several levels lists them all
-- **Frequency rank** among HSK vocabulary (1 = most common)
+- **Frequency rank** among HSK vocabulary (1 = most common). The ranking is approximate: the frequency values are inherited from the upstream dataset and have not been checked against a corpus here. 879 words have no usable value and therefore no rank, so they come last in lists ordered by frequency
+- **Level and frequency:** higher levels contain less common words on average, but the levels overlap. The syllabus chooses words for teaching, so level 1 has some uncommon words (汉字, 包子) and the 7-9 band has some very common ones (非, 报)
 - **Part of speech** tags
 - **Multiple pronunciation forms** for polyphones (e.g. 好 = hǎo / hào)
 
