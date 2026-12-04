@@ -505,10 +505,45 @@ When an upgrade adds a newer MCP revision, update `MCP_PROTOCOL_VERSION` in `src
 
 ### Dataset integrity
 
-`scripts/verify-dataset.ts` contains a hardcoded SHA-256 hash of `complete.json`. When `pnpm verify-dataset` runs, it hashes the file again and compares — if someone accidentally modifies or replaces the file, the check fails. You can verify the hash yourself:
+`scripts/lib/dataset.ts` contains a hardcoded SHA-256 hash of `complete.json`. When `pnpm verify-dataset` runs, it hashes the file again and compares — if someone accidentally modifies or replaces the file, the check fails. You can verify the hash yourself:
 
 ```bash
 shasum -a 256 complete.json
+```
+
+When you change `complete.json` on purpose, update what describes it, then reload the production database (next section):
+
+- the hash and the other expected values in `scripts/lib/dataset.ts`
+- `HEADWORD_COUNT` and `FORM_COUNT` in `src/datasetInfo.ts`, and the same counts in this README and in the header of `database/schema.sql`
+- `DATASET_VERSION` in `wrangler.toml`, in both places
+
+### Updating the production database
+
+Pushing to GitHub deploys the code only. The words live in the D1 database, and that changes only when you load it yourself. So after any change to `complete.json` or `database/schema.sql`, production keeps serving the old data until you reload it. If the schema changed (a table or a column), tools fail with database errors until then.
+
+To reload it:
+
+```bash
+pnpm build-seed      # complete.json -> database/seed.sql; stops if the dataset checks fail
+pnpm exec wrangler d1 execute hsk_db --remote --file=database/schema.sql
+pnpm exec wrangler d1 execute hsk_db --remote --file=database/seed.sql
+```
+
+Things to know:
+
+- **`--remote` is what reaches production.** Without it, the commands change only the local development copy.
+- **Run the two `execute` commands back to back.** `schema.sql` drops every table, so the database is empty until `seed.sql` has loaded. If a command fails, D1 puts the database back as it was and the command can be run again.
+- **When the schema changed, reload right after the deploy.** The deployed code and the database must agree on tables and columns, so one of them is briefly ahead of the other whichever goes first. When only the data changed, the order does not matter.
+
+To check the result, read `hsk://meta`. Its counts come from the database, and they should equal the numbers at the top of this README:
+
+```bash
+curl -s https://hsk-mcp.linsnotes.com/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "MCP-Protocol-Version: 2025-06-18" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"resources/read","params":{"uri":"hsk://meta"}}'
+# ... "headword_count": 10896, "form_count": 11978 ...
 ```
 
 ## License

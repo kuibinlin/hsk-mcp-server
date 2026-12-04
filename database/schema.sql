@@ -8,6 +8,8 @@
 --   pnpm build-seed
 --   pnpm exec wrangler d1 execute DB --local --file=database/schema.sql
 --   pnpm exec wrangler d1 execute DB --local --file=database/seed.sql
+-- For the production database, see "Updating the production database" in
+-- the README: pushing code does not reload it.
 --
 -- Idempotent: every apply drops and recreates.
 -- Dataset: complete.json, the HSK 3.0 vocabulary of the 2025 syllabus, in a format based on drkameleon/complete-hsk-vocabulary
