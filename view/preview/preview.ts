@@ -8,6 +8,7 @@ import {
   AppBridge,
   type McpUiDisplayMode,
   type McpUiHostContext,
+  type McpUiStyles,
   PostMessageTransport,
 } from "@modelcontextprotocol/ext-apps/app-bridge";
 import { toStrokeOrderPayload } from "../../src/strokeOrderContract.js";
@@ -18,10 +19,25 @@ const chat = document.getElementById("chat") as HTMLElement;
 const form = document.getElementById("send") as HTMLFormElement;
 const text = document.getElementById("text") as HTMLInputElement;
 const theme = document.getElementById("theme") as HTMLSelectElement;
+const palette = document.getElementById("palette") as HTMLSelectElement;
 const width = document.getElementById("width") as HTMLSelectElement;
 const mobile = document.getElementById("mobile") as HTMLInputElement;
 
 let bridge: AppBridge | null = null;
+
+/**
+ * A made-up warm palette, in the variable names hosts use, to check that the
+ * view takes on a host's colours. The card colours in preview.css match it.
+ */
+const WARM_PALETTE: Partial<McpUiStyles> = {
+  "--color-text-primary": "light-dark(#2b2620, #f4efe6)",
+  "--color-text-secondary": "light-dark(#7a7164, #b3a999)",
+  "--color-background-primary": "light-dark(#fbf8f1, #2b2925)",
+  "--color-border-primary": "light-dark(#e3dccd, #4d4840)",
+  "--color-text-info": "light-dark(#b4572a, #f0a070)",
+  "--color-text-success": "light-dark(#3f7d3a, #8fcf86)",
+  "--color-text-danger": "light-dark(#b93a2c, #ff8f7d)",
+};
 
 /** What the tool returns for `input`, the way src/tools/strokeOrder.ts builds it. */
 function toolResult(input: string) {
@@ -43,6 +59,8 @@ function hostContext(displayMode: McpUiDisplayMode = "inline"): McpUiHostContext
     displayMode,
     availableDisplayModes: ["inline", "fullscreen"],
     containerDimensions: { maxHeight: 6000 },
+    // A real host sends every variable; the sample sends the ones the view reads.
+    ...(palette.value === "warm" ? { styles: { variables: WARM_PALETTE as McpUiStyles } } : {}),
   };
 }
 
@@ -86,6 +104,7 @@ async function open(): Promise<void> {
 
 function applyChrome(): void {
   document.body.dataset.theme = theme.value;
+  document.body.dataset.palette = palette.value;
   chat.style.width = `${width.value}px`;
 }
 
@@ -98,6 +117,11 @@ theme.addEventListener("change", () => {
   void bridge?.sendHostContextChange({ theme: hostContext().theme });
 });
 width.addEventListener("change", applyChrome);
+// A view keeps the colours it was given, so a new palette needs a fresh view.
+palette.addEventListener("change", () => {
+  applyChrome();
+  void open();
+});
 mobile.addEventListener("change", () => void open());
 
 applyChrome();

@@ -2,7 +2,7 @@
 // stroke, whether it was right.
 
 import { config } from "../config.js";
-import { button } from "../dom.js";
+import { button, setFace } from "../dom.js";
 import { PausableTimer } from "../pausableTimer.js";
 import { strings } from "../strings.js";
 import type { Mode, ModeContext } from "./mode.js";
@@ -12,8 +12,13 @@ export class PracticeMode implements Mode {
   readonly label = strings.practice.label;
   readonly needsFullscreenOnMobile = true;
 
-  private readonly hintButton = button(strings.practice.hint, () => this.context.stage.hint());
-  private readonly restartButton = button("", () => this.restart());
+  private readonly hintButton = button({ label: strings.practice.hint, icon: "hint" }, () =>
+    this.context.stage.hint(),
+  );
+  private readonly restartButton = button(
+    { label: strings.practice.restart, icon: "restart" },
+    () => this.restart(),
+  );
   readonly controls = [this.hintButton, this.restartButton];
 
   private readonly gap = new PausableTimer();
@@ -121,8 +126,9 @@ export class PracticeMode implements Mode {
   /** Set the buttons for whether the learner can draw right now. */
   private setDrawing(drawing: boolean): void {
     this.hintButton.disabled = !drawing;
-    this.restartButton.textContent = this.finished
-      ? strings.practice.again
-      : strings.practice.restart;
+    setFace(this.restartButton, {
+      label: this.finished ? strings.practice.again : strings.practice.restart,
+      icon: "restart",
+    });
   }
 }

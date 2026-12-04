@@ -35,7 +35,7 @@ export const strings = {
     restart: "Start over",
     again: "Practise again",
     begin: (total: number) =>
-      `Draw the first stroke. This character has ${plural(total, "stroke")}.`,
+      total === 1 ? "Draw the stroke." : `Draw the first of ${total} strokes.`,
     correct: (stroke: number, total: number) => `✓ Correct. Stroke ${stroke} of ${total}.`,
     wrong: "✗ Not quite. Try that stroke again.",
     wrongWithHint: "✗ Not quite. Follow the highlighted stroke.",

@@ -2,7 +2,7 @@
 // to the chat host, and hands the characters it sends to the modes.
 
 import type { StrokeOrderPayload } from "../../src/strokeOrderContract.js";
-import { button, byId } from "./dom.js";
+import { button, byId, setIconFace } from "./dom.js";
 import { Feedback } from "./feedback.js";
 import { connectToHost, type Display, type Host } from "./host.js";
 import { createModes } from "./modes/index.js";
@@ -70,7 +70,9 @@ function showCharacters({ characters, omitted }: StrokeOrderPayload): void {
     activeMode?.start("user");
   });
 
-  const tabs = modes.map((mode) => button(mode.label, () => activate(mode, "user"), "tab"));
+  const tabs = modes.map((mode) =>
+    button({ label: mode.label }, () => activate(mode, "user"), "tab"),
+  );
   page.tabs.replaceChildren(...tabs);
 
   function activate(mode: Mode, reason: StartReason): void {
@@ -106,7 +108,12 @@ function showDisplay(next: Display): void {
   display = next;
   document.documentElement.dataset.display = next.fullscreen ? "fullscreen" : "inline";
   page.fullscreen.hidden = !next.canFullscreen;
-  page.fullscreen.textContent = next.fullscreen ? strings.exitFullscreen : strings.enterFullscreen;
+  setIconFace(
+    page.fullscreen,
+    next.fullscreen
+      ? { label: strings.exitFullscreen, icon: "collapse" }
+      : { label: strings.enterFullscreen, icon: "expand" },
+  );
 }
 
 page.tabs.setAttribute("aria-label", strings.modes);

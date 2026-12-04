@@ -393,15 +393,16 @@ To record a bug before fixing it, write the test for the correct behaviour and m
 
 `hsk_stroke_order` opens a small web page inside the chat. Its source is `view/strokes/`. `pnpm build:view` turns it into one self-contained HTML file, `dist/view/strokes/index.html`, which the Worker bundles and serves as a resource. You rarely run that command yourself: `pnpm dev`, `pnpm run deploy` and the test commands build the view first.
 
-To work on the view, run `pnpm dev:view`. It opens a preview page that plays the part of the chat host: type some characters, switch between light and dark, and see your edits as you save.
+To work on the view, run `pnpm dev:view`. It opens a preview page that plays the part of the chat host: type some characters, switch between light and dark, pass a sample set of host colours, and see your edits as you save.
 
 ```
 view/strokes/
   index.html            # The page: markup only
-  styles/tokens.css     # Every colour, size and timing. Change the look here
+  styles/tokens.css     # Every colour, size, radius and timing. Change the look here
   styles/layout.css     # How the parts are arranged
   config.ts             # Behaviour: speeds, delays, hint threshold
   strings.ts            # Every piece of text shown
+  icons.ts              # The small pictures on the buttons
   main.ts               # Start-up: connects the parts below
   host.ts               # The only file that talks to the chat host (MCP Apps)
   strokeData.ts         # The only file that knows where stroke data comes from
@@ -412,19 +413,21 @@ view/strokes/
   feedback.ts           # The line of text under the drawing
 ```
 
-| To change                         | Edit                                                                             |
-| --------------------------------- | -------------------------------------------------------------------------------- |
-| Colours, sizes, the green and red | `styles/tokens.css`                                                              |
-| Speed, delays, hints              | `config.ts`                                                                      |
-| Wording                           | `strings.ts`                                                                     |
-| Add a mode                        | Create `modes/<name>.ts` and add it to the list in `modes/index.ts`              |
-| What the tool sends to the view   | `src/strokeOrderContract.ts`, used by both the tool and the view                 |
-| Where stroke data is served       | `STROKE_DATA_PATH` in the contract file, and the rule in `public/_headers`       |
-| The stroke data itself            | Upgrade `hanzi-writer-data` (see "Stroke data" below)                            |
+| To change                                    | Edit                                                                       |
+| -------------------------------------------- | -------------------------------------------------------------------------- |
+| Colours, sizes, roundness, the green and red | `styles/tokens.css`                                                        |
+| A button's icon, or a new icon               | `icons.ts`, and the button's `icon` where it is created in `modes/`        |
+| Speed, delays, hints                         | `config.ts`                                                                |
+| Wording                                      | `strings.ts`                                                               |
+| Add a mode                                   | Create `modes/<name>.ts` and add it to the list in `modes/index.ts`        |
+| What the tool sends to the view              | `src/strokeOrderContract.ts`, used by both the tool and the view           |
+| Where stroke data is served                  | `STROKE_DATA_PATH` in the contract file, and the rule in `public/_headers` |
+| The stroke data itself                       | Upgrade `hanzi-writer-data` (see "Stroke data" below)                      |
 
 Things to know:
 
-- **Colours follow the host.** Claude passes its theme as CSS variables. Each token in `tokens.css` uses the host's value when there is one and its own otherwise.
+- **Colours follow the host.** A host may pass its theme as CSS variables. Each token in `tokens.css` uses the host's value when there is one and its own otherwise, and the soft fills of buttons and tabs are mixed from those, so they suit any palette. The view's own colours are plain neutrals, tied to no host. The preview's "Host colours" switch shows the view with a sample palette.
+- **Buttons look light but stay finger-sized.** Controls are 44px tall, and a tab can be pressed over the full height of its tray. Keep that when restyling: practice mode is used on phones.
 - **Hosts cache the view.** ChatGPT keeps a view for up to an hour under its address. If you change the view in a way an old copy could not cope with, such as a new field in the contract or a new place to load stroke data from, raise the version in `STROKE_ORDER_VIEW_URI` (`src/resources/strokeOrderView.ts`).
 - **The view may reach one site: this server.** The resource allows only the server's own address in its content security policy. An outside address must be added there, or the host blocks it.
 - **The view carries its libraries' licence notices.** The build puts Hanzi Writer, the MCP Apps SDK and the packages they use inside the view's one file. `view/thirdPartyNotices.ts` lists what was really included and writes each package's licence text into the page as an HTML comment, so nothing needs updating by hand when a dependency changes.

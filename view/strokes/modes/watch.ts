@@ -1,7 +1,7 @@
 // Watch mode: the characters are drawn one after another.
 
 import { config } from "../config.js";
-import { button } from "../dom.js";
+import { type ButtonFace, button, setFace } from "../dom.js";
 import { PausableTimer } from "../pausableTimer.js";
 import type { ShowOutcome } from "../stage.js";
 import { strings } from "../strings.js";
@@ -23,8 +23,14 @@ export class WatchMode implements Mode {
   readonly label = strings.watch.label;
   readonly needsFullscreenOnMobile = false;
 
-  private readonly playButton = button("", () => this.togglePlay(), "button button--primary");
-  private readonly replayButton = button(strings.watch.replay, () => this.replay());
+  private readonly playButton = button(
+    { label: strings.watch.play, icon: "play" },
+    () => this.togglePlay(),
+    "button button--primary",
+  );
+  private readonly replayButton = button({ label: strings.watch.replay, icon: "restart" }, () =>
+    this.replay(),
+  );
   readonly controls = [this.playButton, this.replayButton];
 
   private readonly gap = new PausableTimer();
@@ -132,13 +138,13 @@ export class WatchMode implements Mode {
 
   private setState(state: State): void {
     this.state = state;
-    const labels: Record<State, string> = {
-      still: strings.watch.play,
-      playing: strings.watch.pause,
-      paused: strings.watch.resume,
-      finished: strings.watch.pause,
+    const faces: Record<State, ButtonFace> = {
+      still: { label: strings.watch.play, icon: "play" },
+      playing: { label: strings.watch.pause, icon: "pause" },
+      paused: { label: strings.watch.resume, icon: "play" },
+      finished: { label: strings.watch.pause, icon: "pause" },
     };
-    this.playButton.textContent = labels[state];
+    setFace(this.playButton, faces[state]);
     // Nothing is left to pause once the last character is drawn; Replay starts over.
     this.playButton.disabled = state === "finished";
   }

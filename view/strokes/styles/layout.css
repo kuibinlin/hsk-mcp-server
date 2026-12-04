@@ -25,6 +25,7 @@ body {
   font-family: var(--font);
   font-size: var(--font-size);
   line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -32,6 +33,10 @@ body {
 [hidden] {
   /* biome-ignore lint/complexity/noImportantStyles: `hidden` has to beat every display rule. */
   display: none !important;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
 }
 
 :focus-visible {
@@ -55,44 +60,76 @@ body {
   margin: 0 auto;
 }
 
-/* ---- Top bar: mode tabs, position, full screen ---- */
+.icon {
+  flex: none;
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+/* ---- Top bar: position, mode tabs in the middle, full screen ---- */
 
 .bar {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 8px;
   width: 100%;
+  /* Keeps the counter and the full-screen button near the drawing on a wide card. */
+  max-width: calc(var(--stage-size) + var(--bar-extra-width));
+}
+
+:root[data-display="fullscreen"] .bar {
+  max-width: calc(var(--stage-size-fullscreen) + var(--bar-extra-width));
 }
 
 .bar__position {
-  margin-left: auto;
+  grid-column: 1;
   color: var(--text-muted-color);
   font-size: var(--font-size-small);
   font-variant-numeric: tabular-nums;
 }
 
+.bar__fullscreen {
+  grid-column: 3;
+  justify-self: end;
+}
+
 .tabs {
   display: inline-flex;
+  grid-column: 2;
   gap: 2px;
-  padding: 3px;
-  border-radius: var(--radius);
-  background: var(--surface-sunken-color);
+  padding: calc((var(--control-height) - var(--tab-height)) / 2);
+  border-radius: var(--control-radius);
+  background: var(--control-color);
 }
 
 .tab {
-  min-height: calc(var(--control-height) - 6px);
-  padding: 0 14px;
+  position: relative;
+  min-height: var(--tab-height);
+  padding: 0 16px;
   border: 0;
-  border-radius: calc(var(--radius) - 2px);
+  border-radius: var(--control-radius);
   background: transparent;
   color: var(--text-muted-color);
   font: inherit;
+  font-size: var(--font-size-small);
+  font-weight: var(--label-weight);
   cursor: pointer;
+  transition:
+    background-color var(--press-speed),
+    color var(--press-speed);
+}
+
+/* The tab looks small, but a finger can press the full height of the tray. */
+.tab::after {
+  position: absolute;
+  inset: calc((var(--tab-height) - var(--control-height)) / 2) 0;
+  content: "";
 }
 
 .tab[aria-pressed="true"] {
-  background: var(--surface-color);
-  box-shadow: 0 0 0 1px var(--border-color);
+  background: var(--raised-color);
+  box-shadow: var(--raised-shadow);
   color: var(--text-color);
 }
 
@@ -104,19 +141,26 @@ body {
   aspect-ratio: 1;
   overflow: hidden;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius);
+  border-radius: var(--stage-radius);
   background: var(--surface-color);
-  transition: border-color var(--feedback-speed);
+  transition:
+    border-color var(--feedback-speed),
+    box-shadow var(--feedback-speed);
   /* Lets the placeholder size its text from the width of the stage. */
   container-type: inline-size;
 }
 
+/* A right or wrong stroke tints the edge and adds a soft glow around it. */
 .stage[data-tone="correct"] {
   border-color: var(--correct-color);
+  box-shadow: 0 0 0 4px
+    color-mix(in srgb, var(--correct-color) var(--tone-glow-strength), transparent);
 }
 
 .stage[data-tone="wrong"] {
   border-color: var(--wrong-color);
+  box-shadow: 0 0 0 4px
+    color-mix(in srgb, var(--wrong-color) var(--tone-glow-strength), transparent);
 }
 
 /* Guide lines through the middle, as on a practice sheet. */
@@ -180,11 +224,13 @@ body {
 /* ---- Feedback line ---- */
 
 .feedback {
-  /* Room for two lines, so the buttons below do not jump as the text changes. */
-  min-height: 2.8em;
+  /* Room for one line, so the buttons below stay put while the text changes. */
+  min-height: 1.4em;
   margin: 0;
   color: var(--text-muted-color);
   text-align: center;
+  text-wrap: balance;
+  transition: color var(--feedback-speed);
 }
 
 .feedback[data-tone="correct"] {
@@ -205,46 +251,60 @@ body {
 }
 
 .button {
-  min-width: 104px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 112px;
   min-height: var(--control-height);
-  padding: 0 16px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
-  background: var(--surface-color);
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: var(--control-color);
   color: var(--text-color);
   font: inherit;
+  font-weight: var(--label-weight);
   cursor: pointer;
+  transition:
+    background-color var(--press-speed),
+    opacity var(--press-speed),
+    transform var(--press-speed);
 }
 
+/* The main action of a mode. */
 .button--primary {
-  border-color: transparent;
-  background: var(--text-color);
-  color: var(--surface-color);
+  background: var(--accent-soft-color);
+  color: var(--accent-color);
 }
 
-.button--quiet {
+/* A round button that shows only an icon. */
+.button--icon {
+  width: var(--control-height);
   min-width: 0;
-  padding: 0 10px;
-  border-color: transparent;
+  padding: 0;
   background: transparent;
   color: var(--text-muted-color);
-  font-size: var(--font-size-small);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .button:disabled {
   cursor: default;
-  opacity: 0.45;
+  opacity: 0.4;
 }
 
 /* ---- The row of characters ---- */
 
 .strip {
   display: flex;
-  gap: 6px;
+  gap: 4px;
   max-width: 100%;
   padding: 3px;
   /* Many characters scroll sideways instead of making the view taller. */
   overflow-x: auto;
+  scrollbar-width: thin;
 }
 
 .strip__item {
@@ -252,14 +312,18 @@ body {
   width: var(--strip-item-size);
   height: var(--strip-item-size);
   padding: 0;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
+  border: 0;
+  border-radius: var(--strip-item-radius);
   background: transparent;
-  color: var(--text-muted-color);
+  /* Characters still to come are faint; finished ones are full strength. */
+  color: color-mix(in srgb, var(--text-muted-color) 60%, transparent);
   font-family: var(--hanzi-font);
   font-size: calc(var(--strip-item-size) * 0.5);
   line-height: 1;
   cursor: pointer;
+  transition:
+    background-color var(--press-speed),
+    color var(--press-speed);
 }
 
 .strip__item[data-done="true"] {
@@ -267,9 +331,8 @@ body {
 }
 
 .strip__item[aria-current] {
-  border-color: var(--accent-color);
-  box-shadow: inset 0 0 0 1px var(--accent-color);
-  color: var(--text-color);
+  background: var(--accent-soft-color);
+  color: var(--accent-color);
 }
 
 .note {
@@ -277,6 +340,27 @@ body {
   color: var(--text-muted-color);
   font-size: var(--font-size-small);
   text-align: center;
+}
+
+/* ---- Pointer hover, where there is a pointer ---- */
+
+@media (hover: hover) {
+  .tab:not([aria-pressed="true"]):hover {
+    color: var(--text-color);
+  }
+
+  .button:hover:not(:disabled),
+  .strip__item:not([aria-current]):hover {
+    background: var(--control-hover-color);
+  }
+
+  .button--primary:hover:not(:disabled) {
+    background: var(--accent-soft-hover-color);
+  }
+
+  .button--icon:hover:not(:disabled) {
+    color: var(--text-color);
+  }
 }
 
 /* ---- Full screen: centre the view and give the drawing more room ---- */
@@ -298,7 +382,15 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage {
+  .stage,
+  .feedback,
+  .tab,
+  .button,
+  .strip__item {
     transition: none;
+  }
+
+  .button:active:not(:disabled) {
+    transform: none;
   }
 }

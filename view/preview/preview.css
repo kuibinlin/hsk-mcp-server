@@ -2,15 +2,17 @@
 
 body {
   margin: 0;
-  background: #f3f2ec;
-  color: #141413;
+  background: #f5f5f5;
+  color: #1f1f1f;
   font-family: system-ui, sans-serif;
   font-size: 14px;
 }
 
 body[data-theme="dark"] {
-  background: #1f1e1d;
-  color: #faf9f5;
+  background: #141414;
+  color: #f2f2f2;
+  /* Without this the browser paints its own dark backdrop behind the view. */
+  color-scheme: dark;
 }
 
 .toolbar {
@@ -51,7 +53,16 @@ body[data-theme="dark"] {
 }
 
 body[data-theme="dark"] .chat iframe {
-  background: #262624;
+  background: #1f1f1f;
+}
+
+/* The card behind the view when the preview passes its sample host colours. */
+body[data-palette="warm"] .chat iframe {
+  background: #fbf8f1;
+}
+
+body[data-palette="warm"][data-theme="dark"] .chat iframe {
+  background: #2b2925;
 }
 
 /* Full screen, as a host would show it. */
