@@ -1,4 +1,4 @@
-// The interactive view that hsk_stroke_order opens in the chat.
+// The interactive view that hsk_how_to_write opens in the chat.
 //
 // It is one HTML file, built from view/strokes/ into dist/view/ by
 // `pnpm build:view` and bundled into the Worker as text. A host that supports
@@ -10,7 +10,7 @@ import viewHtml from "../../dist/view/strokes/index.html";
 import { STROKE_DATA_ORIGIN_META } from "../strokeOrderContract.js";
 
 /**
- * The address of the view. hsk_stroke_order points to it.
+ * The address of the view. hsk_how_to_write points to it.
  *
  * Hosts may keep a copy of a view under its address (ChatGPT does, for up to
  * an hour). Raise the version when the view changes in a way an old copy
@@ -21,7 +21,7 @@ import { STROKE_DATA_ORIGIN_META } from "../strokeOrderContract.js";
 export const STROKE_ORDER_VIEW_URI = "ui://hsk/stroke-order/v2.html";
 
 const DESCRIPTION =
-  "Interactive stroke-order view for hsk_stroke_order: animation, pause, replay and writing practice.";
+  "Interactive view for hsk_how_to_write: draws each character stroke by stroke, with pause, replay and writing practice.";
 
 /** How the host should frame and sandbox the view. */
 function viewSettings(origin: string) {

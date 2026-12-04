@@ -200,11 +200,11 @@ describe("the stroke-order view", () => {
       name: string;
       _meta?: { ui?: { resourceUri?: string } };
     }[];
-    const tool = tools.find((t) => t.name === "hsk_stroke_order");
+    const tool = tools.find((t) => t.name === "hsk_how_to_write");
     expect(tool?._meta?.ui?.resourceUri).toBe(STROKE_ORDER_VIEW_URI);
 
     const call = await post("tools/call", {
-      name: "hsk_stroke_order",
+      name: "hsk_how_to_write",
       arguments: { text: "你好" },
     });
     expect(call.result?.structuredContent).toEqual({ characters: ["你", "好"], omitted: 0 });

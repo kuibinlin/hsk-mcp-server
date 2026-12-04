@@ -1,6 +1,6 @@
 // What the server and the stroke-order view agree on.
 //
-// Both sides import this file: the Worker (the hsk_stroke_order tool and the
+// Both sides import this file: the Worker (the hsk_how_to_write tool and the
 // view resource) and the view that runs in the chat (view/strokes/). Keep it
 // free of Worker-only and browser-only APIs.
 
@@ -30,7 +30,7 @@ export function strokeDataPath(character: string): string {
 /** The most characters one call shows. */
 export const MAX_STROKE_CHARACTERS = 30;
 
-/** What hsk_stroke_order sends to its view, as the result's structured content. */
+/** What hsk_how_to_write sends to its view, as the result's structured content. */
 export interface StrokeOrderPayload {
   /** The characters to show, in the order given. Repeats are kept. */
   characters: string[];

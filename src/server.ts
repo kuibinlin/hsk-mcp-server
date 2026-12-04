@@ -34,7 +34,7 @@ const SERVER_INSTRUCTIONS = [
   "- For personalized suggestions: hsk_suggest_next (pass known words to exclude them)",
   "- For side-by-side word comparison: hsk_compare",
   "- For level overlap/differences: hsk_diff",
-  "- For how to write characters, stroke by stroke: hsk_stroke_order (opens an interactive view)",
+  '- For how to write a character or word by hand, writing practice, and stroke order: hsk_how_to_write (opens an interactive view that draws each stroke; use it even when the user does not say "stroke")',
   "",
   "The word tools return structured JSON with pinyin, part of speech, meanings (English), frequency rank, and HSK levels.",
   "Paginated tools return 20 results per page. Pass the next_cursor value to fetch more.",

@@ -105,7 +105,8 @@ Once connected, just talk to your AI assistant naturally. The assistant will cal
 - "I know 外卖, 高铁, and 请客 — suggest what I should learn next at HSK 3, include frequency rank"
 - "Compare 聪明 and 简历 side by side — show frequency, HSK level, part of speech, and all meanings"
 - "What classifier (measure word) goes with 航班?"
-- "How do I write 你好? Show me the stroke order"
+- "How do I write 你好?"
+- "I want to practise writing 学习"
 
 > **Tip:** Each tool returns rich structured data (pinyin, traditional characters, part of speech, frequency rank, HSK levels, transcriptions, meanings, classifiers). The AI decides what to show based on your prompt — so **be specific about what fields and format you want**. For example, "give me HSK 2 words" will return a basic list, but "give me HSK 2 words as a table with pinyin, part of speech, and meaning" will produce a much more useful result.
 
@@ -148,9 +149,11 @@ Once connected, just talk to your AI assistant naturally. The assistant will cal
 
 | Tool               | Description                                                                                          | Input  |
 | ------------------ | ---------------------------------------------------------------------------------------------------- | ------ |
-| `hsk_stroke_order` | Show how to write one or more characters, stroke by stroke, in an interactive view inside the chat.  | `text` |
+| `hsk_how_to_write` | Show how to write one or more characters, stroke by stroke, in an interactive view inside the chat.  | `text` |
 
-`hsk_stroke_order` opens a view in clients that support [MCP Apps](https://github.com/modelcontextprotocol/ext-apps), such as Claude and ChatGPT:
+`hsk_how_to_write` opens a view in clients that support [MCP Apps](https://github.com/modelcontextprotocol/ext-apps), such as Claude and ChatGPT:
+
+You do not need to say "stroke" for the assistant to use it: asking how to write a character or word, or to practise writing it, is enough. Asking about stroke order works too.
 
 - **Watch:** the characters are drawn one after another. You can pause, resume, replay, or tap a character to jump to it.
 - **Practice:** you draw each stroke with a finger or the mouse. A correct stroke shows green, a wrong one red, and after three wrong tries the stroke is shown as a hint.
@@ -173,7 +176,7 @@ The server also exposes MCP resources — read-only data the client can fetch di
 | --------------------------------------- | ------------------------------------------------------------------ |
 | `hsk://meta`                            | Server metadata: dataset version, tool count, headword/form counts |
 | `hsk://level/1` through `hsk://level/7` | Full vocabulary list for each HSK 3.0 level                        |
-| `ui://hsk/stroke-order/v2.html`         | The interactive view that `hsk_stroke_order` opens (HTML)          |
+| `ui://hsk/stroke-order/v2.html`         | The interactive view that `hsk_how_to_write` opens (HTML)          |
 
 **How to use resources:** MCP clients can read these URIs to get bulk data. Unlike tools (which the AI calls on your behalf), resources are fetched as context. For example:
 
@@ -238,7 +241,7 @@ MCP Client (Claude, Cursor, etc.)
 4. The tool queries Cloudflare D1 (SQLite at the edge) using prepared statements
 5. Results are shaped into a clean JSON response with dataset version metadata
 
-`hsk_stroke_order` is the exception: it reads nothing from D1. It returns the characters to draw, and the client loads the view from the server and shows it. The view downloads the stroke data for each character from this server, which serves it as static files (`/stroke-data/…`), in the user's browser.
+`hsk_how_to_write` is the exception: it reads nothing from D1. It returns the characters to draw, and the client loads the view from the server and shows it. The view downloads the stroke data for each character from this server, which serves it as static files (`/stroke-data/…`), in the user's browser.
 
 ## Database design
 
@@ -360,7 +363,7 @@ src/
     shared/             # Used by several tools: context, pagination, input schemas, result builders
   resources/            # MCP resources (meta, level lists, the stroke-order view)
 view/                   # Browser code, built into dist/view/ (see "The stroke-order view")
-  strokes/              # The view hsk_stroke_order opens in the chat
+  strokes/              # The view hsk_how_to_write opens in the chat
   preview/              # A stand-in chat host for working on the view locally
   vite.config.ts        # Build and preview settings
   thirdPartyNotices.ts  # Build step: writes the bundled libraries' licence notices into the view
@@ -391,7 +394,7 @@ To record a bug before fixing it, write the test for the correct behaviour and m
 
 ### The stroke-order view
 
-`hsk_stroke_order` opens a small web page inside the chat. Its source is `view/strokes/`. `pnpm build:view` turns it into one self-contained HTML file, `dist/view/strokes/index.html`, which the Worker bundles and serves as a resource. You rarely run that command yourself: `pnpm dev`, `pnpm run deploy` and the test commands build the view first.
+`hsk_how_to_write` opens a small web page inside the chat. Its source is `view/strokes/`. `pnpm build:view` turns it into one self-contained HTML file, `dist/view/strokes/index.html`, which the Worker bundles and serves as a resource. You rarely run that command yourself: `pnpm dev`, `pnpm run deploy` and the test commands build the view first.
 
 To work on the view, run `pnpm dev:view`. It opens a preview page that plays the part of the chat host: type some characters, switch between light and dark, pass a sample set of host colours, and see your edits as you save.
 
@@ -414,19 +417,21 @@ view/strokes/
   feedback.ts           # The line of text under the drawing
 ```
 
-| To change                                    | Edit                                                                       |
-| -------------------------------------------- | -------------------------------------------------------------------------- |
-| Colours, sizes, roundness, the green and red | `styles/tokens.css`                                                        |
-| A button's icon, or a new icon               | `icons.ts`, and the button's `icon` where it is created in `modes/`        |
-| Speed, delays, hints                         | `config.ts`                                                                |
-| Wording                                      | `strings.ts`                                                               |
-| Add a mode                                   | Create `modes/<name>.ts` and add it to the list in `modes/index.ts`        |
-| What the tool sends to the view              | `src/strokeOrderContract.ts`, used by both the tool and the view           |
-| Where stroke data is served                  | `STROKE_DATA_PATH` in the contract file, and the rule in `public/_headers` |
-| The stroke data itself                       | Upgrade `hanzi-writer-data` (see "Stroke data" below)                      |
+| To change                                    | Edit                                                                                 |
+| -------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Colours, sizes, roundness, the green and red | `styles/tokens.css`                                                                  |
+| A button's icon, or a new icon               | `icons.ts`, and the button's `icon` where it is created in `modes/`                  |
+| Speed, delays, hints                         | `config.ts`                                                                          |
+| Wording                                      | `strings.ts`                                                                         |
+| Add a mode                                   | Create `modes/<name>.ts` and add it to the list in `modes/index.ts`                  |
+| What the tool sends to the view              | `src/strokeOrderContract.ts`, used by both the tool and the view                     |
+| When the assistant calls the tool            | `DESCRIPTION` in `src/tools/strokeOrder.ts`, and the routing line in `src/server.ts` |
+| Where stroke data is served                  | `STROKE_DATA_PATH` in the contract file, and the rule in `public/_headers`           |
+| The stroke data itself                       | Upgrade `hanzi-writer-data` (see "Stroke data" below)                                |
 
 Things to know:
 
+- **The tool is `hsk_how_to_write`; the code calls its view "stroke order".** The tool is named for what learners ask. Its files (`strokeOrder.ts`, `strokeOrderContract.ts`, `view/strokes/`) are named for what the view shows.
 - **Colours follow the host.** A host may pass its theme as CSS variables. Each token in `tokens.css` uses the host's value when there is one and its own otherwise, and the soft fills of buttons and tabs are mixed from those, so they suit any palette. The view's own colours are plain neutrals, tied to no host. The preview's "Host colours" switch shows the view with a sample palette.
 - **Buttons look light but stay finger-sized.** Controls are 44px tall, and a tab can be pressed over the full height of its tray. Keep that when restyling: practice mode is used on phones.
 - **Hosts cache the view.** ChatGPT keeps a view for up to an hour under its address. If you change the view in a way an old copy could not cope with, such as a new field in the contract or a new place to load stroke data from, raise the version in `STROKE_ORDER_VIEW_URI` (`src/resources/strokeOrderView.ts`).

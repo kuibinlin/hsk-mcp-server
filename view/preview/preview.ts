@@ -2,7 +2,7 @@
 //
 // `pnpm dev:view` opens this page. It puts view/strokes/ in a frame, speaks
 // the same MCP Apps protocol to it that Claude and ChatGPT do, and sends it
-// what the hsk_stroke_order tool would return. Nothing here is deployed.
+// what the hsk_how_to_write tool would return. Nothing here is deployed.
 
 import {
   AppBridge,

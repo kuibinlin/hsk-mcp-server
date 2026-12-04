@@ -14,6 +14,32 @@ import {
 const MAX_TEXT_LENGTH = 500;
 
 /**
+ * What the model reads to decide whether to call the tool. It opens with
+ * when to use it, in the words learners use, because a model otherwise
+ * answers "how do I write 你好?" in text and never opens the view.
+ */
+const DESCRIPTION = [
+  "Show how to write Chinese characters by hand, in an interactive view. " +
+    "Each character is drawn stroke by stroke, and the user can practise drawing it " +
+    "and see whether each stroke is right.",
+
+  "Use this when the user asks how to write a Chinese character or word, wants to practise " +
+    "writing one, or asks about strokes or stroke order. The user does not need to say " +
+    '"stroke": "How do I write 你好?", "Show me how to write 谢", "怎么写", "I want to practise ' +
+    'writing 学习" and "What is the stroke order of 我?" are all requests for this tool. ' +
+    "A text answer cannot show how a character is drawn; this view can.",
+
+  'If the user names the word in another language ("how do I write thank you in Chinese?"), ' +
+    "find the Chinese word first, then pass its characters.",
+
+  "Not for composing or translating text (a sentence, a message, an essay), and not for " +
+    "meaning or pronunciation alone; the other tools cover those.",
+
+  "Works for simplified and traditional characters, including ones outside the HSK lists. " +
+    "The strokes are shown in the view only; the text result does not describe them.",
+].join("\n\n");
+
+/**
  * Unlike the other tools, this one reads nothing from the database. It picks
  * the Chinese characters out of the text and hands them to the view
  * (view/strokes/), which loads the stroke data itself, from this server's
@@ -22,16 +48,10 @@ const MAX_TEXT_LENGTH = 500;
 export function register(server: McpServer): void {
   registerAppTool(
     server,
-    "hsk_stroke_order",
+    "hsk_how_to_write",
     {
-      title: "Stroke order",
-      description:
-        "Show how to write Chinese characters, stroke by stroke. " +
-        "Use it when the user asks how to write a character or word, or asks about stroke order. " +
-        "Opens an interactive view that draws each character in turn, with pause, replay and " +
-        "a practice mode where the user draws the strokes and sees whether each one is right. " +
-        "Works for simplified and traditional characters, including ones outside the HSK lists. " +
-        "The strokes are shown in the view only; the text result does not describe them.",
+      title: "How to write Chinese characters",
+      description: DESCRIPTION,
       inputSchema: z.object({
         text: z
           .string()

@@ -23,7 +23,8 @@ export function register(server: McpServer, { db, meta }: ToolContext): void {
         "Look up a Chinese word by simplified characters, traditional characters, or pinyin. " +
         "Returns all pronunciation forms with meanings, frequency rank, and HSK level. " +
         "Pinyin input accepts tone marks (hǎo), tone numbers (hao3), or plain ASCII (hao). " +
-        "Meanings are in English.",
+        "Meanings are in English. " +
+        "To show how a word is written by hand, use hsk_how_to_write.",
       inputSchema: z.object({
         word: z
           .string()

@@ -77,7 +77,7 @@ describe("tool list", () => {
       "hsk_suggest_next",
       "hsk_compare",
       "hsk_diff",
-      "hsk_stroke_order",
+      "hsk_how_to_write",
     ]);
   });
 

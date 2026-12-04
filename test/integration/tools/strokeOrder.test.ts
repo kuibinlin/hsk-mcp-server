@@ -21,7 +21,7 @@ beforeAll(async () => {
 });
 
 async function strokeOrder(text: unknown) {
-  const result = await client.callTool({ name: "hsk_stroke_order", arguments: { text } });
+  const result = await client.callTool({ name: "hsk_how_to_write", arguments: { text } });
   const content = result.content as { type: string; text: string }[];
   return {
     isError: result.isError === true,
@@ -32,8 +32,8 @@ async function strokeOrder(text: unknown) {
 
 async function describeTool() {
   const { tools } = await client.listTools();
-  const tool = tools.find((t) => t.name === "hsk_stroke_order");
-  if (!tool) throw new Error("hsk_stroke_order is not listed");
+  const tool = tools.find((t) => t.name === "hsk_how_to_write");
+  if (!tool) throw new Error("hsk_how_to_write is not listed");
   return tool;
 }
 
@@ -42,7 +42,7 @@ async function readView() {
   return contents[0] as { uri: string; mimeType?: string; text: string; _meta?: unknown };
 }
 
-describe("hsk_stroke_order", () => {
+describe("hsk_how_to_write", () => {
   it("sends the characters to the view as structured content", async () => {
     const { isError, payload } = await strokeOrder("你好");
 
@@ -104,6 +104,21 @@ describe("hsk_stroke_order", () => {
     expect(result.text).toContain("text");
   });
 
+  it('says when to use it, in words that do not depend on "stroke"', async () => {
+    const tool = await describeTool();
+
+    expect(tool.title).toBe("How to write Chinese characters");
+    expect(tool.description).toContain("how to write a Chinese character or word");
+    expect(tool.description).toContain("stroke order");
+    expect(tool.description).toContain('does not need to say "stroke"');
+  });
+
+  it("says what it is not for", async () => {
+    const { description } = await describeTool();
+
+    expect(description).toContain("Not for composing or translating text");
+  });
+
   it("points to the view under both the current and the older metadata key", async () => {
     const tool = await describeTool();
 
@@ -126,7 +141,7 @@ describe("hsk_stroke_order", () => {
     const { tools } = await client.listTools();
     const withView = tools.filter((t) => t._meta && "ui" in t._meta);
 
-    expect(withView.map((t) => t.name)).toEqual(["hsk_stroke_order"]);
+    expect(withView.map((t) => t.name)).toEqual(["hsk_how_to_write"]);
   });
 });
 
