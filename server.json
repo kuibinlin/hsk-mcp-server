@@ -3,7 +3,7 @@
   "name": "io.github.kuibinlin/hsk-mcp-server",
   "title": "HSK Chinese Vocabulary",
   "description": "HSK Chinese vocabulary: word lookup, pinyin, frequency, study sets and stroke order.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "repository": {
     "url": "https://github.com/kuibinlin/hsk-mcp-server",
     "source": "github"
