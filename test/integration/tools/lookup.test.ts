@@ -102,8 +102,8 @@ describe("hsk_lookup", () => {
     expect(simplified(await lookup(pinyin))).toEqual(["号", "好", "耗"].sort());
   });
 
-  // complete.json spells ü as "u:" in some of these words, writes erhua as
-  // a separate "r", and leaves a few words as one unbroken syllable string.
+  // complete.json spells ü as "u:" in some of these words and writes erhua
+  // as a separate "r". A query may also run its syllables together.
   it.each([
     ["略", "lüè"],
     ["略", "lve"],
@@ -112,7 +112,7 @@ describe("hsk_lookup", () => {
     ["闺女", "guī nü"],
     ["没法儿", "méifǎr"],
     ["离谱儿", "li2 pu3r"],
-    ["电动车", "diàn dòng chē"],
+    ["电动车", "diàndòngchē"],
   ])("finds %s by pinyin written as %s", async (word, pinyin) => {
     expect(simplified(await lookup(pinyin))).toEqual([word]);
   });
