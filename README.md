@@ -548,20 +548,11 @@ curl -s https://hsk-mcp.linsnotes.com/mcp \
 
 ## License
 
-MIT
+The code is under the MIT licence, see [LICENSE](LICENSE). The data below keeps its own licence.
 
 ## Attribution
 
-Dataset: `complete.json` is maintained in this repository. Its file format is based on that of [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) by drkameleon (MIT), and it started as a copy of that file. What changed since:
-
-- **Word list and levels:** they follow the 2025 HSK 3.0 syllabus only. The HSK 2.0 levels were removed, 839 words were added and 1,413 were removed.
-- **Level field:** `level` holds plain numbers, such as `[1, 5]`, where upstream writes `["new-1", "new-5"]`. 7 stands for the 7-9 band.
-- **Readings:** corrected where the upstream reading was not the one the syllabus teaches, and each added word's romanisations were generated from its pinyin.
-- **Parts of speech:** 71 words that had none take theirs from the HSK 3.0 standard, as transcribed in [ivankra/hsk30](https://github.com/ivankra/hsk30).
-- **Unchanged from upstream:** the meanings, romanisations, frequencies and radicals of the words that were kept.
-
-Traditional forms and pinyin for the added words come from [CC-CEDICT](https://cc-cedict.org/wiki/) (CC BY-SA 4.0), and their radicals from [Make Me a Hanzi](https://github.com/skishore/makemeahanzi).
-
-Stroke-order view: drawn with [Hanzi Writer](https://github.com/chanind/hanzi-writer) by David Chanin (MIT). The view's file includes the licence notices of every library built into it.
-
-Stroke data: [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) by David Chanin, derived from [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (copyright 1999 Arphic Technology Co., Ltd., copyright 2016 Shaunak Kishore) and the Arphic PL KaitiM GB and UKai fonts (copyright 1999 Arphic Technology Co., Ltd.). It is licensed under the [Arphic Public License](https://github.com/chanind/hanzi-writer-data/blob/master/ARPHICPL.TXT), and this server serves an unchanged copy of the package's character files together with that licence.
+- **Dataset:** `complete.json` is maintained in this repository and follows the 2025 HSK 3.0 syllabus. Its file format is based on [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) by Yanis Zafirópulos (MIT), and it started as a copy of that file. The word list, levels and readings have been changed since.
+- **Dictionary data:** the upstream meanings, and the traditional forms and pinyin of the words added here, come from [CC-CEDICT](https://cc-cedict.org/wiki/) (CC BY-SA 4.0).
+- **Stroke-order view:** drawn with [Hanzi Writer](https://github.com/chanind/hanzi-writer) by David Chanin (MIT).
+- **Stroke data:** [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) by David Chanin, under the [Arphic Public License](https://github.com/chanind/hanzi-writer-data/blob/master/ARPHICPL.TXT). The files are served unchanged, with the licence text next to them.
