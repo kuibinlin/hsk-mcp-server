@@ -102,8 +102,8 @@ describe("hsk_lookup", () => {
     expect(simplified(await lookup(pinyin))).toEqual(["号", "好", "耗"].sort());
   });
 
-  // complete.json spells ü as "u:" in some of these words and writes erhua
-  // as a separate "r". A query may also run its syllables together.
+  // A query may write ü as "ü", "v" or "u:". complete.json writes erhua as a
+  // separate "r", and a query may also run its syllables together.
   it.each([
     ["略", "lüè"],
     ["略", "lve"],
@@ -120,7 +120,7 @@ describe("hsk_lookup", () => {
   it("returns plain pinyin as letters and spaces only", async () => {
     const { results } = await lookup("略");
 
-    expect(results[0]?.forms[0]).toMatchObject({ pinyin: "lu:è", pinyin_plain: "lve" });
+    expect(results[0]?.forms[0]).toMatchObject({ pinyin: "lüè", pinyin_plain: "lve" });
   });
 
   it("ignores punctuation around pinyin", async () => {

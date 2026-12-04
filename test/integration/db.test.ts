@@ -173,8 +173,8 @@ describe("headwordIdsByPinyinConcat", () => {
     expect(await headwordIdsByPinyinConcat(db, "zzz")).toEqual([]);
   });
 
-  it("finds a word the dataset spells with u: for ü", async () => {
-    // 略 is "lu:è" in complete.json.
+  it("finds a word with ü when the query writes it as v", async () => {
+    // 略 is "lüè" in complete.json.
     expect(await headwordIdsByPinyinConcat(db, "lve")).toEqual([(await mustFind("略")).id]);
   });
 
@@ -468,10 +468,10 @@ describe("searchPinyin", () => {
     expect(await searchPinyin(db, "zzzzz", 20, 0)).toEqual([]);
   });
 
-  it("finds words the dataset spells with u: for ü", async () => {
+  it("finds words with ü when the query writes it as v", async () => {
     const forms = await searchPinyin(db, "lve", 50, 0);
 
-    expect(forms.map((f) => f.pinyin)).toContain("lu:è");
+    expect(forms.map((f) => f.pinyin)).toContain("lüè");
   });
 
   it.each(["", "a", "sh"])("returns nothing for %j, which is too short to index", async (text) => {

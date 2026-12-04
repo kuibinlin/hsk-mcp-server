@@ -157,7 +157,7 @@ describe("buildStatements", () => {
   });
 
   it("stores pinyin in the form the tools search for", () => {
-    // The dataset writes ü as "u:" in a few words. (..., pinyin, pinyin_plain, pinyin_concat, ...)
+    // ü may be written "u:" in a source list. (..., pinyin, pinyin_plain, pinyin_concat, ...)
     const entry = makeEntry({ simplified: "掠夺" });
     const form = entry.forms[0] as RawHskEntry["forms"][number];
     form.transcriptions.pinyin = "lu:è duó";
