@@ -22,16 +22,25 @@ https://hsk-mcp.linsnotes.com/mcp
 
 No API key or authentication is required. The server is publicly accessible and free to use.
 
-### Claude Desktop (Custom Connector — recommended)
+The same address without `/mcp`, <https://hsk-mcp.linsnotes.com>, is a short landing page with the setup steps and example questions.
 
-The easiest way is to add it as a custom connector directly in the Claude Desktop UI:
+### Claude (custom connector — recommended)
 
-1. Open `Settings` from the sidebar, then go to the `Connectors` tab.
-2. Click `Add custom connector`.
-3. Fill in:
-   - **Name:** `HSK`
-   - **Remote MCP server URL:** `https://hsk-mcp.linsnotes.com/mcp`
-4. Save. The HSK tools become available in all new conversations.
+The easiest way is to add it as a custom connector, on the web or in the desktop app. The Free plan allows one custom connector.
+
+1. Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors) (`Customize`, then `Connectors`).
+2. Select `Add`, then `Add custom connector`.
+3. Paste `https://hsk-mcp.linsnotes.com/mcp`. If it asks for a name, type `HSK`. Select `Continue`.
+4. Leave the sign-in choice as `No sign-in` and select `Add`. The HSK tools become available in all new conversations.
+
+### ChatGPT (custom MCP server)
+
+ChatGPT offers custom servers on its paid plans, in the web browser.
+
+1. Open [chatgpt.com/plugins](https://chatgpt.com/plugins) and sign in.
+2. Select `+`, then `Add custom MCP server`.
+3. Type `HSK` as the name and paste `https://hsk-mcp.linsnotes.com/mcp` as the server URL.
+4. For authentication, choose `No authentication`, accept the notice and select `Create`.
 
 ### Claude Desktop (config file)
 
@@ -377,6 +386,15 @@ view/                   # Browser code, built into dist/view/ (see "The stroke-o
   vite.config.ts        # Build and preview settings
   thirdPartyNotices.ts  # Build step: writes the bundled libraries' licence notices into the view
 public/                 # Static files the Worker serves as they are
+  index.html            # The landing page at /: what it says. No build step
+  landing/              # Its styles and scripts
+    tokens.css          # Every colour, size and timing
+    layout.css          # How the page is arranged
+    main.js             # Starts the scripts below
+    copy.js             # Copy buttons
+    tabs.js             # The tabs in "Connect it"
+    strokes.js          # Draws the hero's characters from /stroke-data/
+    linsnotes.png       # The Linsnotes icon in the top bar
   _headers              # Their response headers (CORS and caching for the stroke data)
   stroke-data/          # One JSON file per character; generated, not in git
 dataset/                # The vocabulary: one CSV file per level, hsk1.csv to hsk7-9.csv

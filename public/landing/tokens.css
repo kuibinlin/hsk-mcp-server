@@ -1,0 +1,89 @@
+/*
+ * The look of the landing page: every colour, size and timing.
+ * Change values here; layout.css only arranges things and uses these names.
+ *
+ * light-dark(a, b) picks `a` in a light theme and `b` in a dark one, so each
+ * colour is defined once for both.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --page-color: light-dark(#ffffff, #0b0c0e);
+  --band-color: light-dark(#f5f6f8, #121417); /* every other section */
+  --card-color: light-dark(#ffffff, #1a1c20);
+  --border-color: light-dark(rgb(15 20 30 / 0.09), rgb(255 255 255 / 0.1));
+  --nav-color: light-dark(rgb(255 255 255 / 0.78), rgb(11 12 14 / 0.72));
+
+  /* Text */
+  --text-color: light-dark(#14161a, #f2f3f5);
+  --text-muted-color: light-dark(#5b616b, #a2a8b2);
+
+  /* The one accent: links, the badge, the chat bubble. Close to the blue of
+     the stroke-order view, a little darker in the light theme so that small
+     text in it stays easy to read on a tinted background. */
+  --accent-color: light-dark(#1560d0, #6eb0ff);
+  --on-accent-color: light-dark(#ffffff, #0b0c0e);
+  --accent-soft-color: color-mix(in srgb, var(--accent-color) 10%, transparent);
+
+  /* Main buttons are ink-coloured, so the accent stays rare. */
+  --button-color: var(--text-color);
+  --on-button-color: var(--page-color);
+  --control-color: color-mix(in srgb, var(--text-color) 6%, transparent);
+  --control-hover-color: color-mix(in srgb, var(--text-color) 10%, transparent);
+
+  /* The characters drawn in the hero */
+  --stroke-color: var(--text-color);
+  --stroke-trace-color: color-mix(in srgb, var(--text-color) 9%, var(--card-color));
+  --guide-color: color-mix(in srgb, var(--text-color) 14%, var(--card-color));
+  --tile-color: light-dark(#fafbfc, #15171a);
+
+  /* Shadows */
+  --card-shadow:
+    0 1px 2px light-dark(rgb(15 20 30 / 0.04), rgb(0 0 0 / 0.3)),
+    0 12px 32px -12px light-dark(rgb(15 20 30 / 0.12), rgb(0 0 0 / 0.5));
+  --raised-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 0 0 0.5px rgb(0 0 0 / 0.05);
+
+  /* Type */
+  --font:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  --font-hanzi:
+    "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+
+  --size-small: 0.875rem;
+  --size-body: 1.0625rem;
+  --size-lead: clamp(1.125rem, 2.2vw, 1.3125rem);
+  --size-title: 1.1875rem; /* card and step titles */
+  --size-heading: clamp(1.75rem, 4.2vw, 2.5rem); /* section headings */
+  --size-display: clamp(2.5rem, 7.2vw, 4.5rem); /* the headline */
+  --size-figure: clamp(1.75rem, 4.5vw, 2.5rem); /* the big numbers */
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-bold: 600;
+  --tracking-tight: -0.022em; /* headings */
+  --tracking-display: -0.035em; /* the headline */
+
+  /* Sizes */
+  --page-width: 66rem;
+  --text-width: 40rem; /* longest comfortable line of running text */
+  --gutter: clamp(1.25rem, 5vw, 2.5rem); /* space at the page's sides */
+  --section-space: clamp(4rem, 10vw, 7rem); /* above and below each section */
+  --nav-height: 3.5rem;
+
+  --card-radius: 1.5rem;
+  --tile-radius: 1.25rem;
+  --control-radius: 0.75rem;
+  --pill-radius: 999px;
+  --control-height: 2.75rem; /* tall enough for a finger */
+  --control-height-small: 2.5rem; /* small buttons and tabs */
+  --icon-size: 1.25rem; /* the footer's icons */
+
+  /* Timing */
+  --press-speed: 140ms; /* how fast buttons and tabs react */
+  --stroke-start-delay: 500; /* ms before the first stroke is drawn */
+  --stroke-speed: 0.3; /* ms per unit of stroke length (a square is 1024 units) */
+  --stroke-pause: 60; /* ms between strokes */
+}
