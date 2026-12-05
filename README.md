@@ -329,8 +329,8 @@ pnpm build
 
 # Seed local D1 database
 pnpm build-seed
-pnpm exec wrangler d1 execute DB --local --file=database/schema.sql
-pnpm exec wrangler d1 execute DB --local --file=database/seed.sql
+cat database/schema.sql database/seed.sql > database/reload.sql
+pnpm exec wrangler d1 execute DB --local --file=database/reload.sql
 
 # Run all tests
 pnpm test
@@ -535,14 +535,15 @@ To reload it:
 
 ```bash
 pnpm build-seed      # dataset/*.csv -> database/seed.sql; stops if the dataset checks fail
-pnpm exec wrangler d1 execute hsk_db --remote --file=database/schema.sql
-pnpm exec wrangler d1 execute hsk_db --remote --file=database/seed.sql
+cat database/schema.sql database/seed.sql > database/reload.sql
+pnpm exec wrangler d1 execute hsk_db --remote --file=database/reload.sql
 ```
 
 Things to know:
 
-- **`--remote` is what reaches production.** Without it, the commands change only the local development copy.
-- **Run the two `execute` commands back to back.** `schema.sql` drops every table, so the database is empty until `seed.sql` has loaded. If a command fails, D1 puts the database back as it was and the command can be run again.
+- **`--remote` is what reaches production.** Without it, the command changes only the local development copy.
+- **The tables and the rows load as one file.** `schema.sql` drops every table and `seed.sql` fills them again. Loaded together, the reload either completes or changes nothing: if it fails, D1 puts the database back as it was and the command can be run again. `reload.sql` is git-ignored, like `seed.sql`.
+- **Reload at most once a day on the free plan.** The plan allows 100,000 rows written a day, counted from 00:00 UTC, and a reload writes about 140,000 (every index entry counts as a row). In practice the reload still completes, because it runs as one operation. Once the day's limit is passed, [D1 returns errors](https://developers.cloudflare.com/d1/platform/pricing/) for further writes until 00:00 UTC, so do not count on a second reload the same day. Reads kept working when this happened, so the server stayed up.
 - **When the schema changed, reload right after the deploy.** The deployed code and the database must agree on tables and columns, so one of them is briefly ahead of the other whichever goes first. When only the data changed, the order does not matter.
 
 To check the result, read `hsk://meta`. Its counts come from the database, and they should equal the numbers at the top of this README:

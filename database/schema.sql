@@ -4,10 +4,10 @@
 -- which scripts/build-seed.ts generates from the CSV files in dataset/.
 --
 -- WARNING: applying this file drops every table, so it wipes all data.
--- Always load seed.sql straight after it:
+-- Always load it together with seed.sql, as one file:
 --   pnpm build-seed
---   pnpm exec wrangler d1 execute DB --local --file=database/schema.sql
---   pnpm exec wrangler d1 execute DB --local --file=database/seed.sql
+--   cat database/schema.sql database/seed.sql > database/reload.sql
+--   pnpm exec wrangler d1 execute DB --local --file=database/reload.sql
 -- For the production database, see "Updating the production database" in
 -- the README: pushing code does not reload it.
 --
