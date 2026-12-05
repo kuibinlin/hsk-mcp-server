@@ -1,0 +1,1001 @@
+﻿index,index_level,level,simplified,traditional,pinyin,pos_en,pos_zh,meaning,radical,frequency_zipf,pinyin_numeric,wade_giles,bopomofo,gwoyeu_romatzyh,classifiers_noun,classifiers_verb
+1001,1,4,啊,啊,ā,interjection,叹,interjection of surprise; Ah!; Oh!,口,5.92,a1,a¹,ㄚ,a,,
+1002,2,4,爱情,愛情,ài qíng,noun,名,romance; love (romantic),爫,4.89,ai4 qing2,ai⁴ ch'ing²,ㄞˋ ㄑㄧㄥˊ,ay chyng,段/份/场,
+1003,3,4,爱心,愛心,ài xīn,noun,名,"compassion; kindness; care for others; love; charity (bazaar, golf day etc); heart (the symbol ♥)",爫,4.27,ai4 xin1,ai⁴ hsin¹,ㄞˋ ㄒㄧㄣ,ay shin,片/份/颗,
+1004,4,4,安检,安檢,ān jiǎn,verb,动,security check (abbr. for 安全检查); to do a security check,宀,3.50,an1 jian3,an¹ chien³,ㄢ ㄐㄧㄢˇ,an jean,,次
+1005,5,4,安排,安排,ān pái,verb,动,to arrange; to plan; to set up; arrangements; plans,宀,5.03,an1 pai2,an¹ p'ai²,ㄢ ㄆㄞˊ,an pair,,下/次
+1006,6,4,按,按,àn,verb/preposition,动、介,to press; to push; to leave aside or shelve; to control; to restrain; to keep one's hand on; to check or refer to; according to; in the light of; (of an editor or author) to make a comment,扌,5.24,an4,an⁴,ㄢˋ,ann,,下/次
+1007,7,4,按时,按時,àn shí,adverb,副,on time; before deadline; on schedule,扌,3.88,an4 shi2,an⁴ shih²,ㄢˋ ㄕˊ,ann shyr,,
+1008,8,4,按照,按照,àn zhào,preposition,介,according to; in accordance with; in the light of; on the basis of,扌,5.05,an4 zhao4,an⁴ chao⁴,ㄢˋ ㄓㄠˋ,ann jaw,,
+1009,9,4,白酒,白酒,bái jiǔ,noun,名,"baijiu, a spirit usually distilled from sorghum; (Tw) white wine (abbr. for 白葡萄酒)",白,3.58,bai2 jiu3,pai² chiu³,ㄅㄞˊ ㄐㄧㄡˇ,bair jeou,瓶/杯,
+1010,10,4,办公,辦公,bàn gōng,verb,动,to handle official business; to work (esp. in an office),力,4.35,ban4 gong1,pan⁴ kung¹,ㄅㄢˋ ㄍㄨㄥ,bann gong,,
+1011,11,4,办理,辦理,bàn lǐ,verb,动,to handle; to transact; to conduct,力,4.79,ban4 li3,pan⁴ li³,ㄅㄢˋ ㄌㄧˇ,bann lii,,次/下
+1012,12,4,办事,辦事,bàn shì,verb,动,to handle (affairs); to work,力,4.47,ban4 shi4,pan⁴ shih⁴,ㄅㄢˋ ㄕˋ,bann shyh,,次
+1013,13,4(5),棒,棒,bàng,adjective/(noun),形、（名）,stick; club; cudgel; smart; capable; strong; wonderful; classifier for legs of a relay race,木,4.73,bang4,pang⁴,ㄅㄤˋ,banq,根,
+1014,14,4,保护,保護,bǎo hù,verb,动,to protect; to defend; to safeguard; protection,亻,5.51,bao3 hu4,pao³ hu⁴,ㄅㄠˇ ㄏㄨˋ,bao huh,,次
+1015,15,4,保证,保證,bǎo zhèng,verb/noun,动、名,guarantee; to guarantee; to ensure; to safeguard; to pledge,亻,5.25,bao3 zheng4,pao³ cheng⁴,ㄅㄠˇ ㄓㄥˋ,bao jenq,个,次
+1016,16,4,报考,報考,bào kǎo,verb,动,to enter oneself for an examination,扌,3.84,bao4 kao3,pao⁴ k'ao³,ㄅㄠˋ ㄎㄠˇ,baw kao,,次
+1017,17,4,报名,報名,bào míng,verb,动,to sign up; to enter one's name; to apply; to register; to enroll; to enlist,扌,4.42,bao4 ming2,pao⁴ ming²,ㄅㄠˋ ㄇㄧㄥˊ,baw ming,,次
+1018,18,4,抱,抱,bào,verb,动,to hold; to carry (in one's arms); to hug; to embrace; to surround; to cherish; (coll.) (of clothes) to fit nicely,扌,4.74,bao4,pao⁴,ㄅㄠˋ,baw,,下/次
+1019,19,4,抱歉,抱歉,bào qiàn,adjective,形,to be sorry; to feel apologetic; sorry!,扌,4.32,bao4 qian4,pao⁴ ch'ien⁴,ㄅㄠˋ ㄑㄧㄢˋ,baw chiann,,
+1020,20,4,背,背,bēi,verb,动,to be burdened; to carry on the back or shoulder,⺼,4.58,bei1,pei¹,ㄅㄟ,bei,,次/下
+1021,21,4,背包,背包,bēi bāo,noun,名,knapsack; rucksack; infantry pack; field pack; blanket roll,⺼,3.83,bei1 bao1,pei¹ pao¹,ㄅㄟ ㄅㄠ,bei bau,个,
+1022,22,4,北部,北部,běi bù,noun,名,northern part,匕,4.66,bei3 bu4,pei³ pu⁴,ㄅㄟˇ ㄅㄨˋ,beei buh,,
+1023,23,4,倍,倍,bèi,measure word,量,"(two, three etc) -fold; times (multiplier); double; to increase or multiply",亻,4.89,bei4,pei⁴,ㄅㄟˋ,bey,,
+1024,24,4,本科,本科,běn kē,noun,名,undergraduate course; undergraduate (attributive),木,4.30,ben3 ke1,pen³ k'o¹,ㄅㄣˇ ㄎㄜ,been ke,,
+1025,25,4,本来,本來,běn lái,adjective/adverb,形、副,original; originally; at first; it goes without saying; of course,木,5.03,ben3 lai2,pen³ lai²,ㄅㄣˇ ㄌㄞˊ,been lai,,
+1026,26,4,笨,笨,bèn,adjective,形,stupid; foolish; silly; slow-witted; clumsy,⺮,3.95,ben4,pen⁴,ㄅㄣˋ,benn,,
+1027,27,4,鼻子,鼻子,bí zi,noun,名,nose,鼻,4.21,bi2 zi5,pi² tzu,ㄅㄧˊ ㄗ˙,byi .tzy,个/只,
+1028,28,4,笔试,筆試,bǐ shì,verb,动,written examination; paper test (for an applicant),⺮,3.51,bi3 shi4,pi³ shih⁴,ㄅㄧˇ ㄕˋ,bii shyh,,次/场
+1029,29,4,毕业,畢業,bì yè,verb,动,graduation; to graduate; to finish school,比,5.05,bi4 ye4,pi⁴ yeh⁴,ㄅㄧˋ ㄧㄝˋ,bih yeh,,次
+1030,30,4,毕业生,畢業生,bì yè shēng,noun,名,graduate,比,4.37,bi4 ye4 sheng1,pi⁴ yeh⁴ sheng¹,ㄅㄧˋ ㄧㄝˋ ㄕㄥ,bih yeh sheng,名/个,
+1031,31,4,便于,便於,biàn yú,verb,动,easy to; convenient for,亻,4.17,bian4 yu2,pien⁴ yü²,ㄅㄧㄢˋ ㄩˊ,biann yu,,
+1032,32,4,标准,標準,biāo zhǔn,noun/adjective,名、形,standard; norm; criterion; (adjective) standard; good; correct; conforming to a standard,木,5.32,biao1 zhun3,piao¹ chun³,ㄅㄧㄠ ㄓㄨㄣˇ,biau joen,个/项/套,
+1033,33,4(7-9),表,表,biǎo,noun/(verb),名、（动）,watch (timepiece); meter; gauge; a table (listing information); a form; exterior surface; family relationship via females; to show (one's opinion); a model,衣,4.90,biao3,piao³,ㄅㄧㄠˇ,beau,张/块/份,
+1034,34,4,表格,表格,biǎo gé,noun,名,form; table,衣,4.05,biao3 ge2,piao³ ko²,ㄅㄧㄠˇ ㄍㄜˊ,beau ger,张/份,
+1035,35,4,表示,表示,biǎo shì,verb,动,to express; to show; to say; to state; to indicate; to mean,衣,5.62,biao3 shi4,piao³ shih⁴,ㄅㄧㄠˇ ㄕˋ,beau shyh,,次/下
+1036,36,4,表现,表現,biǎo xiàn,verb,动,to show; to show off; to display; to manifest; expression; manifestation; show; display; performance (at work etc); behavior,衣,5.37,biao3 xian4,piao³ hsien⁴,ㄅㄧㄠˇ ㄒㄧㄢˋ,beau shiann,,次/下
+1037,37,4,表扬,表揚,biǎo yáng,verb,动,to praise; to commend,衣,3.88,biao3 yang2,piao³ yang²,ㄅㄧㄠˇ ㄧㄤˊ,beau yang,,次/下/番
+1038,38,4,饼干,餅乾,bǐng gān,noun,名,biscuit; cracker; cookie,饣,3.85,bing3 gan1,ping³ kan¹,ㄅㄧㄥˇ ㄍㄢ,biing gan,片/块,
+1039,39,4,并,並,bìng,verb/adverb/conjunction,动、副、连,and; furthermore; also; together with; (not) at all; simultaneously; to combine; to join; to merge,干,6.29,bing4,ping⁴,ㄅㄧㄥˋ,binq,,
+1040,40,4,并且,並且,bìng qiě,conjunction,连,and; besides; moreover; furthermore; in addition,干,5.41,bing4 qie3,ping⁴ ch'ieh³,ㄅㄧㄥˋ ㄑㄧㄝˇ,binq chiee,,
+1041,41,4,播放,播放,bō fàng,verb,动,to broadcast; to transmit (by radio or TV),扌,4.83,bo1 fang4,po¹ fang⁴,ㄅㄛ ㄈㄤˋ,bo fanq,,次/遍
+1042,42,4,博士,博士,bó shì,noun,名,doctor; court academician (in feudal China); Ph.D.,十,4.97,bo2 shi4,po² shih⁴,ㄅㄛˊ ㄕˋ,bor shyh,个/位/名,
+1043,43,4,不必,不必,bú bì,adverb,副,need not; does not have to; not necessarily,一,4.71,bu2 bi4,pu² pi⁴,ㄅㄨˊ ㄅㄧˋ,bwu bih,,
+1044,44,4,不便,不便,bú biàn,adjective/verb,形、动,inconvenient; inappropriate; unsuitable; short of cash,一,4.04,bu2 bian4,pu² pien⁴,ㄅㄨˊ ㄅㄧㄢˋ,bwu biann,,
+1045,45,4,不得不,不得不,bù dé bù,adverb,副,have no choice or option but to; cannot but; have to; can't help it; can't avoid,一,4.69,bu4 de2 bu4,pu⁴ te² pu⁴,ㄅㄨˋ ㄉㄜˊ ㄅㄨˋ,buh der buh,,
+1046,46,4,不断,不斷,bú duàn,verb/adverb,动、副,unceasing; uninterrupted; continuous; constant,一,5.46,bu2 duan4,pu² tuan⁴,ㄅㄨˊ ㄉㄨㄢˋ,bwu duann,,
+1047,47,4,不够,不夠,bú gòu,verb/adverb,动、副,not enough; insufficient; inadequate,一,5.01,bu2 gou4,pu² kou⁴,ㄅㄨˊ ㄍㄡˋ,bwu gow,,
+1048,48,4,不管,不管,bù guǎn,conjunction,连,not to be concerned; regardless of; no matter,一,5.07,bu4 guan3,pu⁴ kuan³,ㄅㄨˋ ㄍㄨㄢˇ,buh goan,,
+1049,49,4,不光,不光,bù guāng,adverb/conjunction,副、连,not the only one; not only,一,3.86,bu4 guang1,pu⁴ kuang¹,ㄅㄨˋ ㄍㄨㄤ,buh guang,,
+1050,50,4(5),不过,不過,bú guò,conjunction/(adverb),连、（副）,only; merely; no more than; but; however; anyway (to get back to a previous topic); cannot be more (after adjectival),一,5.72,bu2 guo4,pu² kuo⁴,ㄅㄨˊ ㄍㄨㄛˋ,bwu guoh,,
+1051,51,4,不仅,不僅,bù jǐn,conjunction,连,"not just; not limited to; (as a correlative conjunction) not only (..., but also ...)",一,5.30,bu4 jin3,pu⁴ chin³,ㄅㄨˋ ㄐㄧㄣˇ,buh jiin,,
+1052,52,4,不论,不論,bú lùn,conjunction,连,"whatever; no matter what (who, how etc); regardless of; not to discuss",一,4.68,bu2 lun4,pu² lun⁴,ㄅㄨˊ ㄌㄨㄣˋ,bwu luenn,,
+1053,53,4,不满,不滿,bù mǎn,adjective,形,resentful; discontented; dissatisfied,一,4.71,bu4 man3,pu⁴ man³,ㄅㄨˋ ㄇㄢˇ,buh maan,,
+1054,54,4,不如,不如,bù rú,verb,动,not equal to; not as good as; inferior to; it would be better to,一,4.71,bu4 ru2,pu⁴ ju²,ㄅㄨˋ ㄖㄨˊ,buh ru,,
+1055,55,4,步,步,bù,noun,名,a step; a pace; walk; march; stages in a process; situation,止,4.58,bu4,pu⁴,ㄅㄨˋ,buh,,
+1056,56,4,部,部,bù,noun/measure word,名、量,"ministry; department; section; part; division; troops; board; classifier for works of literature, films, machines etc",阝,5.16,bu4,pu⁴,ㄅㄨˋ,buh,个,
+1057,57,4,部分,部分,bù fen,noun,名,part; share; section; piece,阝,5.60,bu4 fen5,pu⁴ fen,ㄅㄨˋ ㄈㄣ˙,buh .fen,个,
+1058,58,4,部门,部門,bù mén,noun,名,department; branch; section; division,阝,5.32,bu4 men2,pu⁴ men²,ㄅㄨˋ ㄇㄣˊ,buh men,个,
+1059,59,4,擦,擦,cā,verb,动,"to rub; to scratch; to towel; to wipe with a towel; to apply (lipstick, lotion etc); to touch; to brush (past); to shred (vegetables etc)",扌,4.38,ca1,ts'a¹,ㄘㄚ,tsa,,次/遍/下
+1060,60,4,猜,猜,cāi,verb,动,to guess,犭,4.78,cai1,ts'ai¹,ㄘㄞ,tsai,,下/次
+1061,61,4,材料,材料,cái liào,noun,名,(raw) material; data; (fig.) person who has the potential to do the job,木,4.99,cai2 liao4,ts'ai² liao⁴,ㄘㄞˊ ㄌㄧㄠˋ,tsair liaw,份/种/批,
+1062,62,4,参观,參觀,cān guān,verb,动,to look around; to tour; to visit,厶,4.50,can1 guan1,ts'an¹ kuan¹,ㄘㄢ ㄍㄨㄢ,tsan guan,,次/下/遍
+1063,63,4,参赛,參賽,cān sài,verb,动,to compete; to take part in a competition,厶,4.31,can1 sai4,ts'an¹ sai⁴,ㄘㄢ ㄙㄞˋ,tsan say,,次
+1064,64,4,餐厅,餐廳,cān tīng,noun,名,dining hall; dining room; restaurant,食,4.67,can1 ting1,ts'an¹ t'ing¹,ㄘㄢ ㄊㄧㄥ,tsan ting,家/个/间,
+1065,65,4,操场,操場,cāo chǎng,noun,名,playground; sports field; drill ground,扌,3.58,cao1 chang3,ts'ao¹ ch'ang³,ㄘㄠ ㄔㄤˇ,tsau chaang,个,
+1066,66,4,厕所,廁所,cè suǒ,noun,名,toilet; lavatory,厂,4.70,ce4 suo3,ts'e⁴ so³,ㄘㄜˋ ㄙㄨㄛˇ,tseh suoo,个/间/处,
+1067,67,4,茶叶,茶葉,chá yè,noun,名,tea; tea leaves,艹,4.00,cha2 ye4,ch'a² yeh⁴,ㄔㄚˊ ㄧㄝˋ,char yeh,盒/罐/包,
+1068,68,4,查看,查看,chá kàn,verb,动,to look over; to examine; to check up; to ferret out,木,4.59,cha2 kan4,ch'a² k'an⁴,ㄔㄚˊ ㄎㄢˋ,char kann,,下/次/遍
+1069,69,4,查找,查找,chá zhǎo,verb,动,to search for; to look up,木,3.71,cha2 zhao3,ch'a² chao³,ㄔㄚˊ ㄓㄠˇ,char jao,,下/次/遍
+1070,70,4,差点儿,差點兒,chà diǎn r,adjective/adverb,形、副,erhua variant of 差点; almost; nearly,工,4.32,cha4 dian3 r5,ch'a⁴ tien³ erh,ㄔㄚˋ ㄉㄧㄢˇ ㄦ˙,chah dean .el,,
+1071,71,4,产生,產生,chǎn shēng,verb,动,to arise; to come into being; to come about; to give rise to; to bring into being; to bring about; to produce; to engender; to generate,亠,5.42,chan3 sheng1,ch'an³ sheng¹,ㄔㄢˇ ㄕㄥ,chaan sheng,,
+1072,72,4,厂,廠,chǎng,noun,名,factory; yard; depot; workhouse; works; (industrial) plant,厂,4.88,chang3,ch'ang³,ㄔㄤˇ,chaang,家/个/座,
+1073,73,4,场,場,chǎng,measure word,量,large place used for a specific purpose; stage; scene (of a play); classifier for sporting or recreational activities; classifier for number of exams,土,5.25,chang3,ch'ang³,ㄔㄤˇ,chaang,,
+1074,74,4,超过,超過,chāo guò,verb,动,to surpass; to exceed; to outstrip,走,5.43,chao1 guo4,ch'ao¹ kuo⁴,ㄔㄠ ㄍㄨㄛˋ,chau guoh,,
+1075,75,4,车速,車速,chē sù,noun,名,vehicle speed,车,3.27,che1 su4,ch'e¹ su⁴,ㄔㄜ ㄙㄨˋ,che suh,,
+1076,76,4,车位,車位,chē wèi,noun,名,parking spot; unloading point; garage place; stand for taxi,车,3.33,che1 wei4,ch'e¹ wei⁴,ㄔㄜ ㄨㄟˋ,che wey,个,
+1077,77,4,成功,成功,chéng gōng,verb/adjective,动、形,success; to succeed,戈,5.48,cheng2 gong1,ch'eng² kung¹,ㄔㄥˊ ㄍㄨㄥ,cherng gong,,次
+1078,78,4,成为,成為,chéng wéi,verb,动,to become; to turn into,戈,5.93,cheng2 wei2,ch'eng² wei²,ㄔㄥˊ ㄨㄟˊ,cherng wei,,
+1079,79,4,诚实,誠實,chéng shí,adjective,形,honest,讠,4.13,cheng2 shi2,ch'eng² shih²,ㄔㄥˊ ㄕˊ,cherng shyr,,
+1080,80,4,城,城,chéng,noun,名,city walls; city; town,土,5.10,cheng2,ch'eng²,ㄔㄥˊ,cherng,座/个,
+1081,81,4,乘,乘,chéng,verb,动,to ride; to mount; to make use of; to avail oneself of; to take advantage of,丿,4.34,cheng2,ch'eng²,ㄔㄥˊ,cherng,,次/趟
+1082,82,4,乘客,乘客,chéng kè,noun,名,passenger,丿,4.59,cheng2 ke4,ch'eng² k'o⁴,ㄔㄥˊ ㄎㄜˋ,cherng keh,名/位/个,
+1083,83,4,乘坐,乘坐,chéng zuò,verb,动,to ride (in a vehicle),丿,4.05,cheng2 zuo4,ch'eng² tso⁴,ㄔㄥˊ ㄗㄨㄛˋ,cherng tzuoh,,次
+1084,84,4,吃惊,吃驚,chī jīng,verb,动,to be startled; to be shocked; to be amazed,口,4.02,chi1 jing1,ch'ih¹ ching¹,ㄔ ㄐㄧㄥ,chy jing,,
+1085,85,4,迟,遲,chí,adjective,形,late; delayed; slow,辶,4.31,chi2,ch'ih²,ㄔˊ,chyr,,
+1086,86,4(5),重,重,chóng,adverb/(verb),副、（动）,to repeat; repetition; again; re-; classifier: layer,里,5.11,chong2,ch'ung²,ㄔㄨㄥˊ,chorng,,
+1087,87,4,重新,重新,chóng xīn,adverb,副,again; once more; re-,里,5.21,chong2 xin1,ch'ung² hsin¹,ㄔㄨㄥˊ ㄒㄧㄣ,chorng shin,,
+1088,88,4,出差,出差,chū chāi,verb,动,to go on an official or business trip,凵,3.89,chu1 chai1,ch'u¹ ch'ai¹,ㄔㄨ ㄔㄞ,chu chai,,次/趟
+1089,89,4(5),出口,出口,chū kǒu,noun/(verb),名、（动）,an exit; to speak; to export; (of a ship) to leave port,凵,4.97,chu1 kou3,ch'u¹ k'ou³,ㄔㄨ ㄎㄡˇ,chu koou,个,次
+1090,90,4,出现,出現,chū xiàn,verb,动,to appear; to arise; to emerge; to show up,凵,5.76,chu1 xian4,ch'u¹ hsien⁴,ㄔㄨ ㄒㄧㄢˋ,chu shiann,,次
+1091,91,4,出行,出行,chū xíng,verb,动,to go out somewhere (relatively short trip); to set off on a journey (longer trip),凵,3.87,chu1 xing2,ch'u¹ hsing²,ㄔㄨ ㄒㄧㄥˊ,chu shyng,,次
+1092,92,4,出租,出租,chū zū,verb,动,to rent,凵,4.22,chu1 zu1,ch'u¹ tsu¹,ㄔㄨ ㄗㄨ,chu tzu,,次
+1093,93,4,厨房,廚房,chú fáng,noun,名,kitchen,厂,4.44,chu2 fang2,ch'u² fang²,ㄔㄨˊ ㄈㄤˊ,chwu farng,个/间,
+1094,94,4,厨师,廚師,chú shī,noun,名,cook; chef,厂,4.04,chu2 shi1,ch'u² shih¹,ㄔㄨˊ ㄕ,chwu shy,个/位/名,
+1095,95,4,窗,窗,chuāng,noun,名,window,穴,3.98,chuang1,ch'uang¹,ㄔㄨㄤ,chuang,扇/个,
+1096,96,4,窗户,窗戶,chuāng hu,noun,名,window,穴,4.13,chuang1 hu5,ch'uang¹ hu,ㄔㄨㄤ ㄏㄨ˙,chuang .hu,个/扇,
+1097,97,4,吹,吹,chuī,verb,动,to blow; to play a wind instrument; to blast; to puff; to boast; to brag; to end in failure; to fall through,口,4.65,chui1,ch'ui¹,ㄔㄨㄟ,chuei,,下/次/口
+1098,98,4,词语,詞語,cí yǔ,noun,名,word (general term including monosyllables through to short phrases); term (e.g. technical term); expression,讠,4.07,ci2 yu3,tz'u² yü³,ㄘˊ ㄩˇ,tsyr yeu,个,
+1099,99,4,此,此,cǐ,pronoun,代,this; these,止,5.68,ci3,tz'u³,ㄘˇ,tsyy,,
+1100,100,4,此次,此次,cǐ cì,,,this time,止,4.74,ci3 ci4,tz'u³ tz'u⁴,ㄘˇ ㄘˋ,tsyy tsyh,,
+1101,101,4,此外,此外,cǐ wài,conjunction,连,besides; in addition; moreover; furthermore,止,5.16,ci3 wai4,tz'u³ wai⁴,ㄘˇ ㄨㄞˋ,tsyy way,,
+1102,102,4,从此,從此,cóng cǐ,adverb,副,from now on; since then; henceforth,人,4.55,cong2 ci3,ts'ung² tz'u³,ㄘㄨㄥˊ ㄘˇ,tsorng tsyy,,
+1103,103,4,从来,從來,cóng lái,adverb,副,always; at all times; never (if used in negative sentence),人,4.90,cong2 lai2,ts'ung² lai²,ㄘㄨㄥˊ ㄌㄞˊ,tsorng lai,,
+1104,104,4,从中,從中,cóng zhōng,adverb,副,from within; therefrom,人,4.34,cong2 zhong1,ts'ung² chung¹,ㄘㄨㄥˊ ㄓㄨㄥ,tsorng jong,,
+1105,105,4,粗,粗,cū,adjective,形,coarse; rough; thick (for cylindrical objects); unfinished; vulgar; rude; crude,米,4.22,cu1,ts'u¹,ㄘㄨ,tsu,,
+1106,106,4,粗心,粗心,cū xīn,adjective,形,careless; thoughtless,米,2.96,cu1 xin1,ts'u¹ hsin¹,ㄘㄨ ㄒㄧㄣ,tsu shin,,
+1107,107,4,村,村,cūn,noun,名,village,木,4.97,cun1,ts'un¹,ㄘㄨㄣ,tsuen,个,
+1108,108,4,存,存,cún,verb,动,to exist; to deposit; to store; to keep; to survive,子,4.43,cun2,ts'un²,ㄘㄨㄣˊ,tswen,,次/下
+1109,109,4,错过,錯過,cuò guò,verb,动,"to miss (train, opportunity etc)",钅,4.42,cuo4 guo4,ts'o⁴ kuo⁴,ㄘㄨㄛˋ ㄍㄨㄛˋ,tsuoh guoh,,次
+1110,110,4,错误,錯誤,cuò wù,adjective/noun,形、名,mistaken; false; wrong; error; mistake,钅,5.17,cuo4 wu4,ts'o⁴ wu⁴,ㄘㄨㄛˋ ㄨˋ,tsuoh wuh,个,
+1111,111,4,答应,答應,dā ying,verb,动,to answer; to respond; to answer positively; to agree; to accept; to promise,⺮,4.65,da1 ying5,ta¹ ying,ㄉㄚ ㄧㄥ˙,da .ing,,次/声
+1112,112,4,达到,達到,dá dào,verb,动,to reach; to achieve; to attain,辶,5.37,da2 dao4,ta² tao⁴,ㄉㄚˊ ㄉㄠˋ,dar daw,,次
+1113,113,4,答,答,dá,verb,动,to answer; to reply; to respond,⺮,4.58,da2,ta²,ㄉㄚˊ,dar,,次/遍
+1114,114,4,答案,答案,dá àn,noun,名,answer; solution,⺮,4.81,da2 an4,ta² an⁴,ㄉㄚˊ ㄢˋ,dar ann,个,
+1115,115,4,打败,打敗,dǎ bài,verb,动,to defeat; to overpower; to beat; to be defeated,扌,4.51,da3 bai4,ta³ pai⁴,ㄉㄚˇ ㄅㄞˋ,daa bay,,次
+1116,116,4,打工,打工,dǎ gōng,verb,动,"to work a temporary or casual job; (of students) to have a job outside of class time, or during vacation",扌,4.16,da3 gong1,ta³ kung¹,ㄉㄚˇ ㄍㄨㄥ,daa gong,,次
+1117,117,4,打扰,打擾,dǎ rǎo,verb,动,to disturb; to bother; to trouble,扌,4.03,da3 rao3,ta³ jao³,ㄉㄚˇ ㄖㄠˇ,daa rao,,下/次
+1118,118,4,打印,打印,dǎ yìn,verb,动,to affix a seal; to stamp; to print out (with a printer),扌,4.05,da3 yin4,ta³ yin⁴,ㄉㄚˇ ㄧㄣˋ,daa yinn,,次/下/遍
+1119,119,4,打印机,打印機,dǎ yìn jī,noun,名,printer,扌,3.68,da3 yin4 ji1,ta³ yin⁴ chi¹,ㄉㄚˇ ㄧㄣˋ ㄐㄧ,daa yinn ji,台,
+1120,120,4,打招呼,打招呼,dǎ zhāo hu,,,to greet sb by word or action; to give prior notice,扌,3.92,da3 zhao1 hu5,ta³ chao¹ hu,ㄉㄚˇ ㄓㄠ ㄏㄨ˙,daa jau .hu,,
+1121,121,4,打折,打折,dǎ zhé,verb,动,to give a discount,扌,3.50,da3 zhe2,ta³ che²,ㄉㄚˇ ㄓㄜˊ,daa jer,,次
+1122,122,4,打针,打針,dǎ zhēn,verb,动,to give or have an injection,扌,3.56,da3 zhen1,ta³ chen¹,ㄉㄚˇ ㄓㄣ,daa jen,,次
+1123,123,4,大巴,大巴,dà bā,noun,名,(coll.) large bus; coach; (abbr. for 大型巴士),大,3.53,da4 ba1,ta⁴ pa¹,ㄉㄚˋ ㄅㄚ,dah ba,辆,
+1124,124,4,大大,大大,dà dà,adverb,副,greatly; enormously; (dialect) dad; uncle,大,4.68,da4 da4,ta⁴ ta⁴,ㄉㄚˋ ㄉㄚˋ,dah dah,,
+1125,125,4,大量,大量,dà liàng,adjective,形,great amount; large quantity; bulk; numerous; generous; magnanimous,大,5.25,da4 liang4,ta⁴ liang⁴,ㄉㄚˋ ㄌㄧㄤˋ,dah lianq,,
+1126,126,4,大赛,大賽,dà sài,noun,名,grand contest,大,4.50,da4 sai4,ta⁴ sai⁴,ㄉㄚˋ ㄙㄞˋ,dah say,届/场/次,
+1127,127,4,大厅,大廳,dà tīng,noun,名,hall; lounge,大,4.46,da4 ting1,ta⁴ t'ing¹,ㄉㄚˋ ㄊㄧㄥ,dah ting,个,
+1128,128,4,大约,大約,dà yuē,adverb,副,approximately; probably,大,4.90,da4 yue1,ta⁴ yüeh¹,ㄉㄚˋ ㄩㄝ,dah iue,,
+1129,129,4,大自然,大自然,dà zì rán,noun,名,nature (the natural world),大,4.05,da4 zi4 ran2,ta⁴ tzu⁴ jan²,ㄉㄚˋ ㄗˋ ㄖㄢˊ,dah tzyh ran,,
+1130,130,4,待,待,dāi,verb,动,to stay,彳,4.92,dai1,tai¹,ㄉㄞ,dai,,
+1131,131,4,大夫,大夫,dài fu,noun,名,doctor; physician,大,4.18,dai4 fu5,tai⁴ fu,ㄉㄞˋ ㄈㄨ˙,day .fu,位/个,
+1132,132,4,袋子,袋子,dài zi,noun,名,bag,衣,3.54,dai4 zi5,tai⁴ tzu,ㄉㄞˋ ㄗ˙,day .tzy,个,
+1133,133,4,戴,戴,dài,verb,动,"to put on or wear (glasses, hat, gloves etc); to respect; to bear; to support",戈,4.72,dai4,tai⁴,ㄉㄞˋ,day,,次/下
+1134,134,4,单位,單位,dān wèi,noun,名,"unit (of measure); unit (group of people as a whole); work unit (place of employment, esp. in the PRC prior to economic reform)",丷,5.56,dan1 wei4,tan¹ wei⁴,ㄉㄢ ㄨㄟˋ,dan wey,个,
+1135,135,4,当,當,dāng,verb/preposition,动、介,to be; to act as; manage; withstand; when; during; ought; should; match equally; equal; same; obstruct; just at (a time or place); on the spot; right; just at,⺌,5.89,dang1,tang¹,ㄉㄤ,dang,,次/回
+1136,136,4,当时,當時,dāng shí,noun,名,then; at that time; while,⺌,5.57,dang1 shi2,tang¹ shih²,ㄉㄤ ㄕˊ,dang shyr,,
+1137,137,4,刀,刀,dāo,noun,名,knife; blade; single-edged sword; cutlass; (slang) dollar (loanword); classifier for sets of one hundred sheets (of paper); classifier for knife cuts or stabs,刀,4.61,dao1,tao¹,ㄉㄠ,dau,把,
+1138,138,4,导游,導遊,dǎo yóu,verb/noun,动、名,tour guide; guidebook; to conduct a tour,寸,3.88,dao3 you2,tao³ yu²,ㄉㄠˇ ㄧㄡˊ,dao you,个/位/名,
+1139,139,4,到底,到底,dào dǐ,adverb,副,finally; in the end; when all is said and done; after all; to the end; to the last,刂,5.15,dao4 di3,tao⁴ ti³,ㄉㄠˋ ㄉㄧˇ,daw dii,,
+1140,140,4,到来,到來,dào lái,verb,动,to arrive; arrival; advent,刂,4.65,dao4 lai2,tao⁴ lai²,ㄉㄠˋ ㄌㄞˊ,daw lai,,
+1141,141,4(6),倒,倒,dào,verb/(adverb),动、（副）,to invert; to place upside down or frontside back; to pour out; to tip out; to dump; inverted; upside down; reversed; to go backward; contrary to what one might expect; but; yet,亻,5.10,dao4,tao⁴,ㄉㄠˋ,daw,,次/下
+1142,142,4,道,道,dào,noun/measure word,名、量,"road; path; principle; truth; morality; reason; skill; method; Dao (of Daoism); to say; to speak; to talk; classifier for long thin things (rivers, cracks etc), barriers (walls, doors etc), questions (in an exam etc), commands, courses in a meal, steps in a process; (old) circuit (administrative division)",辶,5.56,dao4,tao⁴,ㄉㄠˋ,daw,条,
+1143,143,4,道路,道路,dào lù,noun,名,road; path; way,辶,5.06,dao4 lu4,tao⁴ lu⁴,ㄉㄠˋ ㄌㄨˋ,daw luh,条,
+1144,144,4,道歉,道歉,dào qiàn,verb,动,to apologize,辶,4.64,dao4 qian4,tao⁴ ch'ien⁴,ㄉㄠˋ ㄑㄧㄢˋ,daw chiann,,次/声
+1145,145,4,得意,得意,dé yì,adjective,形,proud of oneself; pleased with oneself; complacent,彳,3.95,de2 yi4,te² i⁴,ㄉㄜˊ ㄧˋ,der yih,,
+1146,146,4,登机,登機,dēng jī,verb,动,to board a plane,癶,3.72,deng1 ji1,teng¹ chi¹,ㄉㄥ ㄐㄧ,deng ji,,次
+1147,147,4(5),等,等,děng,particle/(noun/measure word),助、（名、量）,and so on; etc.; et al.; (used to end an enumeration); (bound form) class; rank; grade; (bound form) equal to; same as,⺮,6.33,deng3,teng³,ㄉㄥˇ,deeng,,
+1148,148,4,等到,等到,děng dào,preposition,介,to wait until; by the time when (sth is ready etc),⺮,4.44,deng3 dao4,teng³ tao⁴,ㄉㄥˇ ㄉㄠˋ,deeng daw,,
+1149,149,4,低,低,dī,adjective/verb,形、动,low; beneath; to lower (one's head); to let droop; to hang down; to incline,亻,5.21,di1,ti¹,ㄉㄧ,di,,下
+1150,150,4,低价,低價,dī jià,noun,名,low price,亻,3.90,di1 jia4,ti¹ chia⁴,ㄉㄧ ㄐㄧㄚˋ,di jiah,,
+1151,151,4,低温,低溫,dī wēn,noun,名,low temperature,亻,3.99,di1 wen1,ti¹ wen¹,ㄉㄧ ㄨㄣ,di uen,,
+1152,152,4,低于,低於,dī yú,verb,动,to be lower than,亻,4.43,di1 yu2,ti¹ yü²,ㄉㄧ ㄩˊ,di yu,,
+1153,153,4,底,底,dǐ,noun,名,"background; bottom; base; end (of the month, year etc); remnants; (math.) radix; base",广,4.52,di3,ti³,ㄉㄧˇ,dii,,
+1154,154,4,底下,底下,dǐ xia,noun,名,the location below sth; afterwards,广,4.23,di3 xia5,ti³ hsia,ㄉㄧˇ ㄒㄧㄚ˙,dii .shia,,
+1155,155,4,地球,地球,dì qiú,noun,名,the earth,土,5.01,di4 qiu2,ti⁴ ch'iu²,ㄉㄧˋ ㄑㄧㄡˊ,dih chyou,个,
+1156,156,4,地址,地址,dì zhǐ,noun,名,address,土,4.80,di4 zhi3,ti⁴ chih³,ㄉㄧˋ ㄓˇ,dih jyy,个,
+1157,157,4,点名,點名,diǎn míng,verb,动,roll call; to mention sb by name; (to call or praise or criticize sb) by name,灬,3.81,dian3 ming2,tien³ ming²,ㄉㄧㄢˇ ㄇㄧㄥˊ,dean ming,,次/遍
+1158,158,4,点头,點頭,diǎn tóu,verb,动,to nod,灬,3.82,dian3 tou2,tien³ t'ou²,ㄉㄧㄢˇ ㄊㄡˊ,dean tour,,下/次
+1159,159,4,电动车,電動車,diàn dòng chē,noun,名,"electric vehicle (commonly refers to e-bikes, scooters or electric cars)",曰,3.85,dian4 dong4 che1,tien⁴ tung⁴ ch'e¹,ㄉㄧㄢˋ ㄉㄨㄥˋ ㄔㄜ,diann donq che,辆,
+1160,160,4,电视剧,電視劇,diàn shì jù,noun,名,TV series; TV drama,曰,4.63,dian4 shi4 ju4,tien⁴ shih⁴ chü⁴,ㄉㄧㄢˋ ㄕˋ ㄐㄩˋ,diann shyh jiuh,部,
+1161,161,4,调查,調查,diào chá,verb,动,investigation; inquiry; to investigate; to survey; survey; (opinion) poll,讠,5.42,diao4 cha2,tiao⁴ ch'a²,ㄉㄧㄠˋ ㄔㄚˊ,diaw char,,次/番/下
+1162,162,4,掉,掉,diào,verb,动,"to fall; to drop; to lag behind; to lose; to go missing; to reduce; fall (in prices); to lose (value, weight etc); to wag; to swing; to turn; to change; to exchange; to swap; to show off; to shed (hair); (used after certain verbs to express completion, fulfillment, removal etc)",扌,4.93,diao4,tiao⁴,ㄉㄧㄠˋ,diaw,,次
+1163,163,4,订,訂,dìng,verb,动,to agree; to conclude; to draw up; to subscribe to (a newspaper etc); to order,讠,4.30,ding4,ting⁴,ㄉㄧㄥˋ,dinq,,次
+1164,164,4,定,定,dìng,verb,动,to set; to fix; to determine; to decide; to order,宀,5.05,ding4,ting⁴,ㄉㄧㄥˋ,dinq,,下/次
+1165,165,4,东部,東部,dōng bù,noun,名,the east; eastern part,一,4.80,dong1 bu4,tung¹ pu⁴,ㄉㄨㄥ ㄅㄨˋ,dong buh,,
+1166,166,4,动车,動車,dòng chē,noun,名,(PRC) (D- or C-class) high-speed train; power car,力,3.48,dong4 che1,tung⁴ ch'e¹,ㄉㄨㄥˋ ㄔㄜ,donq che,趟/列,
+1167,167,4,动作,動作,dòng zuò,noun,名,movement; motion; action; to act; to move,力,4.86,dong4 zuo4,tung⁴ tso⁴,ㄉㄨㄥˋ ㄗㄨㄛˋ,donq tzuoh,个,
+1168,168,4,读者,讀者,dú zhě,noun,名,reader,讠,4.88,du2 zhe3,tu² che³,ㄉㄨˊ ㄓㄜˇ,dwu jee,位/名/个,
+1169,169,4,堵车,堵車,dǔ chē,verb,动,traffic jam; (of traffic) to get congested,土,3.19,du3 che1,tu³ ch'e¹,ㄉㄨˇ ㄔㄜ,duu che,,次
+1170,170,4,肚子,肚子,dù zi,noun,名,belly; abdomen; stomach,⺼,4.31,du4 zi5,tu⁴ tzu,ㄉㄨˋ ㄗ˙,duh .tzy,个,
+1171,171,4,度假,度假,dù jià,verb,动,to go on holidays; to spend one's vacation,广,4.20,du4 jia4,tu⁴ chia⁴,ㄉㄨˋ ㄐㄧㄚˋ,duh jiah,,次
+1172,172,4,短信,短信,duǎn xìn,noun,名,text message; SMS,矢,4.18,duan3 xin4,tuan³ hsin⁴,ㄉㄨㄢˇ ㄒㄧㄣˋ,doan shinn,条,
+1173,173,4(5),队,隊,duì,noun/(measure word),名、（量）,squadron; team; group,阝,5.22,dui4,tui⁴,ㄉㄨㄟˋ,duey,个/支,
+1174,174,4,队员,隊員,duì yuán,noun,名,team member,阝,4.43,dui4 yuan2,tui⁴ yüan²,ㄉㄨㄟˋ ㄩㄢˊ,duey yuan,名/个,
+1175,175,4,队长,隊長,duì zhǎng,noun,名,captain; team leader,阝,4.52,dui4 zhang3,tui⁴ chang³,ㄉㄨㄟˋ ㄓㄤˇ,duey jaang,个/名/位,
+1176,176,4,对方,對方,duì fāng,noun,名,the other person; the other side; the other party,寸,5.00,dui4 fang1,tui⁴ fang¹,ㄉㄨㄟˋ ㄈㄤ,duey fang,,
+1177,177,4,对面,對面,duì miàn,noun,名,(sitting) opposite; across (the street); directly in front; to be face to face,寸,4.33,dui4 mian4,tui⁴ mien⁴,ㄉㄨㄟˋ ㄇㄧㄢˋ,duey miann,,
+1178,178,4,对于,對於,duì yú,preposition,介,regarding; as far as (sth) is concerned; with regard to,寸,5.63,dui4 yu2,tui⁴ yü²,ㄉㄨㄟˋ ㄩˊ,duey yu,,
+1179,179,4(7-9),顿,頓,dùn,measure word/(verb),量、（动）,"to stop; to pause; to arrange; to lay out; to kowtow; to stamp (one's foot); at once; classifier for meals, beatings, scoldings etc: time, bout, spell, meal",页,4.52,dun4,tun⁴,ㄉㄨㄣˋ,duenn,,下
+1180,180,4,多么,多麼,duō me,adverb,副,how (wonderful etc); what (a great idea etc); however (difficult it may be etc); (in interrogative sentences) how (much etc); to what extent,夕,4.89,duo1 me5,to¹ me,ㄉㄨㄛ ㄇㄜ˙,duo .me,,
+1181,181,4,多数,多數,duō shù,noun,名,majority; most,夕,5.05,duo1 shu4,to¹ shu⁴,ㄉㄨㄛ ㄕㄨˋ,duo shuh,,
+1182,182,4,多样,多樣,duō yàng,adjective,形,diverse; diversity; manifold,夕,4.19,duo1 yang4,to¹ yang⁴,ㄉㄨㄛ ㄧㄤˋ,duo yanq,,
+1183,183,4,儿童,兒童,ér tóng,noun,名,child,儿,5.11,er2 tong2,erh² t'ung²,ㄦˊ ㄊㄨㄥˊ,erl torng,个/名,
+1184,184,4,而,而,ér,conjunction,连,and; as well as; and so; but (not); yet (not); (indicates causal relation); (indicates change of state); (indicates contrast),而,6.36,er2,erh²,ㄦˊ,erl,,
+1185,185,4,发出,發出,fā chū,verb,动,"to issue (an order, decree etc); to send out; to dispatch; to produce (a sound); to let out (a laugh)",又,5.02,fa1 chu1,fa¹ ch'u¹,ㄈㄚ ㄔㄨ,fa chu,,次
+1186,186,4,发送,發送,fā sòng,verb,动,to transmit; to dispatch; to issue (an official document or credential),又,4.38,fa1 song4,fa¹ sung⁴,ㄈㄚ ㄙㄨㄥˋ,fa sonq,,次
+1187,187,4,法,法,fǎ,noun,名,law; method; way; to emulate; (Buddhism) dharma; (abbr. for 法家) the Legalists; (physics) farad (abbr. for 法拉),氵,5.32,fa3,fa³,ㄈㄚˇ,faa,部,
+1188,188,4,法律,法律,fǎ lǜ,noun,名,law,氵,5.50,fa3 lü4,fa³ lü⁴,ㄈㄚˇ ㄌㄩˋ,faa liuh,部/条/套,
+1189,189,4,翻译,翻譯,fān yì,verb/noun,动、名,to translate; to interpret; translator; interpreter; translation; interpretation,羽,4.97,fan1 yi4,fan¹ i⁴,ㄈㄢ ㄧˋ,fan yih,个/位/名,次/遍/下
+1190,190,4,烦,煩,fán,adjective/verb,形、动,to feel vexed; to bother; to trouble; superfluous and confusing; edgy,火,4.23,fan2,fan²,ㄈㄢˊ,farn,,
+1191,191,4,烦恼,煩惱,fán nǎo,adjective,形,to be worried; to be distressed; worries,火,4.29,fan2 nao3,fan² nao³,ㄈㄢˊ ㄋㄠˇ,farn nao,,
+1192,192,4,反对,反對,fǎn duì,verb,动,to oppose; to be against; to object to,又,5.34,fan3 dui4,fan³ tui⁴,ㄈㄢˇ ㄉㄨㄟˋ,faan duey,,次
+1193,193,4,方面,方面,fāng miàn,noun,名,respect; aspect; field; side,方,5.46,fang1 mian4,fang¹ mien⁴,ㄈㄤ ㄇㄧㄢˋ,fang miann,个,
+1194,194,4,方式,方式,fāng shì,noun,名,way; manner; style; mode; pattern,方,5.62,fang1 shi4,fang¹ shih⁴,ㄈㄤ ㄕˋ,fang shyh,种/个,
+1195,195,4,房东,房東,fáng dōng,noun,名,landlord,户,3.86,fang2 dong1,fang² tung¹,ㄈㄤˊ ㄉㄨㄥ,farng dong,个/位,
+1196,196,4,房租,房租,fáng zū,noun,名,rent for a room or house,户,3.92,fang2 zu1,fang² tsu¹,ㄈㄤˊ ㄗㄨ,farng tzu,笔,
+1197,197,4,放弃,放棄,fàng qì,verb,动,to renounce; to abandon; to give up,攵,5.07,fang4 qi4,fang⁴ ch'i⁴,ㄈㄤˋ ㄑㄧˋ,fanq chih,,次
+1198,198,4,放松,放鬆,fàng sōng,verb,动,to relax; to slacken; to loosen,攵,4.41,fang4 song1,fang⁴ sung¹,ㄈㄤˋ ㄙㄨㄥ,fanq song,,下/次
+1199,199,4,费,費,fèi,noun/verb,名、动,to cost; to spend; fee; wasteful; expenses,贝,4.80,fei4,fei⁴,ㄈㄟˋ,fey,笔,
+1200,200,4,费用,費用,fèi yong,noun,名,cost; expenditure; expense,贝,4.88,fei4 yong5,fei⁴ yung,ㄈㄟˋ ㄩㄥ˙,fey .iong,笔/项/个,
+1201,201,4,分数,分數,fēn shù,noun,名,(exam) grade; mark; score; fraction,刀,4.12,fen1 shu4,fen¹ shu⁴,ㄈㄣ ㄕㄨˋ,fen shuh,个,
+1202,202,4,分为,分為,fēn wéi,verb,动,to divide sth into (parts); to subdivide,刀,4.75,fen1 wei2,fen¹ wei²,ㄈㄣ ㄨㄟˊ,fen wei,,
+1203,203,4,份,份,fèn,measure word,量,"classifier for gifts, newspaper, magazine, papers, reports, contracts etc; variant of 分",亻,4.93,fen4,fen⁴,ㄈㄣˋ,fenn,,
+1204,204,4,丰富,豐富,fēng fù,adjective,形,to enrich; rich; plentiful; abundant,丨,5.04,feng1 fu4,feng¹ fu⁴,ㄈㄥ ㄈㄨˋ,feng fuh,,
+1205,205,4,风景,風景,fēng jǐng,noun,名,scenery; landscape,风,4.42,feng1 jing3,feng¹ ching³,ㄈㄥ ㄐㄧㄥˇ,feng jiing,道/处/片,
+1206,206,4,否则,否則,fǒu zé,conjunction,连,otherwise; if not; or (else),口,4.99,fou3 ze2,fou³ tse²,ㄈㄡˇ ㄗㄜˊ,foou tzer,,
+1207,207,4,符合,符合,fú hé,verb,动,in keeping with; in accordance with; tallying with; in line with; to agree with; to accord with; to conform to; to correspond with; to manage; to handle,⺮,4.93,fu2 he2,fu² ho²,ㄈㄨˊ ㄏㄜˊ,fwu her,,
+1208,208,4,幅,幅,fú,measure word,量,width; roll; classifier for textiles or pictures,巾,4.25,fu2,fu²,ㄈㄨˊ,fwu,,
+1209,209,4,父母,父母,fù mǔ,noun,名,father and mother; parents,父,5.07,fu4 mu3,fu⁴ mu³,ㄈㄨˋ ㄇㄨˇ,fuh muu,对/位,
+1210,210,4,父女,父女,fù nǚ,noun,名,father and daughter,父,3.46,fu4 nü3,fu⁴ nü³,ㄈㄨˋ ㄋㄩˇ,fuh neu,对,
+1211,211,4,父亲,父親,fù qīn,noun,名,father; also pr. [fù qin],父,5.29,fu4 qin1,fu⁴ ch'in¹,ㄈㄨˋ ㄑㄧㄣ,fuh chin,个/位,
+1212,212,4,父子,父子,fù zǐ,noun,名,father and son,父,4.09,fu4 zi3,fu⁴ tzu³,ㄈㄨˋ ㄗˇ,fuh tzyy,对,
+1213,213,4,付,付,fù,verb,动,to pay; to hand over to; classifier for pairs or sets of things,亻,4.50,fu4,fu⁴,ㄈㄨˋ,fuh,,次/下
+1214,214,4,负责,負責,fù zé,verb/adjective,动、形,to be in charge of; to take responsibility for; to be to blame; conscientious,贝,5.40,fu4 ze2,fu⁴ tse²,ㄈㄨˋ ㄗㄜˊ,fuh tzer,,
+1215,215,4,负责人,負責人,fù zé rén,noun,名,person in charge,贝,4.71,fu4 ze2 ren2,fu⁴ tse² jen²,ㄈㄨˋ ㄗㄜˊ ㄖㄣˊ,fuh tzer ren,位/名/个,
+1216,216,4,复印,複印,fù yìn,verb,动,to photocopy; to duplicate a document,夊,3.42,fu4 yin4,fu⁴ yin⁴,ㄈㄨˋ ㄧㄣˋ,fuh yinn,,次/下
+1217,217,4,复杂,複雜,fù zá,adjective,形,complicated; complex,夊,5.00,fu4 za2,fu⁴ tsa²,ㄈㄨˋ ㄗㄚˊ,fuh tzar,,
+1218,218,4,改,改,gǎi,verb,动,to change; to alter; to transform; to correct,攵,5.03,gai3,kai³,ㄍㄞˇ,gae,,次/遍/下
+1219,219,4,改变,改變,gǎi biàn,verb,动,to change; to alter; to transform,攵,5.47,gai3 bian4,kai³ pien⁴,ㄍㄞˇ ㄅㄧㄢˋ,gae biann,,次/下
+1220,220,4(5),干,乾,gān,adjective/(noun),形、（名）,dry; dried food; empty; hollow,十,5.52,gan1,kan¹,ㄍㄢ,gan,,
+1221,221,4,干杯,乾杯,gān bēi,verb,动,to drink a toast; Cheers! (proposing a toast); Here's to you!; Bottoms up!; lit. dry cup,十,3.06,gan1 bei1,kan¹ pei¹,ㄍㄢ ㄅㄟ,gan bei,,次
+1222,222,4,赶,趕,gǎn,verb,动,to overtake; to catch up with; to hurry; to rush; to try to catch (the bus etc); to drive (cattle etc) forward; to drive (sb) away; to avail oneself of (an opportunity); until; by (a certain time),走,4.56,gan3,kan³,ㄍㄢˇ,gaan,,次
+1223,223,4,赶紧,趕緊,gǎn jǐn,adverb,副,hurriedly; without delay,走,4.56,gan3 jin3,kan³ chin³,ㄍㄢˇ ㄐㄧㄣˇ,gaan jiin,,
+1224,224,4,赶快,趕快,gǎn kuài,adverb,副,quickly; at once,走,4.55,gan3 kuai4,kan³ k'uai⁴,ㄍㄢˇ ㄎㄨㄞˋ,gaan kuay,,
+1225,225,4,赶上,趕上,gǎn shàng,verb,动,to keep up with; to catch up with; to overtake; to chance upon; in time for,走,4.11,gan3 shang4,kan³ shang⁴,ㄍㄢˇ ㄕㄤˋ,gaan shanq,,次
+1226,226,4,敢,敢,gǎn,verb,动,to dare; daring; (polite) may I venture,攵,4.84,gan3,kan³,ㄍㄢˇ,gaan,,
+1227,227,4,感,感,gǎn,suffix,后缀,to feel; to move; to touch; to affect; feeling; emotion; (suffix) sense of ~,心,4.77,gan3,kan³,ㄍㄢˇ,gaan,,
+1228,228,4,感动,感動,gǎn dòng,adjective/verb,形、动,to move (sb); to touch (sb emotionally); moving,心,4.48,gan3 dong4,kan³ tung⁴,ㄍㄢˇ ㄉㄨㄥˋ,gaan donq,,次
+1229,229,4,感觉,感覺,gǎn jué,noun/verb,名、动,feeling; impression; sensation; to feel; to perceive,心,5.44,gan3 jue2,kan³ chüeh²,ㄍㄢˇ ㄐㄩㄝˊ,gaan jyue,种/个,下
+1230,230,4,感情,感情,gǎn qíng,noun,名,emotion; sentiment; affection; feelings between two persons,心,4.81,gan3 qing2,kan³ ch'ing²,ㄍㄢˇ ㄑㄧㄥˊ,gaan chyng,种/段/份,
+1231,231,4,感人,感人,gǎn rén,adjective,形,touching; moving,心,3.88,gan3 ren2,kan³ jen²,ㄍㄢˇ ㄖㄣˊ,gaan ren,,
+1232,232,4,感受,感受,gǎn shòu,verb/noun,动、名,to sense; perception; to feel (through the senses); to experience; a feeling; an impression; an experience,心,4.97,gan3 shou4,kan³ shou⁴,ㄍㄢˇ ㄕㄡˋ,gaan show,种/个,下/次
+1233,233,4,感谢,感謝,gǎn xiè,verb,动,(express) thanks; gratitude; grateful; thankful; thanks,心,5.06,gan3 xie4,kan³ hsieh⁴,ㄍㄢˇ ㄒㄧㄝˋ,gaan shieh,,下/番
+1234,234,4,干活儿,幹活兒,gàn huó r,verb,动,erhua variant of 干活; (coll.) to work; (coll.) to be employed,十,3.97,gan4 huo2 r5,kan⁴ huo² erh,ㄍㄢˋ ㄏㄨㄛˊ ㄦ˙,gann hwo .el,,次
+1235,235,4,钢琴,鋼琴,gāng qín,noun,名,piano,钅,4.35,gang1 qin2,kang¹ ch'in²,ㄍㄤ ㄑㄧㄣˊ,gang chyn,架/台,
+1236,236,4,高价,高價,gāo jià,noun,名,high price,高,3.84,gao1 jia4,kao¹ chia⁴,ㄍㄠ ㄐㄧㄚˋ,gau jiah,,
+1237,237,4,高考,高考,gāo kǎo,noun,名,college entrance exam (especially as abbr. for 普通高等学校招生全国统一考试); (Tw) entrance exam for senior government service posts (abbr. for 公务人员高等考试),高,4.32,gao1 kao3,kao¹ k'ao³,ㄍㄠ ㄎㄠˇ,gau kao,次/场,
+1238,238,4,高速,高速,gāo sù,adjective,形,high speed; expressway (abbr. for 高速公路),高,4.74,gao1 su4,kao¹ su⁴,ㄍㄠ ㄙㄨˋ,gau suh,,
+1239,239,4,高温,高溫,gāo wēn,noun,名,high temperature,高,4.23,gao1 wen1,kao¹ wen¹,ㄍㄠ ㄨㄣ,gau uen,,
+1240,240,4,高于,高於,gāo yú,verb,动,greater than; to exceed,高,4.30,gao1 yu2,kao¹ yü²,ㄍㄠ ㄩˊ,gau yu,,
+1241,241,4,胳膊,胳膊,gē bo,noun,名,arm,⺼,3.85,ge1 bo5,ko¹ po,ㄍㄜ ㄅㄛ˙,ge .bo,只/条/双,
+1242,242,4,歌声,歌聲,gē shēng,noun,名,singing voice; fig. original voice of a poet,欠,4.11,ge1 sheng1,ko¹ sheng¹,ㄍㄜ ㄕㄥ,ge sheng,阵/片,
+1243,243,4,歌手,歌手,gē shǒu,noun,名,singer,欠,4.65,ge1 shou3,ko¹ shou³,ㄍㄜ ㄕㄡˇ,ge shoou,位/名/个,
+1244,244,4,各,各,gè,pronoun/adverb,代、副,each; every,口,5.47,ge4,ko⁴,ㄍㄜˋ,geh,,
+1245,245,4,各地,各地,gè dì,noun,名,in all parts of (a country); various regions,口,5.06,ge4 di4,ko⁴ ti⁴,ㄍㄜˋ ㄉㄧˋ,geh dih,,
+1246,246,4,各个,各個,gè gè,pronoun/adverb,代、副,"every; various; separately, one by one",口,4.91,ge4 ge4,ko⁴ ko⁴,ㄍㄜˋ ㄍㄜˋ,geh geh,,
+1247,247,4,各位,各位,gè wèi,pronoun,代,"everybody; all (guests, colleagues etc); all of you",口,4.91,ge4 wei4,ko⁴ wei⁴,ㄍㄜˋ ㄨㄟˋ,geh wey,,
+1248,248,4,各种,各種,gè zhǒng,pronoun,代,every kind of; all kinds of; various,口,5.42,ge4 zhong3,ko⁴ chung³,ㄍㄜˋ ㄓㄨㄥˇ,geh joong,,
+1249,249,4,更加,更加,gèng jiā,adverb,副,more (than sth else); even more,曰,5.19,geng4 jia1,keng⁴ chia¹,ㄍㄥˋ ㄐㄧㄚ,genq jia,,
+1250,250,4,工厂,工廠,gōng chǎng,noun,名,factory,工,4.89,gong1 chang3,kung¹ ch'ang³,ㄍㄨㄥ ㄔㄤˇ,gong chaang,家/座,
+1251,251,4,工人,工人,gōng rén,noun,名,worker,工,5.05,gong1 ren2,kung¹ jen²,ㄍㄨㄥ ㄖㄣˊ,gong ren,个/名,
+1252,252,4,工资,工資,gōng zī,noun,名,wages; pay,工,4.80,gong1 zi1,kung¹ tzu¹,ㄍㄨㄥ ㄗ,gong tzy,份/笔,
+1253,253,4,公共,公共,gōng gòng,adjective,形,public; common; communal,八,5.05,gong1 gong4,kung¹ kung⁴,ㄍㄨㄥ ㄍㄨㄥˋ,gong gonq,,
+1254,254,4,公里,公里,gōng lǐ,measure word,量,kilometer,八,5.07,gong1 li3,kung¹ li³,ㄍㄨㄥ ㄌㄧˇ,gong lii,,
+1255,255,4,公路,公路,gōng lù,noun,名,highway; road,八,4.81,gong1 lu4,kung¹ lu⁴,ㄍㄨㄥ ㄌㄨˋ,gong luh,条,
+1256,256,4,功夫,功夫,gōng fu,noun,名,skill; art; kung fu; labor; effort,力,4.39,gong1 fu5,kung¹ fu,ㄍㄨㄥ ㄈㄨ˙,gong .fu,番/身,
+1257,257,4,功课,功課,gōng kè,noun,名,homework; assignment; task; classwork; lesson; study,力,3.92,gong1 ke4,kung¹ k'o⁴,ㄍㄨㄥ ㄎㄜˋ,gong keh,门,
+1258,258,4,共,共,gòng,adverb,副,"common; general; to share; together; total; altogether; abbr. for 共产党, Communist party",八,5.30,gong4,kung⁴,ㄍㄨㄥˋ,gonq,,
+1259,259,4,共同,共同,gòng tóng,adjective,形,common; joint; jointly; together; collaborative,八,5.26,gong4 tong2,kung⁴ t'ung²,ㄍㄨㄥˋ ㄊㄨㄥˊ,gonq torng,,
+1260,260,4,购买,購買,gòu mǎi,verb,动,to purchase; to buy,贝,5.10,gou4 mai3,kou⁴ mai³,ㄍㄡˋ ㄇㄞˇ,gow mae,,次
+1261,261,4,购物,購物,gòu wù,verb,动,shopping,贝,4.54,gou4 wu4,kou⁴ wu⁴,ㄍㄡˋ ㄨˋ,gow wuh,,次
+1262,262,4,够,夠,gòu,verb/adverb,动、副,enough (sufficient); enough (too much); (coll.) (before adj.) really; (coll.) to reach by stretching out,夕,4.85,gou4,kou⁴,ㄍㄡˋ,gow,,
+1263,263,4,估计,估計,gū jì,verb,动,to estimate; to reckon; (coll.) to suppose,亻,4.95,gu1 ji4,ku¹ chi⁴,ㄍㄨ ㄐㄧˋ,gu jih,,下/次
+1264,264,4,姑娘,姑娘,gū niang,noun,名,girl; young woman; young lady; daughter; paternal aunt (old),女,4.72,gu1 niang5,ku¹ niang,ㄍㄨ ㄋㄧㄤ˙,gu .niang,个/位,
+1265,265,4,鼓励,鼓勵,gǔ lì,verb,动,to encourage,鼓,4.99,gu3 li4,ku³ li⁴,ㄍㄨˇ ㄌㄧˋ,guu lih,,次/下/番
+1266,266,4,故意,故意,gù yì,adverb,副,deliberately; on purpose,攵,4.51,gu4 yi4,ku⁴ i⁴,ㄍㄨˋ ㄧˋ,guh yih,,
+1267,267,4,顾客,顧客,gù kè,noun,名,customer; client,页,4.61,gu4 ke4,ku⁴ k'o⁴,ㄍㄨˋ ㄎㄜˋ,guh keh,位/名/个,
+1268,268,4,挂,掛,guà,verb,动,to hang or suspend (from a hook etc); to hang up (the phone); (of a line) to be dead; to be worried or concerned; to make a phone call (dialect); to register or record; classifier for sets or clusters of objects; (slang) to kill; to die; to be finished; to fail (an exam),扌,4.90,gua4,kua⁴,ㄍㄨㄚˋ,guah,,次/下
+1269,269,4,关键,關鍵,guān jiàn,noun/adjective,名、形,crucial point; crux; key; crucial; pivotal,丷,5.02,guan1 jian4,kuan¹ chien⁴,ㄍㄨㄢ ㄐㄧㄢˋ,guan jiann,个,
+1270,270,4,观看,觀看,guān kàn,verb,动,to watch; to view,见,4.72,guan1 kan4,kuan¹ k'an⁴,ㄍㄨㄢ ㄎㄢˋ,guan kann,,次/遍
+1271,271,4,观众,觀眾,guān zhòng,noun,名,spectators; audience; visitors (to an exhibition etc),见,4.93,guan1 zhong4,kuan¹ chung⁴,ㄍㄨㄢ ㄓㄨㄥˋ,guan jonq,名/位/个,
+1272,272,4(5),管,管,guǎn,verb/(noun/measure word),动、（名、量）,to take care (of); to control; to manage; to be in charge of; to look after; to run; to care about; tube; pipe; woodwind; classifier for tube-shaped objects; particle similar to 把 in 管...叫 constructions; writing brush; (coll.) to; towards,⺮,5.13,guan3,kuan³,ㄍㄨㄢˇ,goan,根,次/下
+1273,273,4,管理,管理,guǎn lǐ,verb,动,to supervise; to manage; to administer; management; administration,⺮,5.54,guan3 li3,kuan³ li³,ㄍㄨㄢˇ ㄌㄧˇ,goan lii,,
+1274,274,4,光,光,guāng,noun/adjective/verb/adverb,名、形、动、副,light; ray; bright; shiny; only; merely; used up; finished; to leave (a part of the body) uncovered,儿,4.97,guang1,kuang¹,ㄍㄨㄤ,guang,道/束,
+1275,275,4,广播,廣播,guǎng bō,verb/noun,动、名,broadcast; broadcasting; to broadcast; (formal) to propagate; to publicize,广,4.87,guang3 bo1,kuang³ po¹,ㄍㄨㄤˇ ㄅㄛ,goang bo,个/条,次/遍
+1276,276,4,广告,廣告,guǎng gào,noun,名,to advertise; a commercial; advertisement,广,5.10,guang3 gao4,kuang³ kao⁴,ㄍㄨㄤˇ ㄍㄠˋ,goang gaw,个/条/则,
+1277,277,4,逛,逛,guàng,verb,动,to stroll; to visit,辶,3.92,guang4,kuang⁴,ㄍㄨㄤˋ,guanq,,次/圈/趟
+1278,278,4,规定,規定,guī dìng,verb/noun,动、名,to stipulate; to specify; to prescribe; to fix (a price); to set (a quota); regulations; rules; provisions; stipulations,见,5.45,gui1 ding4,kuei¹ ting⁴,ㄍㄨㄟ ㄉㄧㄥˋ,guei dinq,项/条/个,
+1279,279,4,国籍,國籍,guó jí,noun,名,nationality,囗,4.32,guo2 ji2,kuo² chi²,ㄍㄨㄛˊ ㄐㄧˊ,gwo jyi,个,
+1280,280,4,国际,國際,guó jì,adjective/noun,形、名,international,囗,5.89,guo2 ji4,kuo² chi⁴,ㄍㄨㄛˊ ㄐㄧˋ,gwo jih,,
+1281,281,4,果汁,果汁,guǒ zhī,noun,名,fruit juice,木,3.65,guo3 zhi1,kuo³ chih¹,ㄍㄨㄛˇ ㄓ,guoo jy,杯/瓶,
+1282,282,4,过程,過程,guò chéng,noun,名,course of events; process,辶,5.50,guo4 cheng2,kuo⁴ ch'eng²,ㄍㄨㄛˋ ㄔㄥˊ,guoh cherng,个,
+1283,283,4,海洋,海洋,hǎi yáng,noun,名,ocean,氵,4.73,hai3 yang2,hai³ yang²,ㄏㄞˇ ㄧㄤˊ,hae yang,片/个,
+1284,284,4,害羞,害羞,hài xiū,adjective,形,shy; embarrassed; bashful,宀,3.95,hai4 xiu1,hai⁴ hsiu¹,ㄏㄞˋ ㄒㄧㄡ,hay shiou,,
+1285,285,4,寒假,寒假,hán jià,noun,名,winter vacation,宀,3.20,han2 jia4,han² chia⁴,ㄏㄢˊ ㄐㄧㄚˋ,harn jiah,个,
+1286,286,4,寒冷,寒冷,hán lěng,adjective,形,cold (climate); frigid; very cold,宀,4.01,han2 leng3,han² leng³,ㄏㄢˊ ㄌㄥˇ,harn leeng,,
+1287,287,4,喊,喊,hǎn,verb,动,to yell; to shout; to call out for (a person),口,4.53,han3,han³,ㄏㄢˇ,haan,,声/次/下
+1288,288,4,汗,汗,hàn,noun,名,"perspiration; sweat; to be speechless (out of helplessness, embarrassment etc) (Internet slang used as an interjection)",氵,4.16,han4,han⁴,ㄏㄢˋ,hann,滴/头/身,
+1289,289,4,航班,航班,háng bān,noun,名,(scheduled) flight; (scheduled) sailing,舟,4.36,hang2 ban1,hang² pan¹,ㄏㄤˊ ㄅㄢ,harng ban,个/趟/班,
+1290,290,4,好处,好處,hǎo chù,noun,名,benefit; advantage; merit; gain; profit; also pr. [hǎo chù],女,4.72,hao3 chu4,hao³ ch'u⁴,ㄏㄠˇ ㄔㄨˋ,hao chuh,个/种,
+1291,291,4,好好,好好,hǎo hǎo,adjective/adverb,形、副,well; carefully; nicely; properly,女,4.92,hao3 hao3,hao³ hao³,ㄏㄠˇ ㄏㄠˇ,hao hao,,
+1292,292,4,好笑,好笑,hǎo xiào,adjective,形,laughable; funny; ridiculous,女,4.00,hao3 xiao4,hao³ hsiao⁴,ㄏㄠˇ ㄒㄧㄠˋ,hao shiaw,,
+1293,293,4,合格,合格,hé gé,adjective,形,to meet the standard required; qualified; eligible (voter etc),口,4.40,he2 ge2,ho² ko²,ㄏㄜˊ ㄍㄜˊ,her ger,,
+1294,294,4,盒子,盒子,hé zi,noun,名,box; case,皿,4.10,he2 zi5,ho² tzu,ㄏㄜˊ ㄗ˙,her .tzy,个,
+1295,295,4,红包,紅包,hóng bāo,noun,名,money wrapped in red as a gift; bonus payment; kickback; bribe,纟,4.06,hong2 bao1,hung² pao¹,ㄏㄨㄥˊ ㄅㄠ,horng bau,个,
+1296,296,4,后悔,後悔,hòu huǐ,verb,动,to regret; to feel remorse,口,4.37,hou4 hui3,hou⁴ hui³,ㄏㄡˋ ㄏㄨㄟˇ,how hoei,,
+1297,297,4,厚,厚,hòu,adjective,形,thick; deep or profound; kind; generous; rich or strong in flavor; to favor; to stress,厂,4.20,hou4,hou⁴,ㄏㄡˋ,how,,
+1298,298,4,忽然,忽然,hū rán,adverb,副,suddenly; all of a sudden,心,4.22,hu1 ran2,hu¹ jan²,ㄏㄨ ㄖㄢˊ,hu ran,,
+1299,299,4,互联网,互聯網,hù lián wǎng,noun,名,Internet,二,5.00,hu4 lian2 wang3,hu⁴ lien² wang³,ㄏㄨˋ ㄌㄧㄢˊ ㄨㄤˇ,huh lian woang,,
+1300,300,4,互相,互相,hù xiāng,adverb,副,each other; mutually; mutual,二,4.81,hu4 xiang1,hu⁴ hsiang¹,ㄏㄨˋ ㄒㄧㄤ,huh shiang,,
+1301,301,4,护士,護士,hù shi,noun,名,nurse,扌,4.49,hu4 shi5,hu⁴ shih,ㄏㄨˋ ㄕ˙,huh .shy,个/名/位,
+1302,302,4,话剧,話劇,huà jù,noun,名,stage play; modern drama,讠,3.94,hua4 ju4,hua⁴ chü⁴,ㄏㄨㄚˋ ㄐㄩˋ,huah jiuh,场/部/台,
+1303,303,4,怀疑,懷疑,huái yí,verb,动,to doubt (sth); to be skeptical of; to have one's doubts; to harbor suspicions; to suspect that,忄,4.91,huai2 yi2,huai² i²,ㄏㄨㄞˊ ㄧˊ,hwai yi,,
+1304,304,4,坏处,壞處,huài chù,noun,名,harm; troubles,土,3.54,huai4 chu4,huai⁴ ch'u⁴,ㄏㄨㄞˋ ㄔㄨˋ,huay chuh,个,
+1305,305,4,环保,環保,huán bǎo,noun/adjective,名、形,environmental protection; environmentally friendly; abbr. for 环境保护,王,4.74,huan2 bao3,huan² pao³,ㄏㄨㄢˊ ㄅㄠˇ,hwan bao,,
+1306,306,4,换乘,換乘,huàn chéng,verb,动,"to change train (plane, bus etc); transfer between modes of transport",扌,3.14,huan4 cheng2,huan⁴ ch'eng²,ㄏㄨㄢˋ ㄔㄥˊ,huann cherng,,次
+1307,307,4,回复,回復,huí fù,verb,动,to reply; to recover; to return (to a previous condition); Re: in reply to (email),囗,4.23,hui2 fu4,hui² fu⁴,ㄏㄨㄟˊ ㄈㄨˋ,hwei fuh,,次/下
+1308,308,4,回信,回信,huí xìn,verb/noun,动、名,to reply; to write back; letter written in reply,囗,3.52,hui2 xin4,hui² hsin⁴,ㄏㄨㄟˊ ㄒㄧㄣˋ,hwei shinn,封,次
+1309,309,4,回忆,回憶,huí yì,verb,动,to recall; memories,囗,4.67,hui2 yi4,hui² i⁴,ㄏㄨㄟˊ ㄧˋ,hwei yih,,下/次/番
+1310,310,4,会员,會員,huì yuán,noun,名,member,人,4.81,hui4 yuan2,hui⁴ yüan²,ㄏㄨㄟˋ ㄩㄢˊ,huey yuan,个/名/位,
+1311,311,4,活,活,huó,verb/adjective/noun,动、形、名,to live; alive; living; work; workmanship,氵,5.03,huo2,huo²,ㄏㄨㄛˊ,hwo,个,
+1312,312,4,活动,活動,huó dòng,verb/noun,动、名,to exercise; to move about; to operate; to use connections (personal influence); loose; shaky; active; movable; activity; campaign; maneuver; behavior,氵,5.86,huo2 dong4,huo² tung⁴,ㄏㄨㄛˊ ㄉㄨㄥˋ,hwo donq,项/个,下/次
+1313,313,4,活泼,活潑,huó pō,adjective,形,lively; vivacious; brisk; active; (chemistry) reactive,氵,3.98,huo2 po1,huo² p'o¹,ㄏㄨㄛˊ ㄆㄛ,hwo po,,
+1314,314,4,火,火,huǒ,noun/adjective,名、形,fire; urgent; ammunition; fiery or flaming; internal heat (Chinese medicine); hot (popular); classifier for military units (old); Kangxi radical 86,火,4.65,huo3,huo³,ㄏㄨㄛˇ,huoo,团/把/场,
+1315,315,4,货,貨,huò,noun,名,goods; money; commodity,贝,4.55,huo4,huo⁴,ㄏㄨㄛˋ,huoh,批/件,
+1316,316,4,获得,獲得,huò dé,verb,动,to obtain; to receive; to get,艹,5.63,huo4 de2,huo⁴ te²,ㄏㄨㄛˋ ㄉㄜˊ,huoh der,,次
+1317,317,4,获奖,獲獎,huò jiǎng,verb,动,to win an award,艹,4.35,huo4 jiang3,huo⁴ chiang³,ㄏㄨㄛˋ ㄐㄧㄤˇ,huoh jeang,,次
+1318,318,4,获取,獲取,huò qǔ,verb,动,to gain; to get; to acquire,艹,4.67,huo4 qu3,huo⁴ ch'ü³,ㄏㄨㄛˋ ㄑㄩˇ,huoh cheu,,次
+1319,319,4,积极,積極,jī jí,adjective,形,active; energetic; vigorous; positive (outlook); proactive,禾,5.16,ji1 ji2,chi¹ chi²,ㄐㄧ ㄐㄧˊ,ji jyi,,
+1320,320,4,积累,積累,jī lěi,verb,动,to accumulate; accumulation; cumulative; cumulatively,禾,4.53,ji1 lei3,chi¹ lei³,ㄐㄧ ㄌㄟˇ,ji leei,,
+1321,321,4,基本,基本,jī běn,adjective/adverb,形、副,basic; fundamental; main; elementary,土,5.35,ji1 ben3,chi¹ pen³,ㄐㄧ ㄅㄣˇ,ji been,,
+1322,322,4,基本上,基本上,jī běn shàng,adverb,副,basically; on the whole,土,4.55,ji1 ben3 shang4,chi¹ pen³ shang⁴,ㄐㄧ ㄅㄣˇ ㄕㄤˋ,ji been shanq,,
+1323,323,4,基础,基礎,jī chǔ,noun,名,base; foundation; basis; basic; fundamental,土,5.40,ji1 chu3,chi¹ ch'u³,ㄐㄧ ㄔㄨˇ,ji chuu,个,
+1324,324,4,激动,激動,jī dòng,adjective/verb,形、动,to move emotionally; to stir up (emotions); to excite,氵,4.57,ji1 dong4,chi¹ tung⁴,ㄐㄧ ㄉㄨㄥˋ,ji donq,,
+1325,325,4,及时,及時,jí shí,adjective/adverb,形、副,timely; at the right time; promptly; without delay,又,4.80,ji2 shi2,chi² shih²,ㄐㄧˊ ㄕˊ,jyi shyr,,
+1326,326,4,即使,即使,jí shǐ,conjunction,连,even if; even though,卩,5.14,ji2 shi3,chi² shih³,ㄐㄧˊ ㄕˇ,jyi shyy,,
+1327,327,4,计划,計劃,jì huà,noun/verb,名、动,plan; project; program; to plan; to map out,讠,5.94,ji4 hua4,chi⁴ hua⁴,ㄐㄧˋ ㄏㄨㄚˋ,jih huah,个/项,下/次
+1328,328,4,记者,記者,jì zhě,noun,名,reporter; journalist,讠,5.54,ji4 zhe3,chi⁴ che³,ㄐㄧˋ ㄓㄜˇ,jih jee,名/位/个,
+1329,329,4,技术,技術,jì shù,noun,名,technology; technique; skill,扌,5.72,ji4 shu4,chi⁴ shu⁴,ㄐㄧˋ ㄕㄨˋ,jih shuh,门/种/项,
+1330,330,4,既,既,jì,adverb/conjunction,副、连,already; since; both... (and...),旡,5.09,ji4,chi⁴,ㄐㄧˋ,jih,,
+1331,331,4,既然,既然,jì rán,conjunction,连,since; as; this being the case,旡,4.82,ji4 ran2,chi⁴ jan²,ㄐㄧˋ ㄖㄢˊ,jih ran,,
+1332,332,4,继续,繼續,jì xù,verb,动,to continue; to proceed with; to go on with,纟,5.64,ji4 xu4,chi⁴ hsü⁴,ㄐㄧˋ ㄒㄩˋ,jih shiuh,,
+1333,333,4,寄,寄,jì,verb,动,to send; to mail; to entrust; to depend on; to attach oneself to; to live (in a house); to lodge; foster (son etc),宀,4.41,ji4,chi⁴,ㄐㄧˋ,jih,,次
+1334,334,4,加班,加班,jiā bān,verb,动,to work overtime,力,3.88,jia1 ban1,chia¹ pan¹,ㄐㄧㄚ ㄅㄢ,jia ban,,次
+1335,335,4,加快,加快,jiā kuài,verb,动,to accelerate; to speed up,力,4.60,jia1 kuai4,chia¹ k'uai⁴,ㄐㄧㄚ ㄎㄨㄞˋ,jia kuay,,
+1336,336,4,加强,加強,jiā qiáng,verb,动,to reinforce; to strengthen; to enhance,力,5.20,jia1 qiang2,chia¹ ch'iang²,ㄐㄧㄚ ㄑㄧㄤˊ,jia chyang,,
+1337,337,4,加入,加入,jiā rù,verb,动,to become a member; to join; to mix into; to participate in; to add in,力,5.34,jia1 ru4,chia¹ ju⁴,ㄐㄧㄚ ㄖㄨˋ,jia ruh,,次
+1338,338,4,加上,加上,jiā shàng,conjunction,连,plus; to put in; to add; to add on; to add into; in addition; on top of that,力,4.97,jia1 shang4,chia¹ shang⁴,ㄐㄧㄚ ㄕㄤˋ,jia shanq,,
+1339,339,4,加油,加油,jiā yóu,verb,动,to add oil; to top up with gas; to refuel; to accelerate; to step on the gas; (fig.) to make an extra effort; to cheer sb on,力,4.66,jia1 you2,chia¹ yu²,ㄐㄧㄚ ㄧㄡˊ,jia you,,次/把
+1340,340,4,加油站,加油站,jiā yóu zhàn,noun,名,gas station,力,3.92,jia1 you2 zhan4,chia¹ yu² chan⁴,ㄐㄧㄚ ㄧㄡˊ ㄓㄢˋ,jia you jann,个/家,
+1341,341,4,家具,家具,jiā jù,noun,名,furniture,宀,4.09,jia1 ju4,chia¹ chü⁴,ㄐㄧㄚ ㄐㄩˋ,jia jiuh,件/套,
+1342,342,4,家庭,家庭,jiā tíng,noun,名,family; household,宀,5.40,jia1 ting2,chia¹ t'ing²,ㄐㄧㄚ ㄊㄧㄥˊ,jia tyng,个/户,
+1343,343,4,家乡,家鄉,jiā xiāng,noun,名,hometown; native place,宀,4.40,jia1 xiang1,chia¹ hsiang¹,ㄐㄧㄚ ㄒㄧㄤ,jia shiang,个,
+1344,344,4,家长,家長,jiā zhǎng,noun,名,head of a household; family head; patriarch; parent or guardian of a child,宀,4.81,jia1 zhang3,chia¹ chang³,ㄐㄧㄚ ㄓㄤˇ,jia jaang,位/个/名,
+1345,345,4,假,假,jiǎ,adjective,形,fake; false; artificial; to borrow; if; suppose,亻,5.04,jia3,chia³,ㄐㄧㄚˇ,jea,,
+1346,346,4,价格,價格,jià gé,noun,名,price,亻,5.32,jia4 ge2,chia⁴ ko²,ㄐㄧㄚˋ ㄍㄜˊ,jiah ger,个,
+1347,347,4,价钱,價錢,jià qián,noun,名,price,亻,4.28,jia4 qian2,chia⁴ ch'ien²,ㄐㄧㄚˋ ㄑㄧㄢˊ,jiah chyan,个,
+1348,348,4,假日,假日,jià rì,noun,名,holiday; non-working day,亻,3.94,jia4 ri4,chia⁴ jih⁴,ㄐㄧㄚˋ ㄖˋ,jiah ryh,个,
+1349,349,4,减,減,jiǎn,verb,动,to lower; to decrease; to reduce; to subtract; to diminish,冫,4.40,jian3,chien³,ㄐㄧㄢˇ,jean,,次
+1350,350,4,减轻,減輕,jiǎn qīng,verb,动,to lighten; to ease; to alleviate,冫,4.35,jian3 qing1,chien³ ch'ing¹,ㄐㄧㄢˇ ㄑㄧㄥ,jean ching,,
+1351,351,4,减少,減少,jiǎn shǎo,verb,动,to lessen; to decrease; to reduce; to lower,冫,5.17,jian3 shao3,chien³ shao³,ㄐㄧㄢˇ ㄕㄠˇ,jean shao,,次
+1352,352,4,建议,建議,jiàn yì,verb/noun,动、名,to propose; to suggest; to recommend; proposal; suggestion; recommendation,廴,5.32,jian4 yi4,chien⁴ i⁴,ㄐㄧㄢˋ ㄧˋ,jiann yih,个/条/项,次
+1353,353,4,健身,健身,jiàn shēn,verb,动,to exercise; to keep fit; to work out; physical exercise,亻,4.18,jian4 shen1,chien⁴ shen¹,ㄐㄧㄢˋ ㄕㄣ,jiann shen,,次
+1354,354,4,健身房,健身房,jiàn shēn fáng,noun,名,gym; gymnasium,亻,3.66,jian4 shen1 fang2,chien⁴ shen¹ fang²,ㄐㄧㄢˋ ㄕㄣ ㄈㄤˊ,jiann shen farng,家/个,
+1355,355,4,江,江,jiāng,noun,名,river,氵,4.40,jiang1,chiang¹,ㄐㄧㄤ,jiang,条/道,
+1356,356,4,将,將,jiāng,preposition/adverb,介、副,"will; shall; to use; to take; to checkmate; just a short while ago; (introduces object of main verb, used in the same way as 把)",丬,6.29,jiang1,chiang¹,ㄐㄧㄤ,jiang,,
+1357,357,4,将来,將來,jiāng lái,noun,名,in the future; future; the future,丬,4.71,jiang1 lai2,chiang¹ lai²,ㄐㄧㄤ ㄌㄞˊ,jiang lai,,
+1358,358,4,将要,將要,jiāng yào,adverb,副,will; shall; to be going to,丬,4.13,jiang1 yao4,chiang¹ yao⁴,ㄐㄧㄤ ㄧㄠˋ,jiang yaw,,
+1359,359,4(5),奖,獎,jiǎng,noun/(verb),名、（动）,prize; award; encouragement,大,5.06,jiang3,chiang³,ㄐㄧㄤˇ,jeang,个,
+1360,360,4,奖金,獎金,jiǎng jīn,noun,名,premium; award money; bonus,大,4.49,jiang3 jin1,chiang³ chin¹,ㄐㄧㄤˇ ㄐㄧㄣ,jeang jin,笔/份,
+1361,361,4,奖学金,獎學金,jiǎng xué jīn,noun,名,scholarship,大,4.10,jiang3 xue2 jin1,chiang³ hsüeh² chin¹,ㄐㄧㄤˇ ㄒㄩㄝˊ ㄐㄧㄣ,jeang shyue jin,笔,
+1362,362,4,降,降,jiàng,verb,动,to drop; to fall; to come down; to descend,阝,4.60,jiang4,chiang⁴,ㄐㄧㄤˋ,jianq,,次
+1363,363,4,降低,降低,jiàng dī,verb,动,to reduce; to lower; to bring down,阝,4.92,jiang4 di1,chiang⁴ ti¹,ㄐㄧㄤˋ ㄉㄧ,jianq di,,次
+1364,364,4,降价,降價,jiàng jià,verb,动,to cut the price; to drive down the price; to get cheaper,阝,3.92,jiang4 jia4,chiang⁴ chia⁴,ㄐㄧㄤˋ ㄐㄧㄚˋ,jianq jiah,,次
+1365,365,4,降落,降落,jiàng luò,verb,动,to descend; to land,阝,4.18,jiang4 luo4,chiang⁴ lo⁴,ㄐㄧㄤˋ ㄌㄨㄛˋ,jianq luoh,,次
+1366,366,4,降温,降溫,jiàng wēn,verb,动,"to become cooler; to lower the temperature; cooling; (of interest, activity etc) to decline",阝,3.74,jiang4 wen1,chiang⁴ wen¹,ㄐㄧㄤˋ ㄨㄣ,jianq uen,,次
+1367,367,4(7-9),交,交,jiāo,verb/(noun),动、（名）,to hand over; to deliver; to pay (money); to turn over; to make friends; to intersect (lines); variant of 跤,亠,4.85,jiao1,chiao¹,ㄐㄧㄠ,jiau,,次/下
+1368,368,4,交警,交警,jiāo jǐng,noun,名,traffic police (abbr. for 交通警察),亠,3.75,jiao1 jing3,chiao¹ ching³,ㄐㄧㄠ ㄐㄧㄥˇ,jiau jiing,名/个/位,
+1369,369,4,交流,交流,jiāo liú,verb,动,to exchange; exchange; communication; interaction; to have social contact (with sb),亠,5.12,jiao1 liu2,chiao¹ liu²,ㄐㄧㄠ ㄌㄧㄡˊ,jiau liou,,次/下/番
+1370,370,4,交通,交通,jiāo tōng,noun,名,to be connected; traffic; transportation; communications; liaison,亠,5.13,jiao1 tong1,chiao¹ t'ung¹,ㄐㄧㄠ ㄊㄨㄥ,jiau tong,,
+1371,371,4,郊区,郊區,jiāo qū,noun,名,suburban district; outskirts; suburbs,阝,4.22,jiao1 qu1,chiao¹ ch'ü¹,ㄐㄧㄠ ㄑㄩ,jiau chiu,个,
+1372,372,4,骄傲,驕傲,jiāo ào,adjective/noun,形、名,pride; arrogance; conceited; proud of sth,马,4.55,jiao1 ao4,chiao¹ ao⁴,ㄐㄧㄠ ㄠˋ,jiau aw,,
+1373,373,4,叫作,叫作,jiào zuò,verb,动,to call; to be called,口,3.66,jiao4 zuo4,chiao⁴ tso⁴,ㄐㄧㄠˋ ㄗㄨㄛˋ,jiaw tzuoh,,
+1374,374,4,教练,教練,jiào liàn,noun,名,instructor; sports coach; trainer,攵,4.58,jiao4 lian4,chiao⁴ lien⁴,ㄐㄧㄠˋ ㄌㄧㄢˋ,jiaw liann,个/位/名,
+1375,375,4,教师,教師,jiào shī,noun,名,teacher,攵,5.20,jiao4 shi1,chiao⁴ shih¹,ㄐㄧㄠˋ ㄕ,jiaw shy,名/位/个,
+1376,376,4,教授,教授,jiào shòu,noun,名,professor; to instruct; to lecture on,攵,5.11,jiao4 shou4,chiao⁴ shou⁴,ㄐㄧㄠˋ ㄕㄡˋ,jiaw show,个/位,
+1377,377,4,教学,教學,jiào xué,noun,名,teaching; instruction,攵,4.93,jiao4 xue2,chiao⁴ hsüeh²,ㄐㄧㄠˋ ㄒㄩㄝˊ,jiaw shyue,,
+1378,378,4,教育,教育,jiào yù,noun/verb,名、动,to educate; to teach; education,攵,5.63,jiao4 yu4,chiao⁴ yü⁴,ㄐㄧㄠˋ ㄩˋ,jiaw yuh,种,次/顿/番
+1379,379,4,接受,接受,jiē shòu,verb,动,to accept; to receive,扌,5.47,jie1 shou4,chieh¹ shou⁴,ㄐㄧㄝ ㄕㄡˋ,jie show,,次
+1380,380,4,接着,接著,jiē zhe,verb/adverb,动、副,to catch and hold on; to continue; to go on to do sth; to follow; to carry on; then; after that; subsequently; to proceed; to ensue; in turn; in one's turn,扌,4.73,jie1 zhe5,chieh¹ che,ㄐㄧㄝ ㄓㄜ˙,jie .je,,
+1381,381,4,街道,街道,jiē dào,noun,名,street; subdistrict; residential district,行,4.75,jie1 dao4,chieh¹ tao⁴,ㄐㄧㄝ ㄉㄠˋ,jie daw,条,
+1382,382,4,节假日,節假日,jié jià rì,noun,名,public holiday,艹,3.65,jie2 jia4 ri4,chieh² chia⁴ jih⁴,ㄐㄧㄝˊ ㄐㄧㄚˋ ㄖˋ,jye jiah ryh,个,
+1383,383,4,节约,節約,jié yuē,verb,动,to economize; to conserve (resources); economy; frugal,艹,4.16,jie2 yue1,chieh² yüeh¹,ㄐㄧㄝˊ ㄩㄝ,jye iue,,
+1384,384,4,结果,結果,jié guǒ,noun/conjunction,名、连,outcome; result; conclusion; in the end; as a result; to kill; to dispatch,纟,5.67,jie2 guo3,chieh² kuo³,ㄐㄧㄝˊ ㄍㄨㄛˇ,jye guoo,个/种,
+1385,385,4,结账,結賬,jié zhàng,verb,动,to pay the bill; to settle accounts; also written 结帐,纟,3.17,jie2 zhang4,chieh² chang⁴,ㄐㄧㄝˊ ㄓㄤˋ,jye janq,,次/下
+1386,386,4,解释,解釋,jiě shì,verb,动,explanation; to explain; to interpret; to resolve,角,5.30,jie3 shi4,chieh³ shih⁴,ㄐㄧㄝˇ ㄕˋ,jiee shyh,,下/遍/番
+1387,387,4,今后,今後,jīn hòu,noun,名,hereafter; henceforth; in the future; from now on,人,4.59,jin1 hou4,chin¹ hou⁴,ㄐㄧㄣ ㄏㄡˋ,jin how,,
+1388,388,4,仅,僅,jǐn,adverb,副,barely; only; merely,亻,5.17,jin3,chin³,ㄐㄧㄣˇ,jiin,,
+1389,389,4,仅仅,僅僅,jǐn jǐn,adverb,副,barely; only; merely; only (this and nothing more),亻,4.74,jin3 jin3,chin³ chin³,ㄐㄧㄣˇ ㄐㄧㄣˇ,jiin jiin,,
+1390,390,4,尽管,儘管,jǐn guǎn,adverb/conjunction,副、连,"despite; although; even though; in spite of; unhesitatingly; do not hesitate (to ask, complain etc); (go ahead and do it) without hesitating",尸,5.15,jin3 guan3,chin³ kuan³,ㄐㄧㄣˇ ㄍㄨㄢˇ,jiin goan,,
+1391,391,4,紧张,緊張,jǐn zhāng,adjective,形,nervous; keyed up; intense; tense; strained; in short supply; scarce,糸,4.94,jin3 zhang1,chin³ chang¹,ㄐㄧㄣˇ ㄓㄤ,jiin jang,,
+1392,392,4,进入,進入,jìn rù,verb,动,to enter; to join; to go into,辶,5.54,jin4 ru4,chin⁴ ju⁴,ㄐㄧㄣˋ ㄖㄨˋ,jinn ruh,,次
+1393,393,4,进行,進行,jìn xíng,verb,动,to advance; to conduct; underway; in progress; to do; to carry out; to carry on; to execute,辶,5.97,jin4 xing2,chin⁴ hsing²,ㄐㄧㄣˋ ㄒㄧㄥˊ,jinn shyng,,
+1394,394,4,禁止,禁止,jìn zhǐ,verb,动,to prohibit; to forbid; to ban,示,4.90,jin4 zhi3,chin⁴ chih³,ㄐㄧㄣˋ ㄓˇ,jinn jyy,,
+1395,395,4,京剧,京劇,jīng jù,noun,名,Beijing opera,亠,3.75,jing1 ju4,ching¹ chü⁴,ㄐㄧㄥ ㄐㄩˋ,jing jiuh,场/出,
+1396,396,4(5),经济,經濟,jīng jì,noun/(adjective),名、（形）,economy; economic,纟,5.87,jing1 ji4,ching¹ chi⁴,ㄐㄧㄥ ㄐㄧˋ,jing jih,,
+1397,397,4,经历,經歷,jīng lì,verb/noun,动、名,experience; to experience; to go through,纟,5.17,jing1 li4,ching¹ li⁴,ㄐㄧㄥ ㄌㄧˋ,jing lih,次/段/个,次
+1398,398,4,经验,經驗,jīng yàn,noun,名,experience; to experience,纟,5.33,jing1 yan4,ching¹ yen⁴,ㄐㄧㄥ ㄧㄢˋ,jing yann,条/种,
+1399,399,4,精彩,精彩,jīng cǎi,adjective,形,wonderful; marvelous; brilliant,米,4.57,jing1 cai3,ching¹ ts'ai³,ㄐㄧㄥ ㄘㄞˇ,jing tsae,,
+1400,400,4,景点,景點,jǐng diǎn,noun,名,tourist attraction; scenic spot,日,4.28,jing3 dian3,ching³ tien³,ㄐㄧㄥˇ ㄉㄧㄢˇ,jiing dean,个/处,
+1401,401,4,景区,景區,jǐng qū,noun,名,scenic area,日,4.25,jing3 qu1,ching³ ch'ü¹,ㄐㄧㄥˇ ㄑㄩ,jiing chiu,个,
+1402,402,4,景色,景色,jǐng sè,noun,名,scenery; scene; landscape; view,日,3.91,jing3 se4,ching³ se⁴,ㄐㄧㄥˇ ㄙㄜˋ,jiing seh,片/番,
+1403,403,4,警察,警察,jǐng chá,noun,名,police; police officer,言,5.31,jing3 cha2,ching³ ch'a²,ㄐㄧㄥˇ ㄔㄚˊ,jiing char,个/名/位,
+1404,404,4,竞争,競爭,jìng zhēng,verb,动,to compete; competition,立,4.94,jing4 zheng1,ching⁴ cheng¹,ㄐㄧㄥˋ ㄓㄥ,jinq jeng,,次
+1405,405,4,竟然,竟然,jìng rán,adverb,副,unexpectedly; to one's surprise; in spite of everything; in that crazy way; actually; to go as far as to,立,4.84,jing4 ran2,ching⁴ jan²,ㄐㄧㄥˋ ㄖㄢˊ,jinq ran,,
+1406,406,4,镜子,鏡子,jìng zi,noun,名,mirror,钅,4.20,jing4 zi5,ching⁴ tzu,ㄐㄧㄥˋ ㄗ˙,jinq .tzy,面/个,
+1407,407,4(5),究竟,究竟,jiū jìng,adverb/(noun),副、（名）,to go to the bottom of a matter; after all; when all is said and done; (in an interrogative sentence) finally; outcome; result,穴,4.81,jiu1 jing4,chiu¹ ching⁴,ㄐㄧㄡ ㄐㄧㄥˋ,jiou jinq,,
+1408,408,4,就是,就是,jiù shì,particle/adverb/conjunction,助、副、连,exactly; precisely; only; simply; just; (used correlatively with 也) even; even if,尢,6.06,jiu4 shi4,chiu⁴ shih⁴,ㄐㄧㄡˋ ㄕˋ,jiow shyh,,
+1409,409,4,举,舉,jǔ,verb,动,to lift; to hold up; to cite; to enumerate; to act; to raise; to choose; to elect; act; move; deed,丶,4.57,ju3,chü³,ㄐㄩˇ,jeu,,下/次
+1410,410,4,举办,舉辦,jǔ bàn,verb,动,to conduct; to hold,丶,5.12,ju3 ban4,chü³ pan⁴,ㄐㄩˇ ㄅㄢˋ,jeu bann,,次
+1411,411,4,举例,舉例,jǔ lì,verb,动,to give an example,丶,3.92,ju3 li4,chü³ li⁴,ㄐㄩˇ ㄌㄧˋ,jeu lih,,
+1412,412,4,举行,舉行,jǔ xíng,verb,动,"to hold (a meeting, ceremony etc)",丶,5.44,ju3 xing2,chü³ hsing²,ㄐㄩˇ ㄒㄧㄥˊ,jeu shyng,,次
+1413,413,4,拒绝,拒絕,jù jué,verb,动,to refuse; to decline; to reject,扌,5.09,ju4 jue2,chü⁴ chüeh²,ㄐㄩˋ ㄐㄩㄝˊ,jiuh jyue,,次
+1414,414,4,剧院,劇院,jù yuàn,noun,名,theater,刂,4.21,ju4 yuan4,chü⁴ yüan⁴,ㄐㄩˋ ㄩㄢˋ,jiuh yuann,家/座,
+1415,415,4,距离,距離,jù lí,verb/noun,动、名,distance; to be apart from,足,4.98,ju4 li2,chü⁴ li²,ㄐㄩˋ ㄌㄧˊ,jiuh li,段/个,
+1416,416,4,聚,聚,jù,verb,动,to congregate; to assemble; to mass; to gather together; to amass; to polymerize,耳,4.12,ju4,chü⁴,ㄐㄩˋ,jiuh,,次/下
+1417,417,4,聚餐,聚餐,jù cān,verb,动,communal meal; formal dinner of club or group,耳,3.37,ju4 can1,chü⁴ ts'an¹,ㄐㄩˋ ㄘㄢ,jiuh tsan,,次
+1418,418,4,聚会,聚會,jù huì,verb/noun,动、名,party; gathering; to meet; to get together,耳,4.44,ju4 hui4,chü⁴ hui⁴,ㄐㄩˋ ㄏㄨㄟˋ,jiuh huey,次/个/场,次
+1419,419,4,开玩笑,開玩笑,kāi wán xiào,,,to play a joke; to make fun of; to joke,廾,4.39,kai1 wan2 xiao4,k'ai¹ wan² hsiao⁴,ㄎㄞ ㄨㄢˊ ㄒㄧㄠˋ,kai wan shiaw,,
+1420,420,4,看法,看法,kàn fǎ,noun,名,way of looking at a thing; view; opinion,目,4.79,kan4 fa3,k'an⁴ fa³,ㄎㄢˋ ㄈㄚˇ,kann faa,个/种,
+1421,421,4,考虑,考慮,kǎo lǜ,verb,动,to think over; to consider; consideration,耂,5.25,kao3 lü4,k'ao³ lü⁴,ㄎㄠˇ ㄌㄩˋ,kao liuh,,下/次/番
+1422,422,4,考生,考生,kǎo shēng,noun,名,exam candidate; student whose name has been put forward for an exam,耂,4.32,kao3 sheng1,k'ao³ sheng¹,ㄎㄠˇ ㄕㄥ,kao sheng,名/个/位,
+1423,423,4,烤,烤,kǎo,verb,动,to roast; to bake; to broil,火,4.24,kao3,k'ao³,ㄎㄠˇ,kao,,次/下
+1424,424,4,科技,科技,kē jì,noun,名,science and technology,禾,5.47,ke1 ji4,k'o¹ chi⁴,ㄎㄜ ㄐㄧˋ,ke jih,,
+1425,425,4,科学,科學,kē xué,noun/adjective,名、形,science; scientific knowledge; scientific; rational,禾,5.45,ke1 xue2,k'o¹ hsüeh²,ㄎㄜ ㄒㄩㄝˊ,ke shyue,门/种,
+1426,426,4,棵,棵,kē,measure word,量,"classifier for trees, cabbages, plants etc",木,3.72,ke1,k'o¹,ㄎㄜ,ke,,
+1427,427,4,咳,咳,ké,verb,动,cough,口,3.44,ke2,k'o²,ㄎㄜˊ,ker,,声/下/阵
+1428,428,4,咳嗽,咳嗽,ké sou,verb,动,to cough,口,3.92,ke2 sou5,k'o² sou,ㄎㄜˊ ㄙㄡ˙,ker .sou,,声/阵/下
+1429,429,4,可惜,可惜,kě xī,adjective,形,it is a pity; what a pity; unfortunately,口,4.71,ke3 xi1,k'o³ hsi¹,ㄎㄜˇ ㄒㄧ,kee shi,,
+1430,430,4,克,克,kè,measure word,量,"to be able to; to subdue; to restrain; to overcome; gram; Tibetan unit of land area, about 6 ares",儿,4.95,ke4,k'o⁴,ㄎㄜˋ,keh,,
+1431,431,4,客气,客氣,kè qi,adjective/verb,形、动,polite; courteous; formal; modest,宀,4.32,ke4 qi5,k'o⁴ ch'i,ㄎㄜˋ ㄑㄧ˙,keh .chi,,下/番
+1432,432,4,客厅,客廳,kè tīng,noun,名,drawing room (room for arriving guests); living room,宀,4.05,ke4 ting1,k'o⁴ t'ing¹,ㄎㄜˋ ㄊㄧㄥ,keh ting,个/间,
+1433,433,4,课程,課程,kè chéng,noun,名,course; academic program,讠,4.95,ke4 cheng2,k'o⁴ ch'eng²,ㄎㄜˋ ㄔㄥˊ,keh cherng,门/节/堂,
+1434,434,4,课堂,課堂,kè táng,noun,名,classroom,讠,4.18,ke4 tang2,k'o⁴ t'ang²,ㄎㄜˋ ㄊㄤˊ,keh tarng,个,
+1435,435,4,肯定,肯定,kěn dìng,verb/adjective/adverb,动、形、副,to be certain; to be positive; assuredly; definitely; to give recognition; to affirm; affirmative (answer),⺼,5.22,ken3 ding4,k'en³ ting⁴,ㄎㄣˇ ㄉㄧㄥˋ,keen dinq,,下
+1436,436,4(5),空,空,kōng,adjective/(adverb),形、（副）,empty; air; sky; in vain,穴,4.62,kong1,k'ung¹,ㄎㄨㄥ,kong,,
+1437,437,4,空气,空氣,kōng qì,noun,名,air; atmosphere,穴,4.75,kong1 qi4,k'ung¹ ch'i⁴,ㄎㄨㄥ ㄑㄧˋ,kong chih,股/口,
+1438,438,4,恐怕,恐怕,kǒng pà,verb/adverb,动、副,fear; to dread; I'm afraid that...; perhaps; maybe,心,4.58,kong3 pa4,k'ung³ p'a⁴,ㄎㄨㄥˇ ㄆㄚˋ,koong pah,,
+1439,439,4,空,空,kòng,verb/adjective/noun,动、形、名,to empty; vacant; unoccupied; space; leisure; free time,穴,4.62,kong4,k'ung⁴,ㄎㄨㄥˋ,konq,,
+1440,440,4,口语,口語,kǒu yǔ,noun,名,colloquial speech; spoken language; vernacular language; slander; gossip,口,3.85,kou3 yu3,k'ou³ yü³,ㄎㄡˇ ㄩˇ,koou yeu,门,
+1441,441,4,苦,苦,kǔ,adjective,形,bitter; hardship; pain; to suffer; to bring suffering to; painstakingly,艹,4.42,ku3,k'u³,ㄎㄨˇ,kuu,,
+1442,442,4,快餐,快餐,kuài cān,noun,名,fast food; snack; quick meal,忄,3.51,kuai4 can1,k'uai⁴ ts'an¹,ㄎㄨㄞˋ ㄘㄢ,kuay tsan,份/顿,
+1443,443,4,快递,快遞,kuài dì,noun,名,express delivery,忄,4.05,kuai4 di4,k'uai⁴ ti⁴,ㄎㄨㄞˋ ㄉㄧˋ,kuay dih,个/件,
+1444,444,4,快速,快速,kuài sù,adjective,形,fast; high-speed; rapid,忄,5.01,kuai4 su4,k'uai⁴ su⁴,ㄎㄨㄞˋ ㄙㄨˋ,kuay suh,,
+1445,445,4(5),困,困,kùn,adjective/(verb),形、（动）,sleepy; tired; to trap; to surround; hard-pressed; stranded; destitute,囗,4.25,kun4,k'un⁴,ㄎㄨㄣˋ,kuenn,,次
+1446,446,4,困难,困難,kùn nan,adjective/noun,形、名,difficult; challenging; straitened circumstances; difficult situation,囗,5.10,kun4 nan5,k'un⁴ nan,ㄎㄨㄣˋ ㄋㄢ˙,kuenn .nan,个/种,
+1447,447,4,垃圾,垃圾,lā jī,noun,名,trash; refuse; garbage; (coll.) of poor quality; Taiwan pr. [lè sè],土,4.74,la1 ji1,la¹ chi¹,ㄌㄚ ㄐㄧ,lha ji,堆/袋,
+1448,448,4,拉,拉,lā,verb,动,to pull; to play (a bowed instrument); to drag; to draw; to chat; (coll.) to empty one's bowels,扌,5.22,la1,la¹,ㄌㄚ,lha,,下/把/次
+1449,449,4,辣,辣,là,adjective,形,"hot (spicy); pungent; (of chili pepper, raw onions etc) to sting; to burn",辛,4.04,la4,la⁴,ㄌㄚˋ,lah,,
+1450,450,4,来不及,來不及,lái bu jí,verb,动,there's not enough time (to do sth); it's too late (to do sth),木,4.13,lai2 bu5 ji2,lai² pu chi²,ㄌㄞˊ ㄅㄨ˙ ㄐㄧˊ,lai .bu jyi,,
+1451,451,4,来得及,來得及,lái de jí,verb,动,to have enough time; can do it in time; can still make it,木,3.83,lai2 de5 ji2,lai² te chi²,ㄌㄞˊ ㄉㄜ˙ ㄐㄧˊ,lai .de jyi,,
+1452,452,4,懒,懶,lǎn,adjective,形,lazy,忄,4.01,lan3,lan³,ㄌㄢˇ,laan,,
+1453,453,4,浪费,浪費,làng fèi,verb,动,to waste; to squander,氵,4.69,lang4 fei4,lang⁴ fei⁴,ㄌㄤˋ ㄈㄟˋ,lanq fey,,次
+1454,454,4,浪漫,浪漫,làng màn,adjective,形,romantic,氵,4.43,lang4 man4,lang⁴ man⁴,ㄌㄤˋ ㄇㄢˋ,lanq mann,,
+1455,455,4,老虎,老虎,lǎo hǔ,noun,名,tiger,老,4.29,lao3 hu3,lao³ hu³,ㄌㄠˇ ㄏㄨˇ,lao huu,只,
+1456,456,4,老家,老家,lǎo jiā,noun,名,native place; place of origin; home state or region,老,3.95,lao3 jia1,lao³ chia¹,ㄌㄠˇ ㄐㄧㄚ,lao jia,,
+1457,457,4,老年,老年,lǎo nián,noun,名,elderly; old age; autumn of one's years,老,4.04,lao3 nian2,lao³ nien²,ㄌㄠˇ ㄋㄧㄢˊ,lao nian,,
+1458,458,4,老是,老是,lǎo shì,adverb,副,always,老,4.02,lao3 shi4,lao³ shih⁴,ㄌㄠˇ ㄕˋ,lao shyh,,
+1459,459,4,冷静,冷靜,lěng jìng,adjective,形,calm; cool-headed; dispassionate; (of a place) deserted; quiet,冫,4.36,leng3 jing4,leng³ ching⁴,ㄌㄥˇ ㄐㄧㄥˋ,leeng jinq,,
+1460,460,4,礼貌,禮貌,lǐ mào,noun/adjective,名、形,courtesy; politeness; manners; courteous; polite,礻,4.21,li3 mao4,li³ mao⁴,ㄌㄧˇ ㄇㄠˋ,lii maw,种,
+1461,461,4,理发,理髮,lǐ fà,verb,动,to get a haircut; to have one's hair done; to cut (sb's) hair; to give (sb) a haircut,王,3.37,li3 fa4,li³ fa⁴,ㄌㄧˇ ㄈㄚˋ,lii fah,,次/回
+1462,462,4,理解,理解,lǐ jiě,verb,动,to comprehend; to understand,王,5.18,li3 jie3,li³ chieh³,ㄌㄧˇ ㄐㄧㄝˇ,lii jiee,,
+1463,463,4,理想,理想,lǐ xiǎng,noun/adjective,名、形,an ideal; a dream; ideal; perfect,王,4.77,li3 xiang3,li³ hsiang³,ㄌㄧˇ ㄒㄧㄤˇ,lii sheang,个/种,
+1464,464,4,力气,力氣,lì qi,noun,名,strength,力,4.13,li4 qi5,li⁴ ch'i,ㄌㄧˋ ㄑㄧ˙,lih .chi,把,
+1465,465,4,厉害,厲害,lì hai,adjective,形,"(used to describe sb or sth that makes a very strong impression, whether favorable or unfavorable) terrible; intense; severe; devastating; amazing; awesome; outstanding; (of a person) stern; strict; harsh; shrewd; tough; (of an animal) fierce; (of a resemblance) striking; (of liquor or chili pepper) strong; (of bacteria) virulent",厂,4.78,li4 hai5,li⁴ hai,ㄌㄧˋ ㄏㄞ˙,lih .hai,,
+1466,466,4,例如,例如,lì rú,verb,动,for example; for instance; such as,亻,5.26,li4 ru2,li⁴ ju²,ㄌㄧˋ ㄖㄨˊ,lih ru,,
+1467,467,4,例子,例子,lì zi,noun,名,case; (for) instance; example,亻,4.62,li4 zi5,li⁴ tzu,ㄌㄧˋ ㄗ˙,lih .tzy,个,
+1468,468,4,俩,倆,liǎ,numeral-measure word,数量,two (colloquial equivalent of 两个); both; some,亻,4.60,lia3,lia³,ㄌㄧㄚˇ,lea,,
+1469,469,4(5),连,連,lián,preposition/(verb/adverb),介、（动、副）,"to link; to join; to connect; continuously; in succession; including; (used with 也, 都 etc) even; company (military)",辶,5.43,lian2,lien²,ㄌㄧㄢˊ,lian,,下/次
+1470,470,4,联系,聯繫,lián xì,verb,动,connection; contact; relation; to get in touch with; to integrate; to link; to touch,耳,5.31,lian2 xi4,lien² hsi⁴,ㄌㄧㄢˊ ㄒㄧˋ,lian shih,,次/下
+1471,471,4,凉,涼,liáng,adjective,形,cool; cold,冫,4.04,liang2,liang²,ㄌㄧㄤˊ,liang,,
+1472,472,4,量,量,liáng,verb,动,to measure,里,4.92,liang2,liang²,ㄌㄧㄤˊ,liang,,下/次
+1473,473,4,两,兩,liǎng,measure word,量,"tael, unit of weight equal to 50 grams (modern) or 1⁄16 of a catty 斤 (old)",一,5.67,liang3,liang³,ㄌㄧㄤˇ,leang,,
+1474,474,4,亮,亮,liàng,adjective/verb,形、动,bright; clear; resonant; to shine; to show; to reveal,亠,4.28,liang4,liang⁴,ㄌㄧㄤˋ,lianq,,下/次
+1475,475,4,列,列,liè,verb/measure word,动、量,to arrange; to line up; file; series; (in data tables) column; (Tw) row,刂,4.64,lie4,lieh⁴,ㄌㄧㄝˋ,lieh,,下/次
+1476,476,4,零花钱,零花錢,líng huā qián,noun,名,pocket money; allowance,雨,2.97,ling2 hua1 qian2,ling² hua¹ ch'ien²,ㄌㄧㄥˊ ㄏㄨㄚ ㄑㄧㄢˊ,ling hua chyan,笔,
+1477,477,4,零钱,零錢,líng qián,noun,名,change (of money); small change; pocket money,雨,3.62,ling2 qian2,ling² ch'ien²,ㄌㄧㄥˊ ㄑㄧㄢˊ,ling chyan,把,
+1478,478,4,零食,零食,líng shí,noun,名,between-meal nibbles; snacks,雨,3.65,ling2 shi2,ling² shih²,ㄌㄧㄥˊ ㄕˊ,ling shyr,包/袋/种,
+1479,479,4,零下,零下,líng xià,,,below zero,雨,3.40,ling2 xia4,ling² hsia⁴,ㄌㄧㄥˊ ㄒㄧㄚˋ,ling shiah,,
+1480,480,4(6),另,另,lìng,pronoun/(adverb),代、（副）,other; another; separate; separately,口,5.54,ling4,ling⁴,ㄌㄧㄥˋ,linq,,
+1481,481,4,另外,另外,lìng wài,pronoun/adverb/conjunction,代、副、连,additional; in addition; besides; separate; other; moreover; furthermore,口,5.24,ling4 wai4,ling⁴ wai⁴,ㄌㄧㄥˋ ㄨㄞˋ,linq way,,
+1482,482,4,留,留,liú,verb,动,to leave (a message etc); to retain; to stay; to remain; to keep; to preserve,田,4.80,liu2,liu²,ㄌㄧㄡˊ,liou,,次/下
+1483,483,4,留下,留下,liú xia,verb,动,to leave behind; to stay behind; to remain; to keep; not to let (sb) go,田,4.94,liu2 xia5,liu² hsia,ㄌㄧㄡˊ ㄒㄧㄚ˙,liou .shia,,次
+1484,484,4,流,流,liú,verb,动,"to flow; to disseminate; to circulate or spread; to move or drift; to degenerate; to banish or send into exile; stream of water or sth resembling one; class, rate or grade",氵,4.71,liu2,liu²,ㄌㄧㄡˊ,liou,,
+1485,485,4,流利,流利,liú lì,adjective,形,fluent,氵,3.62,liu2 li4,liu² li⁴,ㄌㄧㄡˊ ㄌㄧˋ,liou lih,,
+1486,486,4,流行,流行,liú xíng,verb,动,"(of a contagious disease etc) to spread; to propagate; (of a style of clothing, song etc) popular; fashionable",氵,4.72,liu2 xing2,liu² hsing²,ㄌㄧㄡˊ ㄒㄧㄥˊ,liou shyng,,次/阵
+1487,487,4,路过,路過,lù guò,verb,动,to pass by or through,足,3.98,lu4 guo4,lu⁴ kuo⁴,ㄌㄨˋ ㄍㄨㄛˋ,luh guoh,,次
+1488,488,4,旅馆,旅館,lǚ guǎn,noun,名,hotel,方,4.44,lü3 guan3,lü³ kuan³,ㄌㄩˇ ㄍㄨㄢˇ,leu goan,家,
+1489,489,4,旅客,旅客,lǚ kè,noun,名,traveler; tourist,方,4.52,lü3 ke4,lü³ k'o⁴,ㄌㄩˇ ㄎㄜˋ,leu keh,位/名/个,
+1490,490,4,旅行,旅行,lǚ xíng,verb,动,to travel; journey; trip,方,4.74,lü3 xing2,lü³ hsing²,ㄌㄩˇ ㄒㄧㄥˊ,leu shyng,,次/趟
+1491,491,4,律师,律師,lǜ shī,noun,名,lawyer,彳,5.07,lü4 shi1,lü⁴ shih¹,ㄌㄩˋ ㄕ,liuh shy,位/名/个,
+1492,492,4,乱,亂,luàn,adjective/adverb,形、副,in confusion or disorder; in a confused state of mind; disorder; upheaval; riot; illicit sexual relations; to throw into disorder; to mix up; indiscriminate; random; arbitrary,乚,4.86,luan4,luan⁴,ㄌㄨㄢˋ,luann,,
+1493,493,4,落,落,luò,verb,动,to fall or drop; (of the sun) to set; (of a tide) to go out; to lower; to decline or sink; to lag or fall behind; to fall onto; to rest with; to get or receive; to write down; whereabouts; settlement,艹,4.52,luo4,lo⁴,ㄌㄨㄛˋ,luoh,,
+1494,494,4,麻烦,麻煩,má fan,adjective/verb/noun,形、动、名,trouble; inconvenience; inconvenient; troublesome; annoying; to bother sb; to put sb to trouble,麻,4.79,ma2 fan5,ma² fan,ㄇㄚˊ ㄈㄢ˙,ma .fan,个,下/次
+1495,495,4,馒头,饅頭,mán tou,noun,名,steamed roll; steamed bun; steamed bread,饣,4.01,man2 tou5,man² t'ou,ㄇㄢˊ ㄊㄡ˙,man .tou,个,
+1496,496,4,满,滿,mǎn,adjective/verb,形、动,to fill; full; filled; packed; fully; completely; quite; to reach the limit; to satisfy; satisfied; contented,氵,4.75,man3,man³,ㄇㄢˇ,maan,,
+1497,497,4,毛巾,毛巾,máo jīn,noun,名,towel,毛,3.86,mao2 jin1,mao² chin¹,ㄇㄠˊ ㄐㄧㄣ,mau jin,条,
+1498,498,4,毛衣,毛衣,máo yī,noun,名,(wool) sweater,毛,3.40,mao2 yi1,mao² i¹,ㄇㄠˊ ㄧ,mau i,件,
+1499,499,4,帽子,帽子,mào zi,noun,名,hat; cap; (fig.) label; bad name,巾,4.24,mao4 zi5,mao⁴ tzu,ㄇㄠˋ ㄗ˙,maw .tzy,顶,
+1500,500,4,美,美,měi,adjective,形,beautiful; very satisfactory; good; to beautify; to be pleased with oneself,羊,5.43,mei3,mei³,ㄇㄟˇ,meei,,
+1501,501,4,美好,美好,měi hǎo,adjective,形,beautiful; fine,羊,4.74,mei3 hao3,mei³ hao³,ㄇㄟˇ ㄏㄠˇ,meei hao,,
+1502,502,4,美景,美景,měi jǐng,noun,名,beautiful scenery,羊,3.86,mei3 jing3,mei³ ching³,ㄇㄟˇ ㄐㄧㄥˇ,meei jiing,片/处,
+1503,503,4,美丽,美麗,měi lì,adjective,形,beautiful,羊,4.98,mei3 li4,mei³ li⁴,ㄇㄟˇ ㄌㄧˋ,meei lih,,
+1504,504,4,美食,美食,měi shí,noun,名,culinary delicacy; fine food; gourmet food,羊,4.50,mei3 shi2,mei³ shih²,ㄇㄟˇ ㄕˊ,meei shyr,种/道,
+1505,505,4,梦,夢,mèng,noun/verb,名、动,dream; (bound form) to dream,木,5.01,meng4,meng⁴,ㄇㄥˋ,menq,场/个,
+1506,506,4,梦想,夢想,mèng xiǎng,verb/noun,动、名,(fig.) to dream of; dream,木,4.86,meng4 xiang3,meng⁴ hsiang³,ㄇㄥˋ ㄒㄧㄤˇ,menq sheang,个,
+1507,507,4,密码,密碼,mì mǎ,noun,名,cipher; secret code; password; PIN,宀,4.65,mi4 ma3,mi⁴ ma³,ㄇㄧˋ ㄇㄚˇ,mih maa,个/组,
+1508,508,4,免费,免費,miǎn fèi,verb,动,free (of charge),儿,5.24,mian3 fei4,mien³ fei⁴,ㄇㄧㄢˇ ㄈㄟˋ,mean fey,,次
+1509,509,4,面对,面對,miàn duì,verb,动,to face; to confront,面,5.09,mian4 dui4,mien⁴ tui⁴,ㄇㄧㄢˋ ㄉㄨㄟˋ,miann duey,,
+1510,510,4,面试,面試,miàn shì,verb,动,to be interviewed (as a candidate); interview,面,4.34,mian4 shi4,mien⁴ shih⁴,ㄇㄧㄢˋ ㄕˋ,miann shyh,,次/轮
+1511,511,4,秒,秒,miǎo,measure word,量,second (unit of time); arc second (angular measurement unit); (coll.) instantly,禾,4.85,miao3,miao³,ㄇㄧㄠˇ,meau,,
+1512,512,4,民族,民族,mín zú,noun,名,nationality; ethnic group,民,5.26,min2 zu2,min² tsu²,ㄇㄧㄣˊ ㄗㄨˊ,min tzwu,个,
+1513,513,4,末,末,mò,noun,名,tip; end; final stage; latter part; inessential detail; powder; dust; opera role of old man,木,4.38,mo4,mo⁴,ㄇㄛˋ,moh,,
+1514,514,4,母女,母女,mǔ nǚ,noun,名,mother and daughter; mother-daughter,母,3.69,mu3 nü3,mu³ nü³,ㄇㄨˇ ㄋㄩˇ,muu neu,对,
+1515,515,4,母亲,母親,mǔ qīn,noun,名,mother; also pr. [mǔ qin],母,5.31,mu3 qin1,mu³ ch'in¹,ㄇㄨˇ ㄑㄧㄣ,muu chin,个,
+1516,516,4,母子,母子,mǔ zǐ,noun,名,mother and child; parent and subsidiary (companies); principal and interest,母,3.70,mu3 zi3,mu³ tzu³,ㄇㄨˇ ㄗˇ,muu tzyy,对,
+1517,517,4,目标,目標,mù biāo,noun,名,target; goal; objective,目,5.42,mu4 biao1,mu⁴ piao¹,ㄇㄨˋ ㄅㄧㄠ,muh biau,个,
+1518,518,4,目的,目的,mù dì,noun,名,purpose; aim; goal; target; objective,目,5.21,mu4 di4,mu⁴ ti⁴,ㄇㄨˋ ㄉㄧˋ,muh dih,个,
+1519,519,4,目的地,目的地,mù dì dì,noun,名,destination (location),目,4.20,mu4 di4 di4,mu⁴ ti⁴ ti⁴,ㄇㄨˋ ㄉㄧˋ ㄉㄧˋ,muh dih dih,个,
+1520,520,4,目前,目前,mù qián,noun,名,at the present time; currently,目,5.62,mu4 qian2,mu⁴ ch'ien²,ㄇㄨˋ ㄑㄧㄢˊ,muh chyan,,
+1521,521,4,耐心,耐心,nài xīn,adjective/noun,形、名,to be patient; patience,而,4.32,nai4 xin1,nai⁴ hsin¹,ㄋㄞˋ ㄒㄧㄣ,nay shin,份,
+1522,522,4,男士,男士,nán shì,noun,名,man; gentleman,田,3.96,nan2 shi4,nan² shih⁴,ㄋㄢˊ ㄕˋ,nan shyh,位/名/个,
+1523,523,4,男性,男性,nán xìng,noun,名,the male sex; a male,田,4.96,nan2 xing4,nan² hsing⁴,ㄋㄢˊ ㄒㄧㄥˋ,nan shinq,名/位/个,
+1524,524,4,南部,南部,nán bù,noun,名,southern part,十,4.82,nan2 bu4,nan² pu⁴,ㄋㄢˊ ㄅㄨˋ,nan buh,,
+1525,525,4,难道,難道,nán dào,adverb,副,don't tell me ...; could it be that...?,又,5.08,nan2 dao4,nan² tao⁴,ㄋㄢˊ ㄉㄠˋ,nan daw,,
+1526,526,4,难受,難受,nán shòu,adjective,形,to feel unwell; to suffer pain; to be difficult to bear,又,4.13,nan2 shou4,nan² shou⁴,ㄋㄢˊ ㄕㄡˋ,nan show,,
+1527,527,4,难忘,難忘,nán wàng,verb,动,unforgettable,又,3.86,nan2 wang4,nan² wang⁴,ㄋㄢˊ ㄨㄤˋ,nan wanq,,
+1528,528,4,内,內,nèi,noun,名,inside; inner; internal; within; interior,入,5.88,nei4,nei⁴,ㄋㄟˋ,ney,,
+1529,529,4,内容,內容,nèi róng,noun,名,content; substance; details,入,5.63,nei4 rong2,nei⁴ jung²,ㄋㄟˋ ㄖㄨㄥˊ,ney rong,个/项,
+1530,530,4,内心,內心,nèi xīn,noun,名,heart; innermost being; (math.) incenter,入,4.61,nei4 xin1,nei⁴ hsin¹,ㄋㄟˋ ㄒㄧㄣ,ney shin,,
+1531,531,4,能否,能否,néng fǒu,,,whether or not; can it or can't it; is it possible?,⺼,4.51,neng2 fou3,neng² fou³,ㄋㄥˊ ㄈㄡˇ,neng foou,,
+1532,532,4,能够,能夠,néng gòu,verb,动,to be capable of; to be able to; can,⺼,5.54,neng2 gou4,neng² kou⁴,ㄋㄥˊ ㄍㄡˋ,neng gow,,
+1533,533,4,能力,能力,néng lì,noun,名,capability; ability,⺼,5.44,neng2 li4,neng² li⁴,ㄋㄥˊ ㄌㄧˋ,neng lih,种/项/个,
+1534,534,4,嗯,嗯,ǹg,interjection,叹,"(nonverbal grunt as interjection); OK, yeah; what?",口,4.86,ng4,ng⁴,ㄫˋ,ng4,,
+1535,535,4,年底,年底,nián dǐ,noun,名,the end of the year; year-end,干,4.76,nian2 di3,nien² ti³,ㄋㄧㄢˊ ㄉㄧˇ,nian dii,,
+1536,536,4,年龄,年齡,nián líng,noun,名,(a person's) age,干,4.85,nian2 ling2,nien² ling²,ㄋㄧㄢˊ ㄌㄧㄥˊ,nian ling,个,
+1537,537,4,农村,農村,nóng cūn,noun,名,rural area; village,冖,5.15,nong2 cun1,nung² ts'un¹,ㄋㄨㄥˊ ㄘㄨㄣ,nong tsuen,个,
+1538,538,4,弄,弄,nòng,verb,动,to do; to manage; to handle; to play with; to fool with; to mess with; to fix; to toy with,廾,4.80,nong4,nung⁴,ㄋㄨㄥˋ,nonq,,下/次
+1539,539,4,女性,女性,nǚ xìng,noun,名,woman; the female sex,女,5.30,nü3 xing4,nü³ hsing⁴,ㄋㄩˇ ㄒㄧㄥˋ,neu shinq,名/位/个,
+1540,540,4,暖和,暖和,nuǎn huo,adjective/verb,形、动,warm; nice and warm,日,3.49,nuan3 huo5,nuan³ huo,ㄋㄨㄢˇ ㄏㄨㄛ˙,noan .huo,,下
+1541,541,4,偶尔,偶爾,ǒu ěr,adverb/adjective,副、形,occasionally; once in a while; sometimes,亻,4.42,ou3 er3,ou³ erh³,ㄡˇ ㄦˇ,oou eel,,
+1542,542,4,拍,拍,pāi,verb/noun,动、名,to pat; to clap; to slap; to swat; to take (a photo); to shoot (a film); racket (sports); beat (music),扌,5.21,pai1,p'ai¹,ㄆㄞ,pai,个,下/次
+1543,543,4,排,排,pái,verb/noun/measure word,动、名、量,"a row; a line; to set in order; to arrange; to line up; to eliminate; to drain; to push open; platoon; raft; classifier for lines, rows etc",扌,4.57,pai2,p'ai²,ㄆㄞˊ,pair,个,次/下
+1544,544,4,排队,排隊,pái duì,verb,动,to line up,扌,4.26,pai2 dui4,p'ai² tui⁴,ㄆㄞˊ ㄉㄨㄟˋ,pair duey,,次
+1545,545,4,排球,排球,pái qiú,noun,名,volleyball,扌,3.60,pai2 qiu2,p'ai² ch'iu²,ㄆㄞˊ ㄑㄧㄡˊ,pair chyou,个,
+1546,546,4,牌,牌,pái,noun,名,mahjong tile; playing card; game pieces; signboard; plate; tablet; medal,片,4.53,pai2,p'ai²,ㄆㄞˊ,pair,张/副/块,
+1547,547,4,牌子,牌子,pái zi,noun,名,sign; trademark; brand,片,4.06,pai2 zi5,p'ai² tzu,ㄆㄞˊ ㄗ˙,pair .tzy,块/个,
+1548,548,4,判断,判斷,pàn duàn,verb,动,to judge; to determine; judgment,刂,4.87,pan4 duan4,p'an⁴ tuan⁴,ㄆㄢˋ ㄉㄨㄢˋ,pann duann,,次/下
+1549,549,4,陪,陪,péi,verb,动,to accompany; to keep sb company; to assist; old variant of 赔,阝,4.71,pei2,p'ei²,ㄆㄟˊ,peir,,次/下
+1550,550,4,批评,批評,pī píng,verb,动,to criticize; criticism,扌,5.05,pi1 ping2,p'i¹ p'ing²,ㄆㄧ ㄆㄧㄥˊ,pi pyng,,次/顿/番
+1551,551,4,皮肤,皮膚,pí fū,noun,名,skin,皮,4.70,pi2 fu1,p'i² fu¹,ㄆㄧˊ ㄈㄨ,pyi fu,层/块,
+1552,552,4,皮鞋,皮鞋,pí xié,noun,名,leather shoes,皮,3.56,pi2 xie2,p'i² hsieh²,ㄆㄧˊ ㄒㄧㄝˊ,pyi shye,双/只,
+1553,553,4,脾气,脾氣,pí qi,noun,名,character; temperament; disposition; bad temper,⺼,4.21,pi2 qi5,p'i² ch'i,ㄆㄧˊ ㄑㄧ˙,pyi .chi,个,
+1554,554,4,篇,篇,piān,noun/measure word,名、量,"sheet; piece of writing; bound set of bamboo slips used for record keeping (old); classifier for written items: chapter, article",⺮,4.82,pian1,p'ien¹,ㄆㄧㄢ,pian,,
+1555,555,4,片,片,piàn,noun/measure word,名、量,"thin piece; flake; a slice; film; TV play; to slice; to carve thin; partial; incomplete; one-sided; classifier for slices, tablets, tract of land, area of water; classifier for CDs, movies, DVDs etc; used with numeral 一: classifier for scenario, scene, feeling, atmosphere, sound etc; Kangxi radical 91",片,4.87,pian4,p'ien⁴,ㄆㄧㄢˋ,piann,部,
+1556,556,4,乒乓球,乒乓球,pīng pāng qiú,noun,名,table tennis; ping-pong; table tennis ball,丿,3.56,ping1 pang1 qiu2,p'ing¹ p'ang¹ ch'iu²,ㄆㄧㄥ ㄆㄤ ㄑㄧㄡˊ,ping pang chyou,个,
+1557,557,4,平常,平常,píng cháng,adjective/noun,形、名,ordinary; common; usually; ordinarily,广,4.31,ping2 chang2,p'ing² ch'ang²,ㄆㄧㄥˊ ㄔㄤˊ,pyng charng,,
+1558,558,4,破,破,pò,verb/adjective,动、形,"broken; damaged; worn out; lousy; rotten; to break, split or cleave; to get rid of; to destroy; to break with; to defeat; to capture (a city etc); to expose the truth of",石,4.76,po4,p'o⁴,ㄆㄛˋ,poh,,次
+1559,559,4,葡萄,葡萄,pú tao,noun,名,grape,艹,4.11,pu2 tao5,p'u² t'ao,ㄆㄨˊ ㄊㄠ˙,pwu .tau,颗/串/粒,
+1560,560,4,葡萄酒,葡萄酒,pú tao jiǔ,noun,名,(grape) wine,艹,3.96,pu2 tao5 jiu3,p'u² t'ao chiu³,ㄆㄨˊ ㄊㄠ˙ ㄐㄧㄡˇ,pwu .tau jeou,瓶/杯,
+1561,561,4,普遍,普遍,pǔ biàn,adjective,形,universal; general; widespread; common,日,4.88,pu3 bian4,p'u³ pien⁴,ㄆㄨˇ ㄅㄧㄢˋ,puu biann,,
+1562,562,4,普通,普通,pǔ tōng,adjective,形,common; ordinary; general; average,日,5.03,pu3 tong1,p'u³ t'ung¹,ㄆㄨˇ ㄊㄨㄥ,puu tong,,
+1563,563,4,普通话,普通話,pǔ tōng huà,noun,名,Mandarin (common language); Putonghua (common speech of the Chinese language); ordinary speech,日,4.06,pu3 tong1 hua4,p'u³ t'ung¹ hua⁴,ㄆㄨˇ ㄊㄨㄥ ㄏㄨㄚˋ,puu tong huah,口,
+1564,564,4,期,期,qī,measure word,量,"a period of time; phase; stage; classifier for issues of a periodical, courses of study; time; term; period; to hope; Taiwan pr. [qí]",月,5.32,qi1,ch'i¹,ㄑㄧ,chi,,
+1565,565,4,期末,期末,qī mò,noun,名,end of term,月,3.29,qi1 mo4,ch'i¹ mo⁴,ㄑㄧ ㄇㄛˋ,chi moh,,
+1566,566,4,期中,期中,qī zhōng,noun,名,interim; midterm,月,3.56,qi1 zhong1,ch'i¹ chung¹,ㄑㄧ ㄓㄨㄥ,chi jong,,
+1567,567,4,其次,其次,qí cì,pronoun,代,next; secondly,八,4.48,qi2 ci4,ch'i² tz'u⁴,ㄑㄧˊ ㄘˋ,chyi tsyh,,
+1568,568,4,其中,其中,qí zhōng,noun,名,among; in; included among these,八,5.75,qi2 zhong1,ch'i² chung¹,ㄑㄧˊ ㄓㄨㄥ,chyi jong,,
+1569,569,4,起到,起到,qǐ dào,verb,动,(in an expression of the form 起到…作用) to have (a (motivating etc) effect); to play (a (stabilizing etc) role),走,4.16,qi3 dao4,ch'i³ tao⁴,ㄑㄧˇ ㄉㄠˋ,chii daw,,
+1570,570,4,气,氣,qì,noun/verb,名、动,gas; air; smell; weather; to make angry; to annoy; to get angry; vital energy; qi,气,4.75,qi4,ch'i⁴,ㄑㄧˋ,chih,口/股,次
+1571,571,4,气候,氣候,qì hòu,noun,名,(meteorology) climate; (fig.) climate; prevailing conditions (in human affairs),气,4.69,qi4 hou4,ch'i⁴ hou⁴,ㄑㄧˋ ㄏㄡˋ,chih how,种,
+1572,572,4,气温,氣溫,qì wēn,noun,名,air temperature,气,4.27,qi4 wen1,ch'i⁴ wen¹,ㄑㄧˋ ㄨㄣ,chih uen,个,
+1573,573,4,汽水,汽水,qì shuǐ,noun,名,soda pop; carbonated soft drink,氵,3.70,qi4 shui3,ch'i⁴ shui³,ㄑㄧˋ ㄕㄨㄟˇ,chih shoei,瓶/杯/罐,
+1574,574,4,千克,千克,qiān kè,measure word,量,kilogram,十,3.54,qian1 ke4,ch'ien¹ k'o⁴,ㄑㄧㄢ ㄎㄜˋ,chian keh,,
+1575,575,4,千万,千萬,qiān wàn,adverb,副,ten million; countless; many; one must by all means,十,4.61,qian1 wan4,ch'ien¹ wan⁴,ㄑㄧㄢ ㄨㄢˋ,chian wann,,
+1576,576,4,签证,簽證,qiān zhèng,verb/noun,动、名,visa; to issue a visa,⺮,4.39,qian1 zheng4,ch'ien¹ cheng⁴,ㄑㄧㄢ ㄓㄥˋ,chian jenq,个/张,次
+1577,577,4,前方,前方,qián fāng,noun,名,ahead; the front,刂,4.03,qian2 fang1,ch'ien² fang¹,ㄑㄧㄢˊ ㄈㄤ,chyan fang,,
+1578,578,4,前后,前後,qián hòu,noun,名,around; from beginning to end; all around; front and rear,刂,4.53,qian2 hou4,ch'ien² hou⁴,ㄑㄧㄢˊ ㄏㄡˋ,chyan how,,
+1579,579,4,强,強,qiáng,adjective,形,"strong; powerful; better; slightly more than; vigorous; violent; best in their category, e.g. see 百强",弓,5.19,qiang2,ch'iang²,ㄑㄧㄤˊ,chyang,,
+1580,580,4,敲,敲,qiāo,verb,动,to hit; to strike; to tap; to rap; to knock; to rip sb off; to overcharge,攴,4.09,qiao1,ch'iao¹,ㄑㄧㄠ,chiau,,下/次
+1581,581,4,桥,橋,qiáo,noun,名,bridge,木,4.61,qiao2,ch'iao²,ㄑㄧㄠˊ,chyau,座,
+1582,582,4,巧,巧,qiǎo,adjective,形,opportunely; coincidentally; as it happens; skillful; timely,工,3.84,qiao3,ch'iao³,ㄑㄧㄠˇ,cheau,,
+1583,583,4,巧克力,巧克力,qiǎo kè lì,noun,名,chocolate (loanword),工,4.23,qiao3 ke4 li4,ch'iao³ k'o⁴ li⁴,ㄑㄧㄠˇ ㄎㄜˋ ㄌㄧˋ,cheau keh lih,块,
+1584,584,4,亲戚,親戚,qīn qi,noun,名,a relative (i.e. family relation),立,4.37,qin1 qi5,ch'in¹ ch'i,ㄑㄧㄣ ㄑㄧ˙,chin .chi,门/个/位,
+1585,585,4,琴,琴,qín,noun,名,guqin 古琴 (a type of zither); musical instrument in general,王,4.07,qin2,ch'in²,ㄑㄧㄣˊ,chyn,架/把,
+1586,586,4,青年,青年,qīng nián,noun,名,youth; youthful years; young person; the young,青,5.15,qing1 nian2,ch'ing¹ nien²,ㄑㄧㄥ ㄋㄧㄢˊ,ching nian,个/名/位,
+1587,587,4,轻,輕,qīng,adjective,形,light; easy; gentle; soft; reckless; unimportant; frivolous; small in number; unstressed; neutral; to disparage,车,4.75,qing1,ch'ing¹,ㄑㄧㄥ,ching,,
+1588,588,4,轻松,輕鬆,qīng sōng,adjective,形,light; gentle; relaxed; effortless; uncomplicated; to relax; to take things less seriously,车,4.68,qing1 song1,ch'ing¹ sung¹,ㄑㄧㄥ ㄙㄨㄥ,ching song,,
+1589,589,4,情况,情況,qíng kuàng,noun,名,circumstances; state of affairs; situation,忄,5.84,qing2 kuang4,ch'ing² k'uang⁴,ㄑㄧㄥˊ ㄎㄨㄤˋ,chyng kuanq,个/种,
+1590,590,4,庆祝,慶祝,qìng zhù,verb,动,to celebrate,广,4.68,qing4 zhu4,ch'ing⁴ chu⁴,ㄑㄧㄥˋ ㄓㄨˋ,chinq juh,,下/次/番
+1591,591,4,球队,球隊,qiú duì,noun,名,"sports team (basketball, soccer, football etc)",王,4.64,qiu2 dui4,ch'iu² tui⁴,ㄑㄧㄡˊ ㄉㄨㄟˋ,chyou duey,支/个,
+1592,592,4,球迷,球迷,qiú mí,noun,名,fan (ball sports),王,4.31,qiu2 mi2,ch'iu² mi²,ㄑㄧㄡˊ ㄇㄧˊ,chyou mi,个,
+1593,593,4,区,區,qū,noun,名,area; region; district; small; distinguish,匸,5.64,qu1,ch'ü¹,ㄑㄩ,chiu,个,
+1594,594,4,区别,區別,qū bié,verb/noun,动、名,difference; to distinguish; to discriminate; to make a distinction,匸,4.93,qu1 bie2,ch'ü¹ pieh²,ㄑㄩ ㄅㄧㄝˊ,chiu bye,个,下
+1595,595,4,取,取,qǔ,verb,动,to take; to get; to choose; to fetch,又,4.91,qu3,ch'ü³,ㄑㄩˇ,cheu,,次/下/趟
+1596,596,4,取得,取得,qǔ dé,verb,动,to acquire; to get; to obtain,又,5.26,qu3 de2,ch'ü³ te²,ㄑㄩˇ ㄉㄜˊ,cheu der,,
+1597,597,4,取消,取消,qǔ xiāo,verb,动,to cancel; cancellation,又,5.05,qu3 xiao1,ch'ü³ hsiao¹,ㄑㄩˇ ㄒㄧㄠ,cheu shiau,,次
+1598,598,4,全,全,quán,adjective/adverb,形、副,all; whole; entire; every; complete,入,5.31,quan2,ch'üan²,ㄑㄩㄢˊ,chyuan,,
+1599,599,4,全部,全部,quán bù,noun,名,whole; all,入,5.28,quan2 bu4,ch'üan² pu⁴,ㄑㄩㄢˊ ㄅㄨˋ,chyuan buh,,
+1600,600,4,全都,全都,quán dōu,adverb,副,all; without exception,入,4.62,quan2 dou1,ch'üan² tou¹,ㄑㄩㄢˊ ㄉㄡ,chyuan dou,,
+1601,601,4,全球,全球,quán qiú,noun,名,entire; total; global; the (whole) world; worldwide,入,5.43,quan2 qiu2,ch'üan² ch'iu²,ㄑㄩㄢˊ ㄑㄧㄡˊ,chyuan chyou,,
+1602,602,4,全身,全身,quán shēn,noun,名,the whole body; (typography) em,入,4.47,quan2 shen1,ch'üan² shen¹,ㄑㄩㄢˊ ㄕㄣ,chyuan shen,,
+1603,603,4,缺,缺,quē,verb,动,deficiency; lack; scarce; vacant post; to run short of,缶,4.34,que1,ch'üeh¹,ㄑㄩㄝ,chiue,,
+1604,604,4,缺点,缺點,quē diǎn,noun,名,weak point; fault; shortcoming; disadvantage,缶,4.35,que1 dian3,ch'üeh¹ tien³,ㄑㄩㄝ ㄉㄧㄢˇ,chiue dean,个,
+1605,605,4,缺少,缺少,quē shǎo,verb,动,lack; shortage of; shortfall; to be short (of); to lack,缶,4.39,que1 shao3,ch'üeh¹ shao³,ㄑㄩㄝ ㄕㄠˇ,chiue shao,,
+1606,606,4,却,卻,què,adverb,副,but; yet; however; while; to go back; to decline; to retreat; nevertheless; even though,卩,5.88,que4,ch'üeh⁴,ㄑㄩㄝˋ,chiueh,,
+1607,607,4,确实,確實,què shí,adverb,副,indeed; really; reliable; real; true,石,5.21,que4 shi2,ch'üeh⁴ shih²,ㄑㄩㄝˋ ㄕˊ,chiueh shyr,,
+1608,608,4,然而,然而,rán ér,conjunction,连,however; yet; but,灬,5.25,ran2 er2,jan² erh²,ㄖㄢˊ ㄦˊ,ran erl,,
+1609,609,4,热闹,熱鬧,rè nao,adjective/verb/noun,形、动、名,bustling with noise and excitement; lively,灬,4.07,re4 nao5,je⁴ nao,ㄖㄜˋ ㄋㄠ˙,reh .nau,场,下/番
+1610,610,4,人生,人生,rén shēng,noun,名,life (one's time on earth),人,4.98,ren2 sheng1,jen² sheng¹,ㄖㄣˊ ㄕㄥ,ren sheng,段/种,
+1611,611,4,人数,人數,rén shù,noun,名,number of people,人,5.11,ren2 shu4,jen² shu⁴,ㄖㄣˊ ㄕㄨˋ,ren shuh,,
+1612,612,4,人员,人員,rén yuán,noun,名,staff; crew; personnel,人,5.48,ren2 yuan2,jen² yüan²,ㄖㄣˊ ㄩㄢˊ,ren yuan,名/位/个,
+1613,613,4,任何,任何,rèn hé,pronoun,代,any; whatever; whichever; whatsoever,亻,5.67,ren4 he2,jen⁴ ho²,ㄖㄣˋ ㄏㄜˊ,renn her,,
+1614,614,4,任务,任務,rèn wu,noun,名,mission; assignment; task; duty; role,亻,5.45,ren4 wu5,jen⁴ wu,ㄖㄣˋ ㄨ˙,renn .u,项/个,
+1615,615,4,扔,扔,rēng,verb,动,to throw; to throw away,扌,4.40,reng1,jeng¹,ㄖㄥ,rheng,,次/下
+1616,616,4,仍,仍,réng,adverb,副,still; yet; to remain; (literary) frequently; often,亻,5.41,reng2,jeng²,ㄖㄥˊ,reng,,
+1617,617,4,仍然,仍然,réng rán,adverb,副,still; as before; yet,亻,5.16,reng2 ran2,jeng² jan²,ㄖㄥˊ ㄖㄢˊ,reng ran,,
+1618,618,4,日常,日常,rì cháng,adjective,形,day-to-day; daily; everyday,日,4.77,ri4 chang2,jih⁴ ch'ang²,ㄖˋ ㄔㄤˊ,ryh charng,,
+1619,619,4,日记,日記,rì jì,noun,名,diary,日,4.49,ri4 ji4,jih⁴ chi⁴,ㄖˋ ㄐㄧˋ,ryh jih,则/本/篇,
+1620,620,4,日期,日期,rì qī,noun,名,date,日,4.70,ri4 qi1,jih⁴ ch'i¹,ㄖˋ ㄑㄧ,ryh chi,个,
+1621,621,4,日子,日子,rì zi,noun,名,day; a (calendar) date; days of one's life,日,4.89,ri4 zi5,jih⁴ tzu,ㄖˋ ㄗ˙,ryh .tzy,个/段,
+1622,622,4,入,入,rù,verb,动,to enter; to go into; to join; to become a member of; to confirm or agree with; abbr. for 入声,入,5.08,ru4,ju⁴,ㄖㄨˋ,ruh,,
+1623,623,4,入口,入口,rù kǒu,noun,名,entrance; to import,入,4.51,ru4 kou3,ju⁴ k'ou³,ㄖㄨˋ ㄎㄡˇ,ruh koou,个/处,
+1624,624,4,入学,入學,rù xué,verb,动,to enter a school or college; to go to school for the first time as a child,入,4.21,ru4 xue2,ju⁴ hsüeh²,ㄖㄨˋ ㄒㄩㄝˊ,ruh shyue,,次
+1625,625,4,入住,入住,rù zhù,verb,动,to check in (at a hotel etc),入,3.90,ru4 zhu4,ju⁴ chu⁴,ㄖㄨˋ ㄓㄨˋ,ruh juh,,次
+1626,626,4,散步,散步,sàn bù,verb,动,to take a walk; to go for a walk,攵,3.93,san4 bu4,san⁴ pu⁴,ㄙㄢˋ ㄅㄨˋ,sann buh,,次/圈
+1627,627,4,扫码,掃碼,sǎo mǎ,verb,动,to scan a QR code or barcode,扌,3.14,sao3 ma3,sao³ ma³,ㄙㄠˇ ㄇㄚˇ,sao maa,,次/下
+1628,628,4,森林,森林,sēn lín,noun,名,forest,木,4.85,sen1 lin2,sen¹ lin²,ㄙㄣ ㄌㄧㄣˊ,sen lin,片,
+1629,629,4,伤心,傷心,shāng xīn,adjective,形,to grieve; to be broken-hearted; to feel deeply hurt,亻,4.42,shang1 xin1,shang¹ hsin¹,ㄕㄤ ㄒㄧㄣ,shang shin,,
+1630,630,4,商量,商量,shāng liang,verb,动,to consult; to talk over; to discuss,口,4.12,shang1 liang5,shang¹ liang,ㄕㄤ ㄌㄧㄤ˙,shang .liang,,下/次/番
+1631,631,4,商品,商品,shāng pǐn,noun,名,commodity; goods; merchandise,口,4.95,shang1 pin3,shang¹ p'in³,ㄕㄤ ㄆㄧㄣˇ,shang piin,件/种/个,
+1632,632,4,上门,上門,shàng mén,verb,动,"to drop in; to visit; to lock a door; (of a shop) to close; to go and live with one's wife's family, in effect becoming a member of her family",一,4.02,shang4 men2,shang⁴ men²,ㄕㄤˋ ㄇㄣˊ,shanq men,,次/趟
+1633,633,4,稍,稍,shāo,adverb,副,somewhat; a little,禾,4.39,shao1,shao¹,ㄕㄠ,shau,,
+1634,634,4,稍微,稍微,shāo wēi,adverb,副,a little bit,禾,4.29,shao1 wei1,shao¹ wei¹,ㄕㄠ ㄨㄟ,shau uei,,
+1635,635,4,少见,少見,shǎo jiàn,adjective,形,rare; seldom seen; (formal) it's a rare pleasure to see you,小,3.75,shao3 jian4,shao³ chien⁴,ㄕㄠˇ ㄐㄧㄢˋ,shao jiann,,
+1636,636,4,少量,少量,shǎo liàng,adjective,形,a smidgen; a little bit; a few,小,4.14,shao3 liang4,shao³ liang⁴,ㄕㄠˇ ㄌㄧㄤˋ,shao lianq,,
+1637,637,4,少数,少數,shǎo shù,noun,名,small number; few; minority,小,5.00,shao3 shu4,shao³ shu⁴,ㄕㄠˇ ㄕㄨˋ,shao shuh,,
+1638,638,4,少年,少年,shào nián,noun,名,early youth; youngster; (literary) youth; young man,小,4.88,shao4 nian2,shao⁴ nien²,ㄕㄠˋ ㄋㄧㄢˊ,shaw nian,个/名,
+1639,639,4,社会,社會,shè huì,noun,名,society,礻,5.99,she4 hui4,she⁴ hui⁴,ㄕㄜˋ ㄏㄨㄟˋ,sheh huey,个,
+1640,640,4,摄氏度,攝氏度,shè shì dù,measure word,量,°C (degrees Celsius),扌,3.57,she4 shi4 du4,she⁴ shih⁴ tu⁴,ㄕㄜˋ ㄕˋ ㄉㄨˋ,sheh shyh duh,,
+1641,641,4,申请,申請,shēn qǐng,verb,动,to apply for sth; application form,田,5.10,shen1 qing3,shen¹ ch'ing³,ㄕㄣ ㄑㄧㄥˇ,shen chiing,,次
+1642,642,4,身,身,shēn,noun/measure word,名、量,body; life; oneself; personally; one's morality and conduct,身,4.73,shen1,shen¹,ㄕㄣ,shen,,
+1643,643,4,身份证,身份證,shēn fèn zhèng,noun,名,identity card; ID,身,4.37,shen1 fen4 zheng4,shen¹ fen⁴ cheng⁴,ㄕㄣ ㄈㄣˋ ㄓㄥˋ,shen fenn jenq,张/个,
+1644,644,4(5),深,深,shēn,adjective/(adverb),形、（副）,deep (lit. and fig.),氵,4.87,shen1,shen¹,ㄕㄣ,shen,,
+1645,645,4,甚至,甚至,shèn zhì,conjunction,连,even; so much so that,甘,5.51,shen4 zhi4,shen⁴ chih⁴,ㄕㄣˋ ㄓˋ,shenn jyh,,
+1646,646,4,生,生,shēng,verb,动,to be born; to give birth; to grow,生,5.30,sheng1,sheng¹,ㄕㄥ,sheng,,次
+1647,647,4(7-9),生,生,shēng,adjective/(adverb),形、（副）,"raw; uncooked; unripe; unfamiliar; (as adverb) very, as in 生怕",生,5.30,sheng1,sheng¹,ㄕㄥ,sheng,,
+1648,648,4,生命,生命,shēng mìng,noun,名,life (as the characteristic of living beings); living being; creature,生,5.23,sheng1 ming4,sheng¹ ming⁴,ㄕㄥ ㄇㄧㄥˋ,sheng minq,个/条,
+1649,649,4,生意,生意,shēng yi,noun,名,business,生,4.50,sheng1 yi5,sheng¹ i,ㄕㄥ ㄧ˙,sheng .i,笔,
+1650,650,4,省,省,shěng,noun,名,province; provincial capital,目,5.46,sheng3,sheng³,ㄕㄥˇ,sheeng,个,
+1651,651,4,剩,剩,shèng,verb,动,to remain; to be left; to have as remainder,刂,4.43,sheng4,sheng⁴,ㄕㄥˋ,shenq,,
+1652,652,4,失败,失敗,shī bài,verb/adjective,动、形,to be defeated; to lose; to fail (e.g. experiments); failure; defeat,大,5.11,shi1 bai4,shih¹ pai⁴,ㄕ ㄅㄞˋ,shy bay,,次
+1653,653,4,失去,失去,shī qù,verb,动,to lose,大,5.17,shi1 qu4,shih¹ ch'ü⁴,ㄕ ㄑㄩˋ,shy chiuh,,次
+1654,654,4,失望,失望,shī wàng,verb/adjective,动、形,disappointed; to lose hope; to despair,大,4.69,shi1 wang4,shih¹ wang⁴,ㄕ ㄨㄤˋ,shy wanq,,次
+1655,655,4,师傅,師傅,shī fu,noun,名,master; qualified worker; respectful form of address for older men,巾,4.32,shi1 fu5,shih¹ fu,ㄕ ㄈㄨ˙,shy .fu,个/位/名,
+1656,656,4,师生,師生,shī shēng,noun,名,teachers and students,巾,4.08,shi1 sheng1,shih¹ sheng¹,ㄕ ㄕㄥ,shy sheng,,
+1657,657,4,十分,十分,shí fēn,adverb,副,very; completely; utterly; extremely; absolutely; hundred percent; to divide into ten equal parts,十,5.23,shi2 fen1,shih² fen¹,ㄕˊ ㄈㄣ,shyr fen,,
+1658,658,4,十字路口,十字路口,shí zì lù kǒu,,,crossroads; intersection,十,3.59,shi2 zi4 lu4 kou3,shih² tzu⁴ lu⁴ k'ou³,ㄕˊ ㄗˋ ㄌㄨˋ ㄎㄡˇ,shyr tzyh luh koou,,
+1659,659,4,时间表,時間表,shí jiān biǎo,noun,名,schedule; timetable,日,3.85,shi2 jian1 biao3,shih² chien¹ piao³,ㄕˊ ㄐㄧㄢ ㄅㄧㄠˇ,shyr jian beau,张/份/个,
+1660,660,4,实际,實際,shí jì,noun/adjective,名、形,reality; practice; practical; realistic; real; actual,宀,5.25,shi2 ji4,shih² chi⁴,ㄕˊ ㄐㄧˋ,shyr jih,,
+1661,661,4,实际上,實際上,shí jì shàng,adverb,副,in fact; in reality; as a matter of fact; in practice,宀,4.92,shi2 ji4 shang4,shih² chi⁴ shang⁴,ㄕˊ ㄐㄧˋ ㄕㄤˋ,shyr jih shanq,,
+1662,662,4,实在,實在,shí zài,adjective/adverb,形、副,really; actually; indeed; true; real; honest; dependable; (philosophy) reality,宀,5.07,shi2 zai4,shih² tsai⁴,ㄕˊ ㄗㄞˋ,shyr tzay,,
+1663,663,4,食品,食品,shí pǐn,noun,名,foodstuff; food; provisions,食,4.98,shi2 pin3,shih² p'in³,ㄕˊ ㄆㄧㄣˇ,shyr piin,种,
+1664,664,4,食堂,食堂,shí táng,noun,名,dining hall; cafeteria,食,3.95,shi2 tang2,shih² t'ang²,ㄕˊ ㄊㄤˊ,shyr tarng,个/间,
+1665,665,4,食物,食物,shí wù,noun,名,food,食,4.94,shi2 wu4,shih² wu⁴,ㄕˊ ㄨˋ,shyr wuh,种,
+1666,666,4,使,使,shǐ,verb,动,to make; to cause; to enable; to use; to employ; to send; to instruct sb to do sth; envoy; messenger,亻,5.70,shi3,shih³,ㄕˇ,shyy,,
+1667,667,4,使馆,使館,shǐ guǎn,noun,名,consulate; diplomatic mission,亻,4.15,shi3 guan3,shih³ kuan³,ㄕˇ ㄍㄨㄢˇ,shyy goan,个/座,
+1668,668,4,使用,使用,shǐ yòng,verb,动,to use; to employ; to apply; to make use of,亻,5.87,shi3 yong4,shih³ yung⁴,ㄕˇ ㄩㄥˋ,shyy yonq,,次
+1669,669,4,世纪,世紀,shì jì,noun,名,century,一,5.41,shi4 ji4,shih⁴ chi⁴,ㄕˋ ㄐㄧˋ,shyh jih,个,
+1670,670,4,市场,市場,shì chǎng,noun,名,marketplace; market (also in abstract),巾,5.64,shi4 chang3,shih⁴ ch'ang³,ㄕˋ ㄔㄤˇ,shyh chaang,个,
+1671,671,4,市区,市區,shì qū,noun,名,urban district; downtown; city center,巾,4.63,shi4 qu1,shih⁴ ch'ü¹,ㄕˋ ㄑㄩ,shyh chiu,,
+1672,672,4,试题,試題,shì tí,noun,名,exam question; test topic,讠,3.58,shi4 ti2,shih⁴ t'i²,ㄕˋ ㄊㄧˊ,shyh tyi,道/套/份,
+1673,673,4,视频,視頻,shì pín,noun,名,video,见,5.50,shi4 pin2,shih⁴ p'in²,ㄕˋ ㄆㄧㄣˊ,shyh pyn,段/个/条,
+1674,674,4,是否,是否,shì fǒu,adverb,副,whether (or not); if; is or isn't,日,5.45,shi4 fou3,shih⁴ fou³,ㄕˋ ㄈㄡˇ,shyh foou,,
+1675,675,4,适合,適合,shì hé,verb,动,to fit; to suit,辶,5.02,shi4 he2,shih⁴ ho²,ㄕˋ ㄏㄜˊ,shyh her,,
+1676,676,4,适应,適應,shì yìng,verb,动,to adapt; to fit; to suit,辶,4.83,shi4 ying4,shih⁴ ying⁴,ㄕˋ ㄧㄥˋ,shyh yinq,,下
+1677,677,4,收费,收費,shōu fèi,verb,动,to charge a fee,攵,4.77,shou1 fei4,shou¹ fei⁴,ㄕㄡ ㄈㄟˋ,shou fey,,次
+1678,678,4,收入,收入,shōu rù,verb/noun,动、名,to take in; income; revenue,攵,5.03,shou1 ru4,shou¹ ju⁴,ㄕㄡ ㄖㄨˋ,shou ruh,笔/个,
+1679,679,4,收拾,收拾,shōu shi,verb,动,to put in order; to tidy up; to pack; to repair; (coll.) to sort sb out; to fix sb,攵,4.25,shou1 shi5,shou¹ shih,ㄕㄡ ㄕ˙,shou .shy,,下/次/顿
+1680,680,4,收听,收聽,shōu tīng,verb,动,to listen to (a radio broadcast),攵,3.94,shou1 ting1,shou¹ t'ing¹,ㄕㄡ ㄊㄧㄥ,shou ting,,次
+1681,681,4,首,首,shǒu,measure word,量,"head; chief; first (occasion, thing etc); classifier for poems, songs etc",首,4.75,shou3,shou³,ㄕㄡˇ,shoou,,
+1682,682,4,首都,首都,shǒu dū,noun,名,capital (city),首,4.82,shou3 du1,shou³ tu¹,ㄕㄡˇ ㄉㄨ,shoou du,个,
+1683,683,4,首先,首先,shǒu xiān,adverb/pronoun,副、代,first (of all); in the first place,首,5.10,shou3 xian1,shou³ hsien¹,ㄕㄡˇ ㄒㄧㄢ,shoou shian,,
+1684,684,4,受不了,受不了,shòu bu liǎo,verb,动,unbearable; unable to endure; can't stand,又,4.25,shou4 bu5 liao3,shou⁴ pu liao³,ㄕㄡˋ ㄅㄨ˙ ㄌㄧㄠˇ,show .bu leau,,
+1685,685,4,受伤,受傷,shòu shāng,verb,动,to sustain injuries; wounded (in an accident etc); harmed,又,4.95,shou4 shang1,shou⁴ shang¹,ㄕㄡˋ ㄕㄤ,show shang,,次
+1686,686,4,售票员,售票員,shòu piào yuán,noun,名,ticket seller,口,2.89,shou4 piao4 yuan2,shou⁴ p'iao⁴ yüan²,ㄕㄡˋ ㄆㄧㄠˋ ㄩㄢˊ,show piaw yuan,个/名/位,
+1687,687,4,输,輸,shū,verb,动,to lose; to be beaten; (bound form) to transport; (literary) to donate; to contribute; (coll.) to enter (a password),车,4.76,shu1,shu¹,ㄕㄨ,shu,,次/场
+1688,688,4,熟,熟,shú,adjective,形,ripe; mature; thoroughly cooked; done; familiar; acquainted; experienced; skilled; (of sleep etc) deep; profound; also pr. [shóu],灬,4.43,shu2,shu²,ㄕㄨˊ,shwu,,
+1689,689,4,熟悉,熟悉,shú xi,verb,动,to be familiar with; to know well,灬,4.70,shu2 xi5,shu² hsi,ㄕㄨˊ ㄒㄧ˙,shwu .shi,,下
+1690,690,4,暑假,暑假,shǔ jià,noun,名,summer vacation,日,3.98,shu3 jia4,shu³ chia⁴,ㄕㄨˇ ㄐㄧㄚˋ,shuu jiah,个,
+1691,691,4,树林,樹林,shù lín,noun,名,woods; grove; forest,木,3.99,shu4 lin2,shu⁴ lin²,ㄕㄨˋ ㄌㄧㄣˊ,shuh lin,片,
+1692,692,4,数,數,shù,noun/numeral,名、数,number; figure; several; a few,攵,5.10,shu4,shu⁴,ㄕㄨˋ,shuh,个,
+1693,693,4,数量,數量,shù liàng,noun,名,amount; quantity; quantitative,攵,5.08,shu4 liang4,shu⁴ liang⁴,ㄕㄨˋ ㄌㄧㄤˋ,shuh lianq,个,
+1694,694,4,数字,數字,shù zì,noun,名,numeral; digit; number; figure; amount; digital (electronics etc),攵,5.10,shu4 zi4,shu⁴ tzu⁴,ㄕㄨˋ ㄗˋ,shuh tzyh,个,
+1695,695,4,帅,帥,shuài,adjective,形,"(bound form) commander-in-chief; (bound form) to lead; to command; handsome; graceful; dashing; elegant; (coll.) cool!; sweet!; (Chinese chess) general (on the red side, equivalent to a king in Western chess)",巾,4.18,shuai4,shuai⁴,ㄕㄨㄞˋ,shuay,,
+1696,696,4,顺便,順便,shùn biàn,adverb,副,conveniently; in passing; without much extra effort,页,4.24,shun4 bian4,shun⁴ pien⁴,ㄕㄨㄣˋ ㄅㄧㄢˋ,shuenn biann,,
+1697,697,4,顺利,順利,shùn lì,adjective,形,smoothly; without a hitch,页,4.79,shun4 li4,shun⁴ li⁴,ㄕㄨㄣˋ ㄌㄧˋ,shuenn lih,,
+1698,698,4,顺序,順序,shùn xù,noun,名,sequence; order,页,4.38,shun4 xu4,shun⁴ hsü⁴,ㄕㄨㄣˋ ㄒㄩˋ,shuenn shiuh,个/种,
+1699,699,4,说法,說法,shuō fǎ,noun,名,way of speaking; wording; formulation; one's version (of events); statement; theory; hypothesis; interpretation,讠,4.88,shuo1 fa3,shuo¹ fa³,ㄕㄨㄛ ㄈㄚˇ,shuo faa,种/个,
+1700,700,4,说明,說明,shuō míng,verb/noun,动、名,to explain; to illustrate; to indicate; to show; to prove; explanation; directions; caption,讠,5.32,shuo1 ming2,shuo¹ ming²,ㄕㄨㄛ ㄇㄧㄥˊ,shuo ming,个,下/次
+1701,701,4,说明书,說明書,shuō míng shū,noun,名,(technical) manual; (book of) directions; synopsis (of a play or film); specification (patent),讠,3.81,shuo1 ming2 shu1,shuo¹ ming² shu¹,ㄕㄨㄛ ㄇㄧㄥˊ ㄕㄨ,shuo ming shu,份/本,
+1702,702,4,硕士,碩士,shuò shì,noun,名,master's degree; person who has a master's degree; learned person,石,4.41,shuo4 shi4,shuo⁴ shih⁴,ㄕㄨㄛˋ ㄕˋ,shuoh shyh,名/位/个,
+1703,703,4(5),死,死,sǐ,verb/adjective/(adverb),动、形、（副）,to die; impassable; uncrossable; inflexible; rigid; extremely; damned,歹,5.59,si3,ssu³,ㄙˇ,syy,,次/回
+1704,704,4,速度,速度,sù dù,noun,名,speed; rate; velocity; (music) tempo,辶,5.09,su4 du4,su⁴ tu⁴,ㄙㄨˋ ㄉㄨˋ,suh duh,个,
+1705,705,4,塑料,塑料,sù liào,noun,名,plastics,土,4.16,su4 liao4,su⁴ liao⁴,ㄙㄨˋ ㄌㄧㄠˋ,suh liaw,种,
+1706,706,4,酸,酸,suān,adjective,形,sour; tart; sick at heart; grieved; sore; aching; pedantic; impractical; to make sarcastic remarks about sb; an acid,酉,4.24,suan1,suan¹,ㄙㄨㄢ,suan,,
+1707,707,4,酸奶,酸奶,suān nǎi,noun,名,yogurt,酉,3.49,suan1 nai3,suan¹ nai³,ㄙㄨㄢ ㄋㄞˇ,suan nae,杯/瓶/盒,
+1708,708,4,算,算,suàn,verb/adverb,动、副,to regard as; to figure; to calculate; to compute,⺮,5.14,suan4,suan⁴,ㄙㄨㄢˋ,suann,,下/遍/次
+1709,709,4,随便,隨便,suí biàn,verb/adjective/conjunction,动、形、连,as one wishes; as one pleases; at random; negligent; casual; wanton,阝,4.66,sui2 bian4,sui² pien⁴,ㄙㄨㄟˊ ㄅㄧㄢˋ,swei biann,,
+1710,710,4,随着,隨著,suí zhe,preposition,介,along with; in the wake of; following,阝,5.04,sui2 zhe5,sui² che,ㄙㄨㄟˊ ㄓㄜ˙,swei .je,,
+1711,711,4,孙女,孫女,sūn nǚ,noun,名,son's daughter; granddaughter,子,3.80,sun1 nü3,sun¹ nü³,ㄙㄨㄣ ㄋㄩˇ,suen neu,个,
+1712,712,4,孙子,孫子,sūn zi,noun,名,grandson; son's son,子,4.29,sun1 zi5,sun¹ tzu,ㄙㄨㄣ ㄗ˙,suen .tzy,个,
+1713,713,4(5),所有,所有,suǒ yǒu,adjective/(verb/noun),形、（动、名）,all; to have; to possess; to own,户,5.78,suo3 you3,so³ yu³,ㄙㄨㄛˇ ㄧㄡˇ,suoo yeou,,
+1714,714,4(5),台,臺,tái,measure word/(noun),量、（名）,platform; stage; terrace; stand; support; station; broadcasting station; classifier for vehicles or machines,口,5.40,tai2,t'ai²,ㄊㄞˊ,tair,个/座,
+1715,715,4,抬,抬,tái,verb,动,to lift; to raise; (of two or more persons) to carry,扌,4.08,tai2,t'ai²,ㄊㄞˊ,tair,,下/次
+1716,716,4,抬头,抬頭,tái tóu,verb,动,"to raise one's head; to gain ground; account name, or space for writing the name on checks, bills etc",扌,3.95,tai2 tou2,t'ai² t'ou²,ㄊㄞˊ ㄊㄡˊ,tair tour,,下/次
+1717,717,4,态度,態度,tài dù,noun,名,manner; bearing; attitude; approach,心,5.10,tai4 du4,t'ai⁴ tu⁴,ㄊㄞˋ ㄉㄨˋ,tay duh,种/个,
+1718,718,4,谈,談,tán,verb,动,to speak; to talk; to converse; to chat; to discuss,讠,5.18,tan2,t'an²,ㄊㄢˊ,tarn,,次/下
+1719,719,4,弹,彈,tán,verb,动,to pluck (a string); to play (a string instrument); to spring or leap; to shoot (e.g. with a catapult); (of cotton) to fluff or tease; to flick; to flip; to accuse; to impeach; elastic (of materials),弓,4.46,tan2,t'an²,ㄊㄢˊ,tarn,,下/遍/次
+1720,720,4,汤,湯,tāng,noun,名,soup; hot or boiling water; decoction of medicinal herbs; water in which sth has been boiled,氵,4.40,tang1,t'ang¹,ㄊㄤ,tang,碗/锅/口,
+1721,721,4,躺,躺,tǎng,verb,动,to recline; to lie down,身,4.58,tang3,t'ang³,ㄊㄤˇ,taang,,下
+1722,722,4,趟,趟,tàng,measure word,量,"classifier for times, round trips or rows; a time; a trip",走,3.79,tang4,t'ang⁴,ㄊㄤˋ,tanq,,
+1723,723,4,讨论,討論,tǎo lùn,verb,动,to discuss; to talk over,讠,5.29,tao3 lun4,t'ao³ lun⁴,ㄊㄠˇ ㄌㄨㄣˋ,tao luenn,,次/下/番
+1724,724,4,讨厌,討厭,tǎo yàn,adjective/verb,形、动,to dislike; to loathe; disagreeable; troublesome; annoying,讠,4.79,tao3 yan4,t'ao³ yen⁴,ㄊㄠˇ ㄧㄢˋ,tao yann,,
+1725,725,4,特点,特點,tè diǎn,noun,名,characteristic (feature); trait; feature,牛,4.98,te4 dian3,t'e⁴ tien³,ㄊㄜˋ ㄉㄧㄢˇ,teh dean,个,
+1726,726,4,提,提,tí,verb,动,to carry (hanging down from the hand); to lift; to put forward; to mention; to raise (an issue); upwards character stroke; lifting brush stroke (in painting); scoop for measuring liquid,扌,5.14,ti2,t'i²,ㄊㄧˊ,tyi,,下/次
+1727,727,4,提出,提出,tí chū,verb,动,to raise (an issue); to propose; to put forward; to suggest; to post (on a website); to withdraw (cash),扌,5.51,ti2 chu1,t'i² ch'u¹,ㄊㄧˊ ㄔㄨ,tyi chu,,次
+1728,728,4,提到,提到,tí dào,verb,动,to mention; to raise (a subject); to refer to,扌,4.76,ti2 dao4,t'i² tao⁴,ㄊㄧˊ ㄉㄠˋ,tyi daw,,次
+1729,729,4,提供,提供,tí gōng,verb,动,to offer; to supply; to provide; to furnish,扌,5.72,ti2 gong1,t'i² kung¹,ㄊㄧˊ ㄍㄨㄥ,tyi gong,,次
+1730,730,4,提前,提前,tí qián,verb,动,to shift to an earlier date; to do sth ahead of time; in advance,扌,4.63,ti2 qian2,t'i² ch'ien²,ㄊㄧˊ ㄑㄧㄢˊ,tyi chyan,,次
+1731,731,4,提醒,提醒,tí xǐng,verb,动,to remind; to call attention to; to warn of,扌,4.78,ti2 xing3,t'i² hsing³,ㄊㄧˊ ㄒㄧㄥˇ,tyi shiing,,次/下/声
+1732,732,4,体检,體檢,tǐ jiǎn,verb,动,abbr. for 体格检查,亻,3.91,ti3 jian3,t'i³ chien³,ㄊㄧˇ ㄐㄧㄢˇ,tii jean,,次
+1733,733,4,体温,體溫,tǐ wēn,noun,名,(body) temperature,亻,3.62,ti3 wen1,t'i³ wen¹,ㄊㄧˇ ㄨㄣ,tii uen,,
+1734,734,4,体重,體重,tǐ zhòng,noun,名,body weight,亻,4.31,ti3 zhong4,t'i³ chung⁴,ㄊㄧˇ ㄓㄨㄥˋ,tii jonq,,
+1735,735,4,填写,填寫,tián xiě,verb,动,to fill in a form; to write data in a box (on a questionnaire or web form),土,4.01,tian2 xie3,t'ien² hsieh³,ㄊㄧㄢˊ ㄒㄧㄝˇ,tyan shiee,,次/遍/下
+1736,736,4,条件,條件,tiáo jiàn,noun,名,condition; circumstance; term; factor; requirement; prerequisite; qualification; situation; state; condition,木,5.32,tiao2 jian4,t'iao² chien⁴,ㄊㄧㄠˊ ㄐㄧㄢˋ,tyau jiann,个,
+1737,737,4,听力,聽力,tīng lì,noun,名,hearing; listening ability,口,3.65,ting1 li4,t'ing¹ li⁴,ㄊㄧㄥ ㄌㄧˋ,ting lih,,
+1738,738,4,听众,聽眾,tīng zhòng,noun,名,audience; listeners,口,4.10,ting1 zhong4,t'ing¹ chung⁴,ㄊㄧㄥ ㄓㄨㄥˋ,ting jonq,位/名/个,
+1739,739,4,停,停,tíng,verb,动,to stop; to halt; to park (a car),亻,4.70,ting2,t'ing²,ㄊㄧㄥˊ,tyng,,下/次
+1740,740,4,停车,停車,tíng chē,verb,动,to pull up (stop one's vehicle); to park; (of a machine) to stop working; to stall,亻,4.28,ting2 che1,t'ing² ch'e¹,ㄊㄧㄥˊ ㄔㄜ,tyng che,,次/下
+1741,741,4,停车场,停車場,tíng chē chǎng,noun,名,parking lot; car park,亻,4.18,ting2 che1 chang3,t'ing² ch'e¹ ch'ang³,ㄊㄧㄥˊ ㄔㄜ ㄔㄤˇ,tyng che chaang,个/座,
+1742,742,4,停止,停止,tíng zhǐ,verb,动,to stop; to halt; to cease,亻,5.05,ting2 zhi3,t'ing² chih³,ㄊㄧㄥˊ ㄓˇ,tyng jyy,,次
+1743,743,4(7-9),通,通,tōng,verb/adjective/(measure word),动、形、（量）,"to go through; to know well; (suffix) expert; to connect; to communicate; open; to clear; classifier for letters, telegrams, phone calls etc",辶,4.82,tong1,t'ung¹,ㄊㄨㄥ,tong,,次/下
+1744,744,4,通过,通過,tōng guò,verb/preposition,动、介,to pass through; to get through; to adopt (a resolution); to pass (legislation); to pass (a test); by means of; through; via,辶,5.80,tong1 guo4,t'ung¹ kuo⁴,ㄊㄨㄥ ㄍㄨㄛˋ,tong guoh,,次
+1745,745,4,通知,通知,tōng zhī,verb/noun,动、名,to notify; to inform; notice; notification,辶,5.01,tong1 zhi1,t'ung¹ chih¹,ㄊㄨㄥ ㄓ,tong jy,个,声/下/次
+1746,746,4,同时,同時,tóng shí,noun/conjunction,名、连,at the same time; simultaneously,口,5.79,tong2 shi2,t'ung² shih²,ㄊㄨㄥˊ ㄕˊ,torng shyr,,
+1747,747,4,同样,同樣,tóng yàng,adjective,形,same; equal; equivalent,口,5.26,tong2 yang4,t'ung² yang⁴,ㄊㄨㄥˊ ㄧㄤˋ,torng yanq,,
+1748,748,4,童年,童年,tóng nián,noun,名,childhood,立,4.19,tong2 nian2,t'ung² nien²,ㄊㄨㄥˊ ㄋㄧㄢˊ,torng nian,个,
+1749,749,4,桶,桶,tǒng,noun,名,bucket; (trash) can; barrel (of oil etc),木,4.02,tong3,t'ung³,ㄊㄨㄥˇ,toong,个/只,
+1750,750,4(7-9),痛,痛,tòng,adjective/(adverb),形、（副）,ache; pain; sorrow; deeply; thoroughly,疒,4.50,tong4,t'ung⁴,ㄊㄨㄥˋ,tonq,,
+1751,751,4,头痛,頭痛,tóu tòng,adjective,形,to have a headache,大,3.96,tou2 tong4,t'ou² t'ung⁴,ㄊㄡˊ ㄊㄨㄥˋ,tour tonq,,
+1752,752,4(7-9),图,圖,tú,noun/(verb),名、（动）,diagram; picture; drawing; chart; map; to plan; to scheme; to attempt; to pursue; to seek,囗,5.58,tu2,t'u²,ㄊㄨˊ,twu,张,
+1753,753,4,图片,圖片,tú piàn,noun,名,picture; photograph,囗,5.36,tu2 pian4,t'u² p'ien⁴,ㄊㄨˊ ㄆㄧㄢˋ,twu piann,张,
+1754,754,4(6),土,土,tǔ,noun/(adjective),名、（形）,earth; dust; clay; local; indigenous; crude opium; unsophisticated; one of the eight categories of ancient musical instruments 八音,土,4.46,tu3,t'u³,ㄊㄨˇ,tuu,把/堆/层,
+1755,755,4,推,推,tuī,verb,动,to push; to cut; to refuse; to reject; to decline; to shirk (responsibility); to put off; to delay; to push forward; to nominate; to elect; massage,扌,4.87,tui1,t'ui¹,ㄊㄨㄟ,tuei,,下/把/次
+1756,756,4,推迟,推遲,tuī chí,verb,动,to postpone; to put off; to defer,扌,4.08,tui1 chi2,t'ui¹ ch'ih²,ㄊㄨㄟ ㄔˊ,tuei chyr,,次
+1757,757,4,推出,推出,tuī chū,verb,动,to push out; to release; to launch; to publish; to recommend,扌,5.04,tui1 chu1,t'ui¹ ch'u¹,ㄊㄨㄟ ㄔㄨ,tuei chu,,次
+1758,758,4,脱,脫,tuō,verb,动,to shed; to take off; to escape; to get away from,⺼,4.55,tuo1,t'o¹,ㄊㄨㄛ,tuo,,次/下
+1759,759,4,袜子,襪子,wà zi,noun,名,socks; stockings,衤,3.91,wa4 zi5,wa⁴ tzu,ㄨㄚˋ ㄗ˙,wah .tzy,双/只,
+1760,760,4,外出,外出,wài chū,verb,动,to go out; to go away (on a trip etc),夕,4.14,wai4 chu1,wai⁴ ch'u¹,ㄨㄞˋ ㄔㄨ,way chu,,次/趟
+1761,761,4,外套,外套,wài tào,noun,名,coat; jacket,夕,3.89,wai4 tao4,wai⁴ t'ao⁴,ㄨㄞˋ ㄊㄠˋ,way taw,件,
+1762,762,4,完全,完全,wán quán,adjective/adverb,形、副,complete; whole; totally; entirely,宀,5.56,wan2 quan2,wan² ch'üan²,ㄨㄢˊ ㄑㄩㄢˊ,wan chyuan,,
+1763,763,4,晚安,晚安,wǎn ān,verb,动,Good night!; Good evening!,日,4.46,wan3 an1,wan³ an¹,ㄨㄢˇ ㄢ,woan an,,
+1764,764,4,晚餐,晚餐,wǎn cān,noun,名,evening meal; dinner,日,4.10,wan3 can1,wan³ ts'an¹,ㄨㄢˇ ㄘㄢ,woan tsan,份/顿/次,
+1765,765,4,网购,網購,wǎng gòu,verb,动,Internet shopping; to purchase online,网,3.57,wang3 gou4,wang³ kou⁴,ㄨㄤˇ ㄍㄡˋ,woang gow,,次
+1766,766,4,网页,網頁,wǎng yè,noun,名,web page,网,4.86,wang3 ye4,wang³ yeh⁴,ㄨㄤˇ ㄧㄝˋ,woang yeh,个,
+1767,767,4,网友,網友,wǎng yǒu,noun,名,online friend; Internet user,网,4.95,wang3 you3,wang³ yu³,ㄨㄤˇ ㄧㄡˇ,woang yeou,个/位/名,
+1768,768,4,网址,網址,wǎng zhǐ,noun,名,website; web address; URL,网,5.09,wang3 zhi3,wang³ chih³,ㄨㄤˇ ㄓˇ,woang jyy,个,
+1769,769,4,往往,往往,wǎng wǎng,adverb,副,usually; in many cases; more often than not,彳,4.86,wang3 wang3,wang³ wang³,ㄨㄤˇ ㄨㄤˇ,woang woang,,
+1770,770,4,危险,危險,wēi xiǎn,adjective/noun,形、名,danger; dangerous,㔾,5.09,wei1 xian3,wei¹ hsien³,ㄨㄟ ㄒㄧㄢˇ,uei shean,种/个,
+1771,771,4,为,為,wéi,verb,动,to take sth as; to act as; to serve as; to become; to be; to do,丶,6.69,wei2,wei²,ㄨㄟˊ,wei,,
+1772,772,4,卫生,衛生,wèi shēng,adjective/noun,形、名,health; hygiene; sanitation,乛,4.89,wei4 sheng1,wei⁴ sheng¹,ㄨㄟˋ ㄕㄥ,wey sheng,,
+1773,773,4,味,味,wèi,noun,名,taste; smell; quality; sense,口,4.35,wei4,wei⁴,ㄨㄟˋ,wey,股/种,
+1774,774,4,味道,味道,wèi dào,noun,名,flavor; taste; (fig.) feeling (of ...); sense (of ...); hint (of ...); (fig.) interest; delight; (dialect) smell; odor,口,4.62,wei4 dao4,wei⁴ tao⁴,ㄨㄟˋ ㄉㄠˋ,wey daw,种/股,
+1775,775,4,温度,溫度,wēn dù,noun,名,temperature,氵,4.62,wen1 du4,wen¹ tu⁴,ㄨㄣ ㄉㄨˋ,uen duh,个,
+1776,776,4,文件,文件,wén jiàn,noun,名,document; file,文,5.08,wen2 jian4,wen² chien⁴,ㄨㄣˊ ㄐㄧㄢˋ,wen jiann,份,
+1777,777,4,文章,文章,wén zhāng,noun,名,article; essay; literary works; writings; hidden meaning,文,5.23,wen2 zhang1,wen² chang¹,ㄨㄣˊ ㄓㄤ,wen jang,篇/段,
+1778,778,4,文字,文字,wén zì,noun,名,character; script; writing; written language; writing style; phraseology,文,4.95,wen2 zi4,wen² tzu⁴,ㄨㄣˊ ㄗˋ,wen tzyh,种/段/个,
+1779,779,4,闻,聞,wén,verb,动,to hear; news; well-known; famous; reputation; fame; to smell; to sniff at,门,4.37,wen2,wen²,ㄨㄣˊ,wen,,下/次
+1780,780,4,污染,污染,wū rǎn,verb,动,to pollute; to contaminate (lit. and fig.),氵,4.81,wu1 ran3,wu¹ jan³,ㄨ ㄖㄢˇ,u raan,,次
+1781,781,4,无,無,wú,verb,动,not to have; no; none; not; to lack; un-; -less,无,5.65,wu2,wu²,ㄨˊ,wu,,
+1782,782,4,无法,無法,wú fǎ,verb,动,unable; incapable,无,5.54,wu2 fa3,wu² fa³,ㄨˊ ㄈㄚˇ,wu faa,,
+1783,783,4,无聊,無聊,wú liáo,adjective,形,bored; boring; senseless,无,4.42,wu2 liao2,wu² liao²,ㄨˊ ㄌㄧㄠˊ,wu liau,,
+1784,784,4,无论,無論,wú lùn,conjunction,连,no matter what or how; regardless of whether...,无,5.14,wu2 lun4,wu² lun⁴,ㄨˊ ㄌㄨㄣˋ,wu luenn,,
+1785,785,4,午餐,午餐,wǔ cān,noun,名,lunch; luncheon,十,4.22,wu3 can1,wu³ ts'an¹,ㄨˇ ㄘㄢ,wuu tsan,份/顿/次,
+1786,786,4,误会,誤會,wù huì,verb/noun,动、名,to misunderstand; to mistake; misunderstanding,讠,4.17,wu4 hui4,wu⁴ hui⁴,ㄨˋ ㄏㄨㄟˋ,wuh huey,场/个,次
+1787,787,4,西部,西部,xī bù,noun,名,western part,西,4.84,xi1 bu4,hsi¹ pu⁴,ㄒㄧ ㄅㄨˋ,shi buh,,
+1788,788,4,西红柿,西紅柿,xī hóng shì,noun,名,tomato,西,3.59,xi1 hong2 shi4,hsi¹ hung² shih⁴,ㄒㄧ ㄏㄨㄥˊ ㄕˋ,shi horng shyh,个,
+1789,789,4,吸,吸,xī,verb,动,to breathe; to suck in; to absorb; to inhale,口,4.39,xi1,hsi¹,ㄒㄧ,shi,,口/下/次
+1790,790,4,吸引,吸引,xī yǐn,verb,动,to attract; to appeal to; to fascinate,口,4.93,xi1 yin3,hsi¹ yin³,ㄒㄧ ㄧㄣˇ,shi yiin,,
+1791,791,4,细,細,xì,adjective,形,thin or slender; finely particulate; thin and soft; fine; delicate; trifling; (of a sound) quiet; frugal,纟,4.25,xi4,hsi⁴,ㄒㄧˋ,shih,,
+1792,792,4,细心,細心,xì xīn,adjective,形,careful; attentive,纟,3.83,xi4 xin1,hsi⁴ hsin¹,ㄒㄧˋ ㄒㄧㄣ,shih shin,,
+1793,793,4,下降,下降,xià jiàng,verb,动,to decline; to drop; to fall; to go down; to decrease,一,4.80,xia4 jiang4,hsia⁴ chiang⁴,ㄒㄧㄚˋ ㄐㄧㄤˋ,shiah jianq,,次
+1794,794,4,鲜,鮮,xiān,adjective,形,fresh; bright (in color); delicious; tasty; delicacy; aquatic foods,鱼,3.84,xian1,hsien¹,ㄒㄧㄢ,shian,,
+1795,795,4,鲜花,鮮花,xiān huā,noun,名,flower; fresh flowers,鱼,4.15,xian1 hua1,hsien¹ hua¹,ㄒㄧㄢ ㄏㄨㄚ,shian hua,束/朵,
+1796,796,4,咸,鹹,xián,adjective,形,salted; salty; stingy; miserly,口,3.83,xian2,hsien²,ㄒㄧㄢˊ,shyan,,
+1797,797,4,现金,現金,xiàn jīn,noun,名,cash,王,4.63,xian4 jin1,hsien⁴ chin¹,ㄒㄧㄢˋ ㄐㄧㄣ,shiann jin,笔,
+1798,798,4,现有,現有,xiàn yǒu,verb/adjective,动、形,currently existing; currently available,王,4.70,xian4 you3,hsien⁴ yu³,ㄒㄧㄢˋ ㄧㄡˇ,shiann yeou,,
+1799,799,4,线上,線上,xiàn shàng,noun,名,online,纟,4.53,xian4 shang4,hsien⁴ shang⁴,ㄒㄧㄢˋ ㄕㄤˋ,shiann shanq,,
+1800,800,4,线下,線下,xiàn xià,noun,名,offline; below the line,纟,3.98,xian4 xia4,hsien⁴ hsia⁴,ㄒㄧㄢˋ ㄒㄧㄚˋ,shiann shiah,,
+1801,801,4,羡慕,羨慕,xiàn mù,verb,动,to envy; to admire,羊,4.08,xian4 mu4,hsien⁴ mu⁴,ㄒㄧㄢˋ ㄇㄨˋ,shiann muh,,
+1802,802,4,相比,相比,xiāng bǐ,verb,动,to compare,目,4.69,xiang1 bi3,hsiang¹ pi³,ㄒㄧㄤ ㄅㄧˇ,shiang bii,,
+1803,803,4,相反,相反,xiāng fǎn,adjective/conjunction,形、连,opposite; contrary,目,4.67,xiang1 fan3,hsiang¹ fan³,ㄒㄧㄤ ㄈㄢˇ,shiang faan,,
+1804,804,4,相互,相互,xiāng hù,adverb,副,each other; mutual,目,4.76,xiang1 hu4,hsiang¹ hu⁴,ㄒㄧㄤ ㄏㄨˋ,shiang huh,,
+1805,805,4,相同,相同,xiāng tóng,adjective,形,identical; same,目,5.06,xiang1 tong2,hsiang¹ t'ung²,ㄒㄧㄤ ㄊㄨㄥˊ,shiang torng,,
+1806,806,4,香,香,xiāng,adjective,形,fragrant; sweet smelling; aromatic; savory or appetizing; (to eat) with relish; (of sleep) sound; perfume or spice; joss or incense stick,香,4.49,xiang1,hsiang¹,ㄒㄧㄤ,shiang,,
+1807,807,4,详细,詳細,xiáng xì,adjective,形,detailed; in detail; minute,讠,4.81,xiang2 xi4,hsiang² hsi⁴,ㄒㄧㄤˊ ㄒㄧˋ,shyang shih,,
+1808,808,4,响,響,xiǎng,verb/adjective,动、形,echo; sound; noise; to make a sound; to sound; to ring; loud; classifier for noises,口,4.48,xiang3,hsiang³,ㄒㄧㄤˇ,sheang,,下/声/次
+1809,809,4,想法,想法,xiǎng fǎ,noun,名,way of thinking; opinion; notion; to think of a way (to do sth),心,4.91,xiang3 fa3,hsiang³ fa³,ㄒㄧㄤˇ ㄈㄚˇ,sheang faa,个,
+1810,810,4,项,項,xiàng,measure word,量,"back of neck; item; thing; term (in a mathematical formula); sum (of money); classifier for principles, items, clauses, tasks, research projects etc",页,5.03,xiang4,hsiang⁴,ㄒㄧㄤˋ,shianq,,
+1811,811,4,消息,消息,xiāo xi,noun,名,news; information,氵,5.25,xiao1 xi5,hsiao¹ hsi,ㄒㄧㄠ ㄒㄧ˙,shiau .shi,条,
+1812,812,4,小吃,小吃,xiǎo chī,noun,名,snack; refreshments,小,3.87,xiao3 chi1,hsiao³ ch'ih¹,ㄒㄧㄠˇ ㄔ,sheau chy,种/份,
+1813,813,4,小伙子,小伙子,xiǎo huǒ zi,noun,名,young man; young guy; lad; youngster,小,4.07,xiao3 huo3 zi5,hsiao³ huo³ tzu,ㄒㄧㄠˇ ㄏㄨㄛˇ ㄗ˙,sheau huoo .tzy,个,
+1814,814,4,小说,小說,xiǎo shuō,noun,名,novel; fiction,小,5.18,xiao3 shuo1,hsiao³ shuo¹,ㄒㄧㄠˇ ㄕㄨㄛ,sheau shuo,本/部,
+1815,815,4,小组,小組,xiǎo zǔ,noun,名,group,小,4.87,xiao3 zu3,hsiao³ tsu³,ㄒㄧㄠˇ ㄗㄨˇ,sheau tzuu,个,
+1816,816,4,笑话,笑話,xiào hua,noun/verb,名、动,joke; jest; to laugh at; to mock,⺮,4.45,xiao4 hua5,hsiao⁴ hua,ㄒㄧㄠˋ ㄏㄨㄚ˙,shiaw .hua,个,次
+1817,817,4,效果,效果,xiào guǒ,noun,名,result; effect; efficacy; (theater) sound or visual effects,攵,5.05,xiao4 guo3,hsiao⁴ kuo³,ㄒㄧㄠˋ ㄍㄨㄛˇ,shiaw guoo,种/个,
+1818,818,4,血,血,xiě,noun,名,blood; also pr. [xuè],血,4.77,xie3,hsieh³,ㄒㄧㄝˇ,shiee,滴/片,
+1819,819,4,心,心,xīn,noun,名,heart; mind; intention; center; core,心,5.36,xin1,hsin¹,ㄒㄧㄣ,shin,颗/个,
+1820,820,4,心情,心情,xīn qíng,noun,名,mood; frame of mind,心,4.69,xin1 qing2,hsin¹ ch'ing²,ㄒㄧㄣ ㄑㄧㄥˊ,shin chyng,种/个,
+1821,821,4,辛苦,辛苦,xīn kǔ,adjective/verb,形、动,exhausting; hard; tough; arduous; to work hard; to go to a lot of trouble; hardship(s),辛,4.41,xin1 ku3,hsin¹ k'u³,ㄒㄧㄣ ㄎㄨˇ,shin kuu,,下
+1822,822,4,信号,信號,xìn hào,noun,名,signal,亻,4.85,xin4 hao4,hsin⁴ hao⁴,ㄒㄧㄣˋ ㄏㄠˋ,shinn haw,个/种,
+1823,823,4,信息,信息,xìn xī,noun,名,information; news; message,亻,5.48,xin4 xi1,hsin⁴ hsi¹,ㄒㄧㄣˋ ㄒㄧ,shinn shi,条/个,
+1824,824,4,信心,信心,xìn xīn,noun,名,confidence; faith (in sb or sth),亻,4.69,xin4 xin1,hsin⁴ hsin¹,ㄒㄧㄣˋ ㄒㄧㄣ,shinn shin,份,
+1825,825,4,兴奋,興奮,xīng fèn,adjective/verb,形、动,excited; excitement; (physiology) excitation,八,4.70,xing1 fen4,hsing¹ fen⁴,ㄒㄧㄥ ㄈㄣˋ,shing fenn,,阵
+1826,826,4,星星,星星,xīng xing,noun,名,(coll.) a star; the stars in the sky,日,4.12,xing1 xing5,hsing¹ hsing,ㄒㄧㄥ ㄒㄧㄥ˙,shing .shing,颗,
+1827,827,4,醒,醒,xǐng,verb,动,to wake up; to be awake; to become aware; to sober up; to come to,酉,4.40,xing3,hsing³,ㄒㄧㄥˇ,shiing,,次
+1828,828,4,幸福,幸福,xìng fú,noun/adjective,名、形,happiness; happy; blessed,干,4.84,xing4 fu2,hsing⁴ fu²,ㄒㄧㄥˋ ㄈㄨˊ,shinq fwu,种/份,
+1829,829,4,性,性,xìng,suffix,后缀,"nature; character; property; quality; attribute; sexuality; sex; gender; suffix forming adjective from verb; suffix forming noun from adjective, corresponding to -ness or -ity; essence",忄,5.33,xing4,hsing⁴,ㄒㄧㄥˋ,shinq,,
+1830,830,4,性别,性別,xìng bié,noun,名,gender; sex,忄,4.59,xing4 bie2,hsing⁴ pieh²,ㄒㄧㄥˋ ㄅㄧㄝˊ,shinq bye,种,
+1831,831,4,性格,性格,xìng gé,noun,名,nature; disposition; temperament; character,忄,4.63,xing4 ge2,hsing⁴ ko²,ㄒㄧㄥˋ ㄍㄜˊ,shinq ger,种/个,
+1832,832,4,兄弟,兄弟,xiōng dì,noun,名,"brothers; younger brother; I, me (humble term used by men in public speech); brotherly; fraternal",儿,5.07,xiong1 di4,hsiung¹ ti⁴,ㄒㄩㄥ ㄉㄧˋ,shiong dih,个,
+1833,833,4,熊,熊,xióng,noun,名,bear; (coll.) to scold; to rebuke; (coll.) weak; incapable,灬,4.30,xiong2,hsiung²,ㄒㄩㄥˊ,shyong,只/头,
+1834,834,4,修,修,xiū,verb,动,to decorate; to embellish; to repair; to build; to write; to cultivate; to study; to take (a class),亻,4.65,xiu1,hsiu¹,ㄒㄧㄡ,shiou,,次/下
+1835,835,4,修理,修理,xiū lǐ,verb,动,to repair; to fix; to prune; to trim; (coll.) to sort sb out; to fix sb,亻,4.13,xiu1 li3,hsiu¹ li³,ㄒㄧㄡ ㄌㄧˇ,shiou lii,,次/下
+1836,836,4,许多,許多,xǔ duō,numeral,数,many; a lot of; much,讠,5.63,xu3 duo1,hsü³ to¹,ㄒㄩˇ ㄉㄨㄛ,sheu duo,,
+1837,837,4,学费,學費,xué fèi,noun,名,tuition fee; tuition,子,4.22,xue2 fei4,hsüeh² fei⁴,ㄒㄩㄝˊ ㄈㄟˋ,shyue fey,笔,
+1838,838,4,学院,學院,xué yuàn,noun,名,college; educational institute; school; faculty,子,5.27,xue2 yuan4,hsüeh² yüan⁴,ㄒㄩㄝˊ ㄩㄢˋ,shyue yuann,所,
+1839,839,4,压,壓,yā,verb,动,to press; to push down; to keep under (control); pressure,厂,4.64,ya1,ya¹,ㄧㄚ,ia,,下/次
+1840,840,4,压力,壓力,yā lì,noun,名,pressure,厂,5.13,ya1 li4,ya¹ li⁴,ㄧㄚ ㄌㄧˋ,ia lih,种/股,
+1841,841,4,牙膏,牙膏,yá gāo,noun,名,toothpaste,牙,3.61,ya2 gao1,ya² kao¹,ㄧㄚˊ ㄍㄠ,ya gau,管/支,
+1842,842,4,亚洲,亞洲,Yà zhōu,noun,名,Asia (abbr. for 亚细亚洲),一,5.22,Ya4 zhou1,ya⁴ chou¹,ㄧㄚˋ ㄓㄡ,yah jou,,
+1843,843,4,烟,煙,yān,noun,名,cigarette or pipe tobacco; smoke; mist; vapour; tobacco plant; (of the eyes) to be irritated by smoke,火,4.57,yan1,yen¹,ㄧㄢ,ian,根/缕,
+1844,844,4,严格,嚴格,yán gé,adjective/verb,形、动,strict; stringent; tight; rigorous,一,4.88,yan2 ge2,yen² ko²,ㄧㄢˊ ㄍㄜˊ,yan ger,,
+1845,845,4,严重,嚴重,yán zhòng,adjective,形,grave; serious; severe; critical,一,5.41,yan2 zhong4,yen² chung⁴,ㄧㄢˊ ㄓㄨㄥˋ,yan jonq,,
+1846,846,4,研究,研究,yán jiū,verb,动,research; a study; to research; to look into,石,5.69,yan2 jiu1,yen² chiu¹,ㄧㄢˊ ㄐㄧㄡ,yan jiou,,下/番/次
+1847,847,4,研究生,研究生,yán jiū shēng,noun,名,graduate student; postgraduate student; research student,石,4.49,yan2 jiu1 sheng1,yen² chiu¹ sheng¹,ㄧㄢˊ ㄐㄧㄡ ㄕㄥ,yan jiou sheng,个/名/位,
+1848,848,4,盐,鹽,yán,noun,名,salt,皿,4.34,yan2,yen²,ㄧㄢˊ,yan,勺/袋/粒,
+1849,849,4,眼镜,眼鏡,yǎn jìng,noun,名,spectacles; eyeglasses,目,4.35,yan3 jing4,yen³ ching⁴,ㄧㄢˇ ㄐㄧㄥˋ,yean jinq,副,
+1850,850,4,眼前,眼前,yǎn qián,noun,名,before one's eyes; now; at present,目,4.57,yan3 qian2,yen³ ch'ien²,ㄧㄢˇ ㄑㄧㄢˊ,yean chyan,,
+1851,851,4,演,演,yǎn,verb,动,to develop; to evolve; to practice; to perform; to play; to act,氵,4.62,yan3,yen³,ㄧㄢˇ,yean,,次/场/遍
+1852,852,4,演唱,演唱,yǎn chàng,verb,动,sung performance; to sing for an audience,氵,4.26,yan3 chang4,yen³ ch'ang⁴,ㄧㄢˇ ㄔㄤˋ,yean chanq,,次/遍
+1853,853,4,演出,演出,yǎn chū,verb,动,to act (in a play); to perform; to put on (a performance); performance; concert; show,氵,4.84,yan3 chu1,yen³ ch'u¹,ㄧㄢˇ ㄔㄨ,yean chu,,场/次
+1854,854,4,演员,演員,yǎn yuán,noun,名,actor or actress; performer,氵,4.85,yan3 yuan2,yen³ yüan²,ㄧㄢˇ ㄩㄢˊ,yean yuan,个/位/名,
+1855,855,4,阳光,陽光,yáng guāng,noun,名,sunshine; (of personality) upbeat; energetic; transparent (open to public scrutiny),阝,4.64,yang2 guang1,yang² kuang¹,ㄧㄤˊ ㄍㄨㄤ,yang guang,缕/束/片,
+1856,856,4,养成,養成,yǎng chéng,verb,动,to cultivate; to raise; to form (a habit); to acquire,丷,4.08,yang3 cheng2,yang³ ch'eng²,ㄧㄤˇ ㄔㄥˊ,yeang cherng,,
+1857,857,4,样子,樣子,yàng zi,noun,名,appearance; manner; pattern; model,木,5.02,yang4 zi5,yang⁴ tzu,ㄧㄤˋ ㄗ˙,yanq .tzy,个/副/种,
+1858,858,4,邀请,邀請,yāo qǐng,verb,动,to invite; invitation,辶,5.00,yao1 qing3,yao¹ ch'ing³,ㄧㄠ ㄑㄧㄥˇ,iau chiing,,次
+1859,859,4,要是,要是,yào shi,conjunction,连,(coll.) if,覀,4.80,yao4 shi5,yao⁴ shih,ㄧㄠˋ ㄕ˙,yaw .shy,,
+1860,860,4,钥匙,鑰匙,yào shi,noun,名,key,钅,4.22,yao4 shi5,yao⁴ shih,ㄧㄠˋ ㄕ˙,yaw .shy,把,
+1861,861,4,也许,也許,yě xǔ,adverb,副,perhaps; maybe,乚,5.19,ye3 xu3,yeh³ hsü³,ㄧㄝˇ ㄒㄩˇ,yee sheu,,
+1862,862,4,叶子,葉子,yè zi,noun,名,leaf; (slang) marijuana,口,3.84,ye4 zi5,yeh⁴ tzu,ㄧㄝˋ ㄗ˙,yeh .tzy,片,
+1863,863,4,夜,夜,yè,noun/measure word,名、量,night,夕,4.55,ye4,yeh⁴,ㄧㄝˋ,yeh,,
+1864,864,4,夜晚,夜晚,yè wǎn,noun,名,night,夕,4.27,ye4 wan3,yeh⁴ wan³,ㄧㄝˋ ㄨㄢˇ,yeh woan,个,
+1865,865,4,一切,一切,yí qiè,pronoun,代,everything; every; all,一,5.54,yi2 qie4,i² ch'ieh⁴,ㄧˊ ㄑㄧㄝˋ,yi chieh,,
+1866,866,4,一生,一生,yì shēng,noun,名,all one's life; throughout one's life,一,4.75,yi4 sheng1,i⁴ sheng¹,ㄧˋ ㄕㄥ,yih sheng,,
+1867,867,4,已,已,yǐ,adverb,副,already; to stop; then; afterwards,己,5.92,yi3,i³,ㄧˇ,yii,,
+1868,868,4,以内,以內,yǐ nèi,noun,名,within; less than,人,4.13,yi3 nei4,i³ nei⁴,ㄧˇ ㄋㄟˋ,yii ney,,
+1869,869,4,艺术,藝術,yì shù,noun,名,art,艹,5.44,yi4 shu4,i⁴ shu⁴,ㄧˋ ㄕㄨˋ,yih shuh,门/种,
+1870,870,4,意见,意見,yì jiàn,noun,名,idea; opinion; suggestion; objection; complaint,心,5.30,yi4 jian4,i⁴ chien⁴,ㄧˋ ㄐㄧㄢˋ,yih jiann,点/条,
+1871,871,4,因此,因此,yīn cǐ,conjunction,连,thus; consequently; as a result,囗,5.66,yin1 ci3,yin¹ tz'u³,ㄧㄣ ㄘˇ,in tsyy,,
+1872,872,4,引起,引起,yǐn qǐ,verb,动,to give rise to; to lead to; to cause; to arouse,弓,5.21,yin3 qi3,yin³ ch'i³,ㄧㄣˇ ㄑㄧˇ,yiin chii,,
+1873,873,4,印象,印象,yìn xiàng,noun,名,impression (sth that stays in one's mind); a memory,卩,4.71,yin4 xiang4,yin⁴ hsiang⁴,ㄧㄣˋ ㄒㄧㄤˋ,yinn shianq,个/种,
+1874,874,4,赢,贏,yíng,verb,动,to beat; to win; to profit,贝,5.00,ying2,ying²,ㄧㄥˊ,yng,,次/场
+1875,875,4,赢得,贏得,yíng dé,verb,动,to win; to gain,贝,4.80,ying2 de2,ying² te²,ㄧㄥˊ ㄉㄜˊ,yng der,,
+1876,876,4,应聘,應聘,yìng pìn,verb,动,to accept a job offer; to apply for an advertised position,广,3.68,ying4 pin4,ying⁴ p'in⁴,ㄧㄥˋ ㄆㄧㄣˋ,yinq pinn,,次
+1877,877,4,永远,永遠,yǒng yuǎn,adverb/noun,副、名,forever; eternal,水,5.25,yong3 yuan3,yung³ yüan³,ㄩㄥˇ ㄩㄢˇ,yeong yeuan,,
+1878,878,4,勇敢,勇敢,yǒng gǎn,adjective,形,brave; courageous,力,4.54,yong3 gan3,yung³ kan³,ㄩㄥˇ ㄍㄢˇ,yeong gaan,,
+1879,879,4,用来,用來,yòng lái,verb,动,to be used for,用,4.88,yong4 lai2,yung⁴ lai²,ㄩㄥˋ ㄌㄞˊ,yonq lai,,
+1880,880,4,用于,用於,yòng yú,verb,动,to use in; to use on; to use for,用,4.93,yong4 yu2,yung⁴ yü²,ㄩㄥˋ ㄩˊ,yonq yu,,
+1881,881,4,优点,優點,yōu diǎn,noun,名,merit; benefit; strong point; advantage,亻,4.37,you1 dian3,yu¹ tien³,ㄧㄡ ㄉㄧㄢˇ,iou dean,个/项,
+1882,882,4,优秀,優秀,yōu xiù,adjective,形,outstanding; excellent,亻,4.98,you1 xiu4,yu¹ hsiu⁴,ㄧㄡ ㄒㄧㄡˋ,iou shiow,,
+1883,883,4,幽默,幽默,yōu mò,adjective,形,(loanword) humor; humorous,幺,4.23,you1 mo4,yu¹ mo⁴,ㄧㄡ ㄇㄛˋ,iou moh,,
+1884,884,4,尤其,尤其,yóu qí,adverb,副,especially; particularly,尢,5.15,you2 qi2,yu² ch'i²,ㄧㄡˊ ㄑㄧˊ,you chyi,,
+1885,885,4,由,由,yóu,preposition,介,to follow; from; because of; due to; by; via; through; (before a noun and a verb) it is for ... to ...,田,6.08,you2,yu²,ㄧㄡˊ,you,,
+1886,886,4,由于,由於,yóu yú,preposition/conjunction,介、连,due to; as a result of; thanks to; owing to; since; because,田,5.63,you2 yu2,yu² yü²,ㄧㄡˊ ㄩˊ,you yu,,
+1887,887,4,油,油,yóu,noun,名,"oil; fat; grease; petroleum; to apply tung oil, paint or varnish; oily; greasy; glib; cunning",氵,4.53,you2,yu²,ㄧㄡˊ,you,桶/瓶/滴,
+1888,888,4,游玩,遊玩,yóu wán,verb,动,to amuse oneself; to have fun; to go sightseeing; to take a stroll,氵,3.81,you2 wan2,yu² wan²,ㄧㄡˊ ㄨㄢˊ,you wan,,次/番
+1889,889,4,友好,友好,yǒu hǎo,adjective,形,friendly; amicable; close friend,又,4.48,you3 hao3,yu³ hao³,ㄧㄡˇ ㄏㄠˇ,yeou hao,,
+1890,890,4,友情,友情,yǒu qíng,noun,名,friendly feelings; friendship,又,3.85,you3 qing2,yu³ ch'ing²,ㄧㄡˇ ㄑㄧㄥˊ,yeou chyng,份/段,
+1891,891,4,友谊,友誼,yǒu yì,noun,名,companionship; fellowship; friendship,又,4.47,you3 yi4,yu³ i⁴,ㄧㄡˇ ㄧˋ,yeou yih,份/段,
+1892,892,4,有趣,有趣,yǒu qù,adjective,形,interesting; fascinating; amusing,月,4.83,you3 qu4,yu³ ch'ü⁴,ㄧㄡˇ ㄑㄩˋ,yeou chiuh,,
+1893,893,4,有效,有效,yǒu xiào,verb,动,effective; in effect; valid,月,5.11,you3 xiao4,yu³ hsiao⁴,ㄧㄡˇ ㄒㄧㄠˋ,yeou shiaw,,
+1894,894,4,有着,有著,yǒu zhe,verb,动,to have; to possess,月,4.79,you3 zhe5,yu³ che,ㄧㄡˇ ㄓㄜ˙,yeou .je,,
+1895,895,4,于是,於是,yú shì,conjunction,连,thereupon; as a result; consequently; thus; hence,二,5.06,yu2 shi4,yü² shih⁴,ㄩˊ ㄕˋ,yu shyh,,
+1896,896,4,愉快,愉快,yú kuài,adjective,形,cheerful; cheerily; delightful; pleasant; pleasantly; pleasing; happy; delighted,忄,4.47,yu2 kuai4,yü² k'uai⁴,ㄩˊ ㄎㄨㄞˋ,yu kuay,,
+1897,897,4,与,與,yǔ,preposition/conjunction,介、连,and; to give; together with,一,6.64,yu3,yü³,ㄩˇ,yeu,,
+1898,898,4,语法,語法,yǔ fǎ,noun,名,grammar,讠,4.12,yu3 fa3,yü³ fa³,ㄩˇ ㄈㄚˇ,yeu faa,种,
+1899,899,4,预习,預習,yù xí,verb,动,to prepare a lesson,页,2.82,yu4 xi2,yü⁴ hsi²,ㄩˋ ㄒㄧˊ,yuh shyi,,下/遍/次
+1900,900,4,原来,原來,yuán lái,noun/adjective/adverb,名、形、副,"original; former; originally; formerly; at first; so, actually, as it turns out",厂,5.22,yuan2 lai2,yüan² lai²,ㄩㄢˊ ㄌㄞˊ,yuan lai,,
+1901,901,4,原谅,原諒,yuán liàng,verb,动,to excuse; to forgive; to pardon,厂,4.28,yuan2 liang4,yüan² liang⁴,ㄩㄢˊ ㄌㄧㄤˋ,yuan lianq,,次/回
+1902,902,4,原因,原因,yuán yīn,noun,名,cause; origin; root cause; reason,厂,5.45,yuan2 yin1,yüan² yin¹,ㄩㄢˊ ㄧㄣ,yuan in,个,
+1903,903,4,远离,遠離,yuǎn lí,verb,动,to be far from; to keep away from,辶,4.46,yuan3 li2,yüan³ li²,ㄩㄢˇ ㄌㄧˊ,yeuan li,,
+1904,904,4,院长,院長,yuàn zhǎng,noun,名,the head of an institution whose name ends in 院; chair of a board; president of a university; department head; dean; premier of the Republic of China,阝,4.65,yuan4 zhang3,yüan⁴ chang³,ㄩㄢˋ ㄓㄤˇ,yuann jaang,个,
+1905,905,4,院子,院子,yuàn zi,noun,名,courtyard; garden; yard; patio; (old) servant,阝,3.93,yuan4 zi5,yüan⁴ tzu,ㄩㄢˋ ㄗ˙,yuann .tzy,个,
+1906,906,4,约,約,yuē,verb/adverb,动、副,to make an appointment; to invite; approximately; pact; treaty; to economize; to restrict; to reduce (a fraction); concise,纟,5.64,yue1,yüeh¹,ㄩㄝ,iue,,次/下
+1907,907,4,约会,約會,yuē huì,verb/noun,动、名,appointment; engagement; date; to arrange to meet,纟,4.30,yue1 hui4,yüeh¹ hui⁴,ㄩㄝ ㄏㄨㄟˋ,iue huey,次/个,次
+1908,908,4,月饼,月餅,yuè bing,noun,名,mooncake (esp. for the Mid-Autumn Festival),月,3.46,yue4 bing5,yüeh⁴ ping,ㄩㄝˋ ㄅㄧㄥ˙,yueh .bing,块/个/盒,
+1909,909,4,月份,月份,yuè fèn,noun,名,month,月,4.59,yue4 fen4,yüeh⁴ fen⁴,ㄩㄝˋ ㄈㄣˋ,yueh fenn,个,
+1910,910,4,阅读,閱讀,yuè dú,verb,动,to read; reading,门,5.19,yue4 du2,yüeh⁴ tu²,ㄩㄝˋ ㄉㄨˊ,yueh dwu,,遍/次
+1911,911,4,云,雲,yún,noun,名,cloud,二,5.00,yun2,yün²,ㄩㄣˊ,yun,朵,
+1912,912,4,允许,允許,yǔn xǔ,verb,动,to permit; to allow,儿,5.11,yun3 xu3,yün³ hsü³,ㄩㄣˇ ㄒㄩˇ,yeun sheu,,
+1913,913,4,杂志,雜誌,zá zhì,noun,名,magazine,木,4.99,za2 zhi4,tsa² chih⁴,ㄗㄚˊ ㄓˋ,tzar jyh,本/份/期,
+1914,914,4,再次,再次,zài cì,adverb,副,one more time; again; one more; once again,冂,5.08,zai4 ci4,tsai⁴ tz'u⁴,ㄗㄞˋ ㄘˋ,tzay tsyh,,
+1915,915,4,再说,再說,zài shuō,verb/conjunction,动、连,to say again; to put off a discussion until later; moreover; what's more; besides,冂,4.59,zai4 shuo1,tsai⁴ shuo¹,ㄗㄞˋ ㄕㄨㄛ,tzay shuo,,
+1916,916,4,暂时,暫時,zàn shí,adjective,形,temporary; provisional; for the time being,日,4.78,zan4 shi2,tsan⁴ shih²,ㄗㄢˋ ㄕˊ,tzann shyr,,
+1917,917,4,暂停,暫停,zàn tíng,verb,动,to suspend; time-out (e.g. in sports); stoppage; pause (media player),日,4.49,zan4 ting2,tsan⁴ t'ing²,ㄗㄢˋ ㄊㄧㄥˊ,tzann tyng,,下/次
+1918,918,4,早餐,早餐,zǎo cān,noun,名,breakfast,日,4.20,zao3 can1,tsao³ ts'an¹,ㄗㄠˇ ㄘㄢ,tzao tsan,份/顿/次,
+1919,919,4,早晨,早晨,zǎo chen,noun,名,early morning; also pr. [zǎo chen],日,4.36,zao3 chen5,tsao³ ch'en,ㄗㄠˇ ㄔㄣ˙,tzao .chen,个,
+1920,920,4,责任,責任,zé rèn,noun,名,responsibility; blame; duty,贝,5.18,ze2 ren4,tse² jen⁴,ㄗㄜˊ ㄖㄣˋ,tzer renn,份/种/个,
+1921,921,4,增加,增加,zēng jiā,verb,动,to raise; to increase,土,5.41,zeng1 jia1,tseng¹ chia¹,ㄗㄥ ㄐㄧㄚ,tzeng jia,,次
+1922,922,4,增长,增長,zēng zhǎng,verb,动,to grow; to increase,土,5.33,zeng1 zhang3,tseng¹ chang³,ㄗㄥ ㄓㄤˇ,tzeng jaang,,次
+1923,923,4,招聘,招聘,zhāo pìn,verb,动,to invite applications for a job; to recruit,扌,4.38,zhao1 pin4,chao¹ p'in⁴,ㄓㄠ ㄆㄧㄣˋ,jau pinn,,次
+1924,924,4,着,著,zháo,verb,动,to touch; to come in contact with; to feel; to be affected by,目,6.22,zhao2,chao²,ㄓㄠˊ,jaur,,
+1925,925,4,着火,著火,zháo huǒ,verb,动,to catch fire,目,3.79,zhao2 huo3,chao² huo³,ㄓㄠˊ ㄏㄨㄛˇ,jaur huoo,,次
+1926,926,4,者,者,zhě,particle,助,"(after a verb or adjective) one who (is) ...; (after a noun) person involved in ...; -er; -ist; (used after a number or 后 or 前 to refer to sth mentioned previously); (used after a term, to mark a pause before defining the term); (old) (used at the end of a command); (old) this",耂,5.64,zhe3,che³,ㄓㄜˇ,jee,,
+1927,927,4,真正,真正,zhēn zhèng,adjective/adverb,形、副,genuine; real; true; really; indeed,目,5.42,zhen1 zheng4,chen¹ cheng⁴,ㄓㄣ ㄓㄥˋ,jen jenq,,
+1928,928,4,整,整,zhěng,adjective,形,exactly; in good order; whole; complete; entire; in order; orderly; to repair; to mend; to renovate; (coll.) to fix sb; to give sb a hard time; to mess with sb,攵,4.41,zheng3,cheng³,ㄓㄥˇ,jeeng,,
+1929,929,4,整个,整個,zhěng gè,adjective,形,whole; entire; total,攵,5.38,zheng3 ge4,cheng³ ko⁴,ㄓㄥˇ ㄍㄜˋ,jeeng geh,,
+1930,930,4,整理,整理,zhěng lǐ,verb,动,"to arrange; to tidy up; to sort out; to straighten out; to list systematically; to collate (data, files); to pack (luggage)",攵,4.66,zheng3 li3,cheng³ li³,ㄓㄥˇ ㄌㄧˇ,jeeng lii,,下/次/遍
+1931,931,4,正常,正常,zhèng cháng,adjective,形,regular; normal; ordinary,止,5.14,zheng4 chang2,cheng⁴ ch'ang²,ㄓㄥˋ ㄔㄤˊ,jenq charng,,
+1932,932,4,正好,正好,zhèng hǎo,adjective/adverb,形、副,just (in time); just right; just enough; to happen to; to chance to; by chance; it just so happens that,止,4.47,zheng4 hao3,cheng⁴ hao³,ㄓㄥˋ ㄏㄠˇ,jenq hao,,
+1933,933,4,正确,正確,zhèng què,adjective,形,correct; sound; right; proper,止,5.12,zheng4 que4,cheng⁴ ch'üeh⁴,ㄓㄥˋ ㄑㄩㄝˋ,jenq chiueh,,
+1934,934,4,正式,正式,zhèng shì,adjective,形,formal; official,止,5.26,zheng4 shi4,cheng⁴ shih⁴,ㄓㄥˋ ㄕˋ,jenq shyh,,
+1935,935,4,证,證,zhèng,noun,名,certificate; proof; to prove; to demonstrate; to confirm; variant of 症,讠,4.57,zheng4,cheng⁴,ㄓㄥˋ,jenq,个/张,
+1936,936,4,证件,證件,zhèng jiàn,noun,名,certificate; papers; credentials; document; ID,讠,4.16,zheng4 jian4,cheng⁴ chien⁴,ㄓㄥˋ ㄐㄧㄢˋ,jenq jiann,个/张,
+1937,937,4,证明,證明,zhèng míng,verb/noun,动、名,proof; certificate; identification; testimonial; to prove; to testify; to confirm the truth of,讠,5.29,zheng4 ming2,cheng⁴ ming²,ㄓㄥˋ ㄇㄧㄥˊ,jenq ming,个,次/下
+1938,938,4,之,之,zhī,particle,助,"(possessive particle, literary equivalent of 的)",丿,6.10,zhi1,chih¹,ㄓ,jy,,
+1939,939,4,之后,之後,zhī hòu,noun,名,after; behind; (at the beginning of a sentence) afterwards; since then,丿,5.63,zhi1 hou4,chih¹ hou⁴,ㄓ ㄏㄡˋ,jy how,,
+1940,940,4,之间,之間,zhī jiān,noun,名,"(after a noun) between; among; amid; (used after certain bisyllabic words to form expressions indicating a short period of time, e.g. 弹指之间)",丿,5.48,zhi1 jian1,chih¹ chien¹,ㄓ ㄐㄧㄢ,jy jian,,
+1941,941,4,之前,之前,zhī qián,noun,名,before; prior to; ago; previously; beforehand,丿,5.45,zhi1 qian2,chih¹ ch'ien²,ㄓ ㄑㄧㄢˊ,jy chyan,,
+1942,942,4,之中,之中,zhī zhōng,noun,名,inside; among; in the midst of (doing sth); during,丿,4.94,zhi1 zhong1,chih¹ chung¹,ㄓ ㄓㄨㄥ,jy jong,,
+1943,943,4,支持,支持,zhī chí,verb,动,to be in favor of; to support; to back; support; backing; to stand by,支,5.65,zhi1 chi2,chih¹ ch'ih²,ㄓ ㄔˊ,jy chyr,,下/次
+1944,944,4,支付,支付,zhī fù,verb,动,to pay (money),支,4.93,zhi1 fu4,chih¹ fu⁴,ㄓ ㄈㄨˋ,jy fuh,,次
+1945,945,4,知识,知識,zhī shi,noun,名,knowledge; intellectual,矢,5.18,zhi1 shi5,chih¹ shih,ㄓ ㄕ˙,jy .shy,门,
+1946,946,4,直接,直接,zhí jiē,adjective,形,direct (opposite: indirect 间接); immediate; straightforward,目,5.49,zhi2 jie1,chih² chieh¹,ㄓˊ ㄐㄧㄝ,jyr jie,,
+1947,947,4,值,值,zhí,verb/adjective,动、形,value; (to be) worth; to happen to; to be on duty,亻,4.99,zhi2,chih²,ㄓˊ,jyr,,
+1948,948,4,值得,值得,zhí dé,verb,动,to be worth; to deserve,亻,5.04,zhi2 de2,chih² te²,ㄓˊ ㄉㄜˊ,jyr der,,
+1949,949,4,职业,職業,zhí yè,noun,名,occupation; profession; vocation; professional,耳,5.20,zhi2 ye4,chih² yeh⁴,ㄓˊ ㄧㄝˋ,jyr yeh,种/个/份,
+1950,950,4,植物,植物,zhí wù,noun,名,plant; vegetation,木,4.79,zhi2 wu4,chih² wu⁴,ㄓˊ ㄨˋ,jyr wuh,种,
+1951,951,4,只好,只好,zhǐ hǎo,adverb,副,to have no other option but to ...; to have to; to be forced to,口,4.46,zhi3 hao3,chih³ hao³,ㄓˇ ㄏㄠˇ,jyy hao,,
+1952,952,4,纸巾,紙巾,zhǐ jīn,noun,名,paper towel; napkin; facial tissue,纟,3.39,zhi3 jin1,chih³ chin¹,ㄓˇ ㄐㄧㄣ,jyy jin,张/包,
+1953,953,4,指,指,zhǐ,verb,动,finger; to point at or to; to indicate or refer to; to depend on; to count on; (of hair) to stand on end,扌,5.33,zhi3,chih³,ㄓˇ,jyy,,下/次
+1954,954,4,指出,指出,zhǐ chū,verb,动,to indicate; to point out,扌,5.32,zhi3 chu1,chih³ ch'u¹,ㄓˇ ㄔㄨ,jyy chu,,次
+1955,955,4,至少,至少,zhì shǎo,adverb,副,at least; (to say the) least,至,5.17,zhi4 shao3,chih⁴ shao³,ㄓˋ ㄕㄠˇ,jyh shao,,
+1956,956,4,质量,質量,zhì liàng,noun,名,quality; (physics) mass,厂,5.11,zhi4 liang4,chih⁴ liang⁴,ㄓˋ ㄌㄧㄤˋ,jyh lianq,,
+1957,957,4,中餐,中餐,zhōng cān,noun,名,lunch; Chinese meal; Chinese food,丨,3.22,zhong1 can1,chung¹ ts'an¹,ㄓㄨㄥ ㄘㄢ,jong tsan,份/顿,
+1958,958,4,中年,中年,zhōng nián,noun,名,middle age,丨,4.05,zhong1 nian2,chung¹ nien²,ㄓㄨㄥ ㄋㄧㄢˊ,jong nian,,
+1959,959,4,种,種,zhòng,verb,动,to plant; to grow; to cultivate,禾,5.48,zhong4,chung⁴,ㄓㄨㄥˋ,jonq,,次
+1960,960,4,重,重,zhòng,noun/adjective,名、形,heavy; serious; to attach importance to,里,5.11,zhong4,chung⁴,ㄓㄨㄥˋ,jonq,,
+1961,961,4,重点,重點,zhòng diǎn,noun/adverb,名、副,important point; main point; focus; key (project etc); to focus on; to put the emphasis on,里,5.25,zhong4 dian3,chung⁴ tien³,ㄓㄨㄥˋ ㄉㄧㄢˇ,jonq dean,个,
+1962,962,4,重视,重視,zhòng shì,verb,动,to attach importance to sth; to value,里,4.98,zhong4 shi4,chung⁴ shih⁴,ㄓㄨㄥˋ ㄕˋ,jonq shyh,,
+1963,963,4,周围,周圍,zhōu wéi,noun,名,environs; surroundings; periphery,口,4.78,zhou1 wei2,chou¹ wei²,ㄓㄡ ㄨㄟˊ,jou wei,,
+1964,964,4,主意,主意,zhǔ yi,noun,名,plan; idea; decision; Beijing pr. [zhú yi],丶,4.23,zhu3 yi5,chu³ i,ㄓㄨˇ ㄧ˙,juu .i,个,
+1965,965,4,祝,祝,zhù,verb,动,"to pray for; to wish (sb bon voyage, happy birthday etc); person who invokes the spirits during sacrificial ceremonies",礻,4.57,zhu4,chu⁴,ㄓㄨˋ,juh,,
+1966,966,4,祝贺,祝賀,zhù hè,verb,动,to congratulate; congratulations,礻,4.16,zhu4 he4,chu⁴ ho⁴,ㄓㄨˋ ㄏㄜˋ,juh heh,,下/次/番
+1967,967,4,著名,著名,zhù míng,adjective,形,famous; noted; well-known; celebrated,艹,5.01,zhu4 ming2,chu⁴ ming²,ㄓㄨˋ ㄇㄧㄥˊ,juh ming,,
+1968,968,4,专门,專門,zhuān mén,adverb/adjective,副、形,specialist; specialized; customized,一,5.00,zhuan1 men2,chuan¹ men²,ㄓㄨㄢ ㄇㄣˊ,juan men,,
+1969,969,4,专业,專業,zhuān yè,noun/adjective,名、形,specialty; specialized field; main field of study (at university); major; professional,一,5.45,zhuan1 ye4,chuan¹ yeh⁴,ㄓㄨㄢ ㄧㄝˋ,juan yeh,门/个,
+1970,970,4,转,轉,zhuǎn,verb,动,to turn; to change direction; to transfer; to forward (mail); (Internet) to share (sb else's content),车,5.18,zhuan3,chuan³,ㄓㄨㄢˇ,joan,,下/次
+1971,971,4,转发,轉發,zhuǎn fā,verb,动,"to transmit; to forward (mail, SMS, packets of data); to pass on",车,4.16,zhuan3 fa1,chuan³ fa¹,ㄓㄨㄢˇ ㄈㄚ,joan fa,,下/次
+1972,972,4,转机,轉機,zhuǎn jī,verb,动,to change planes,车,3.74,zhuan3 ji1,chuan³ chi¹,ㄓㄨㄢˇ ㄐㄧ,joan ji,,次
+1973,973,4,赚,賺,zhuàn,verb,动,to earn; to make a profit,贝,4.82,zhuan4,chuan⁴,ㄓㄨㄢˋ,juann,,次
+1974,974,4,装,裝,zhuāng,verb,动,adornment; to adorn; dress; clothing; costume (of an actor in a play); to play a role; to pretend; to install; to fix; to wrap (sth in a bag); to load; to pack,衣,4.89,zhuang1,chuang¹,ㄓㄨㄤ,juang,,次/下
+1975,975,4(5),准,準,zhǔn,adjective/(adverb),形、（副）,"accurate; standard; definitely; certainly; about to become (bride, son-in-law etc); quasi-; para-",冫,4.68,zhun3,chun³,ㄓㄨㄣˇ,joen,,
+1976,976,4,准确,準確,zhǔn què,adjective,形,accurate; exact; precise,冫,4.67,zhun3 que4,chun³ ch'üeh⁴,ㄓㄨㄣˇ ㄑㄩㄝˋ,joen chiueh,,
+1977,977,4,准时,準時,zhǔn shí,adjective,形,on time; punctual; on schedule,冫,3.94,zhun3 shi2,chun³ shih²,ㄓㄨㄣˇ ㄕˊ,joen shyr,,
+1978,978,4,资料,資料,zī liào,noun,名,material; resources; data; information; profile (Internet),贝,5.62,zi1 liao4,tzu¹ liao⁴,ㄗ ㄌㄧㄠˋ,tzy liaw,份/个,
+1979,979,4,仔细,仔細,zǐ xì,adjective,形,careful; attentive; cautious; to be careful; to look out,亻,4.59,zi3 xi4,tzu³ hsi⁴,ㄗˇ ㄒㄧˋ,tzyy shih,,
+1980,980,4,自,自,zì,preposition,介,self; oneself; from; since; naturally; surely,自,5.67,zi4,tzu⁴,ㄗˋ,tzyh,,
+1981,981,4,自然,自然,zì rán,noun/adjective/adverb,名、形、副,nature; natural; naturally,自,5.28,zi4 ran2,tzu⁴ jan²,ㄗˋ ㄖㄢˊ,tzyh ran,,
+1982,982,4,自习,自習,zì xí,verb,动,to study outside of class time (reviewing one's lessons),自,2.84,zi4 xi2,tzu⁴ hsi²,ㄗˋ ㄒㄧˊ,tzyh shyi,,次
+1983,983,4,自信,自信,zì xìn,verb/noun/adjective,动、名、形,to have confidence in oneself; self-confidence,自,4.40,zi4 xin4,tzu⁴ hsin⁴,ㄗˋ ㄒㄧㄣˋ,tzyh shinn,份/种,
+1984,984,4,自学,自學,zì xué,verb,动,self-study; to study on one's own,自,4.04,zi4 xue2,tzu⁴ hsüeh²,ㄗˋ ㄒㄩㄝˊ,tzyh shyue,,次
+1985,985,4,总结,總結,zǒng jié,verb/noun,动、名,to sum up; to conclude; summary; résumé,心,4.79,zong3 jie2,tsung³ chieh²,ㄗㄨㄥˇ ㄐㄧㄝˊ,tzoong jye,个,下/次
+1986,986,4,租,租,zū,verb,动,to hire; to rent; to charter; to rent out; to lease out; rent; land tax,禾,4.24,zu1,tsu¹,ㄗㄨ,tzu,,次
+1987,987,4(5),组,組,zǔ,noun/(verb/measure word),名、（动、量）,"to form; to organize; group; team; classifier for sets, series, groups of people, batteries",纟,5.07,zu3,tsu³,ㄗㄨˇ,tzuu,个,次
+1988,988,4,最终,最終,zuì zhōng,noun,名,final; ultimate,曰,5.24,zui4 zhong1,tsui⁴ chung¹,ㄗㄨㄟˋ ㄓㄨㄥ,tzuey jong,,
+1989,989,4,尊重,尊重,zūn zhòng,verb/adjective,动、形,to esteem; to respect; to honor; to value; eminent; serious; proper,寸,4.88,zun1 zhong4,tsun¹ chung⁴,ㄗㄨㄣ ㄓㄨㄥˋ,tzuen jonq,,
+1990,990,4(7-9),左右,左右,zuǒ yòu,noun/(verb),名、（动）,left and right; nearby; approximately; attendant; to control; to influence,工,5.09,zuo3 you4,tso³ yu⁴,ㄗㄨㄛˇ ㄧㄡˋ,tzuoo yow,,
+1991,991,4,作家,作家,zuò jiā,noun,名,author,亻,5.08,zuo4 jia1,tso⁴ chia¹,ㄗㄨㄛˋ ㄐㄧㄚ,tzuoh jia,个/位,
+1992,992,4,作品,作品,zuò pǐn,noun,名,work (of art); opus,亻,5.40,zuo4 pin3,tso⁴ p'in³,ㄗㄨㄛˋ ㄆㄧㄣˇ,tzuoh piin,部/篇/件,
+1993,993,4,作为,作為,zuò wéi,verb/preposition,动、介,to act as; as (in the capacity of); qua; to view as; to look upon (sth as); to take sth to be,亻,5.72,zuo4 wei2,tso⁴ wei²,ㄗㄨㄛˋ ㄨㄟˊ,tzuoh wei,,
+1994,994,4,作文,作文,zuò wén,verb/noun,动、名,to write an essay; composition (student essay),亻,3.88,zuo4 wen2,tso⁴ wen²,ㄗㄨㄛˋ ㄨㄣˊ,tzuoh wen,篇,
+1995,995,4(6),作用,作用,zuò yòng,noun/(verb),名、（动）,"to act on; to affect; action; function; activity; impact; result; effect; purpose; intent; (suffix) -ation, -tion etc, as in 抑制作用, inhibition",亻,5.23,zuo4 yong4,tso⁴ yung⁴,ㄗㄨㄛˋ ㄩㄥˋ,tzuoh yonq,个/种,
+1996,996,4,作者,作者,zuò zhě,noun,名,author; writer,亻,5.12,zuo4 zhe3,tso⁴ che³,ㄗㄨㄛˋ ㄓㄜˇ,tzuoh jee,位/个/名,
+1997,997,4,座,座,zuò,noun/measure word,名、量,"seat; base; stand; (archaic) suffix used in a respectful form of address, e.g. 师座; classifier for buildings, mountains and similar immovable objects",广,4.82,zuo4,tso⁴,ㄗㄨㄛˋ,tzuoh,个,
+1998,998,4,座位,座位,zuò wèi,noun,名,seat,广,4.26,zuo4 wei4,tso⁴ wei⁴,ㄗㄨㄛˋ ㄨㄟˋ,tzuoh wey,个,
+1999,999,4,做法,做法,zuò fǎ,noun,名,way of handling sth; method for making; work method; recipe; practice,亻,4.64,zuo4 fa3,tso⁴ fa³,ㄗㄨㄛˋ ㄈㄚˇ,tzuoh faa,种/个,
+2000,1000,4,做梦,做夢,zuò mèng,verb,动,to dream; to have a dream; fig. illusion; fantasy; pipe dream,亻,4.14,zuo4 meng4,tso⁴ meng⁴,ㄗㄨㄛˋ ㄇㄥˋ,tzuoh menq,,次/场
