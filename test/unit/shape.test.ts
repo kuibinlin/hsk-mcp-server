@@ -5,25 +5,29 @@ import { makeForm, makeHeadword } from "../helpers/fixtures.js";
 const HW = makeHeadword();
 const FORM_A = makeForm();
 const FORM_B = makeForm({
-  id: 11,
-  form_index: 1,
-  form_key: "xyz789abc012",
+  id: 2472,
+  index_level: 472,
+  level: 5,
+  level_label: "5",
+  pos_en: "verb",
+  pos_zh: "动",
   pinyin: "hào",
   numeric: "hao4",
   wadegiles: "hao⁴",
   bopomofo: "ㄏㄠˋ",
   romatzyh: "haw",
   meanings_json: '["to like","to be fond of"]',
+  classifiers_verb_json: '["次"]',
   gloss_en: "to like; to be fond of",
 });
 
 describe("shapeForm", () => {
   it("parses JSON columns and nests transcriptions", () => {
     const result = shapeForm(FORM_A);
-    expect(result.form_key).toBe("abc123def456");
     expect(result.pinyin).toBe("hǎo");
     expect(result.meanings).toEqual(["good", "well"]);
-    expect(result.classifiers).toEqual([]);
+    expect(result.classifiers_noun).toEqual([]);
+    expect(shapeForm(FORM_B).classifiers_verb).toEqual(["次"]);
     expect(result.transcriptions).toEqual({
       numeric: "hao3",
       wadegiles: "hao³",
@@ -32,12 +36,23 @@ describe("shapeForm", () => {
     });
   });
 
+  it("gives the syllabus position, level and part of speech of the entry", () => {
+    expect(shapeForm(FORM_A)).toMatchObject({
+      index: 71,
+      index_level: 71,
+      level: 1,
+      level_label: "1(2)(4)",
+      pos_en: "adjective/(adverb)/(verb)",
+      pos_zh: "形、（副）、（动）",
+    });
+  });
+
   it("does not include raw DB fields", () => {
     const result = shapeForm(FORM_A);
     expect(result).not.toHaveProperty("id");
     expect(result).not.toHaveProperty("headword_id");
     expect(result).not.toHaveProperty("meanings_json");
-    expect(result).not.toHaveProperty("classifiers_json");
+    expect(result).not.toHaveProperty("classifiers_noun_json");
     expect(result).not.toHaveProperty("gloss_en");
     expect(result).not.toHaveProperty("hanzi_concat");
   });
@@ -48,10 +63,8 @@ describe("shapeWord", () => {
     const result = shapeWord(HW, [FORM_A, FORM_B]);
     expect(result.simplified).toBe("好");
     expect(result.radical).toBe("女");
-    expect(result.pos).toEqual([
-      { code: "a", label: "adjective" },
-      { code: "v", label: "verb" },
-    ]);
+    expect(result.frequency_zipf).toBe(6.24);
+    expect(result.frequency_rank).toBe(1);
     expect(result.levels).toEqual([1, 5]);
     expect(result.level).toBe(1);
     expect(result.forms).toHaveLength(2);
@@ -62,7 +75,6 @@ describe("shapeWord", () => {
   it("does not include raw DB fields", () => {
     const result = shapeWord(HW, [FORM_A]);
     expect(result).not.toHaveProperty("id");
-    expect(result).not.toHaveProperty("pos_tags");
   });
 
   it("handles empty forms array", () => {
@@ -70,16 +82,11 @@ describe("shapeWord", () => {
     expect(result.forms).toEqual([]);
   });
 
-  it("keeps a null rank for an off-chart word", () => {
-    const offChart = makeHeadword({ frequency_rank: null, frequency_rarity: "off_chart" });
-    const result = shapeWord(offChart, [FORM_A]);
+  it("keeps null for a word without frequency data", () => {
+    const unknown = makeHeadword({ frequency_zipf: null, frequency_rank: null });
+    const result = shapeWord(unknown, [FORM_A]);
+    expect(result.frequency_zipf).toBeNull();
     expect(result.frequency_rank).toBeNull();
-    expect(result.frequency_rarity).toBe("off_chart");
-  });
-
-  it("falls back to the code for an unknown part-of-speech tag", () => {
-    const result = shapeWord(makeHeadword({ pos_tags: '["zz"]' }), [FORM_A]);
-    expect(result.pos).toEqual([{ code: "zz", label: "zz" }]);
   });
 });
 
@@ -100,7 +107,7 @@ describe("shapeWordBrief", () => {
 
   it("omits frequency and transcription detail", () => {
     const result = shapeWordBrief(HW, [FORM_A]);
-    expect(result).not.toHaveProperty("frequency");
+    expect(result).not.toHaveProperty("frequency_zipf");
     expect(result).not.toHaveProperty("frequency_rank");
     expect(result).not.toHaveProperty("forms");
   });
@@ -118,8 +125,7 @@ describe("groupFormsByHeadword", () => {
   it("preserves insertion order within groups", () => {
     const map = groupFormsByHeadword([FORM_A, FORM_B]);
     const group = map.get(1) ?? [];
-    expect(group[0]?.form_index).toBe(0);
-    expect(group[1]?.form_index).toBe(1);
+    expect(group.map((form) => form.id)).toEqual([71, 2472]);
   });
 
   it("returns empty map for empty input", () => {

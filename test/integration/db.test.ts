@@ -15,6 +15,7 @@ import {
   headwordIdsByTraditional,
   headwordsByIds,
   headwordsByLevel,
+  headwordsByLevelInSyllabusOrder,
   headwordsByLevelPaged,
   headwordsByRadical,
   headwordsBySimplifiedList,
@@ -84,8 +85,9 @@ describe("headwordBySimplified", () => {
     expect(await headwordBySimplified(db, "好")).toMatchObject({
       simplified: "好",
       radical: "女",
-      frequency_rank: 18,
-      frequency_rarity: "common",
+      frequency_zipf: 6.24,
+      frequency_rank: 53,
+      levels: "[1,5]",
       level: 1,
     });
   });
@@ -120,11 +122,12 @@ describe("headwordsByIds", () => {
 });
 
 describe("formsByHeadwordId", () => {
-  it("returns a word's forms in form_index order", async () => {
+  it("returns a word's syllabus entries in syllabus order", async () => {
     const forms = await formsByHeadwordId(db, (await mustFind("好")).id);
 
     expect(forms.map((f) => f.pinyin)).toEqual(["hǎo", "hào"]);
-    expect(forms.map((f) => f.form_index)).toEqual([0, 1]);
+    expect(forms.map((f) => f.id)).toEqual([71, 2472]);
+    expect(forms.map((f) => f.level_label)).toEqual(["1(2)(4)", "5"]);
   });
 
   it("returns nothing for an unknown headword", async () => {
@@ -173,7 +176,7 @@ describe("headwordIdsByPinyinConcat", () => {
   });
 
   it("finds a word with ü when the query writes it as v", async () => {
-    // 略 is "lüè" in complete.json.
+    // 略 is "lüè" in the dataset.
     expect(await headwordIdsByPinyinConcat(db, "lve")).toEqual([(await mustFind("略")).id]);
   });
 
@@ -227,6 +230,17 @@ describe("headwordsByLevel", () => {
     expect(level3.map((r) => r.simplified)).not.toContain("好");
   });
 
+  it("finds the words of a level through an index", async () => {
+    const { results } = await db
+      .prepare(
+        "EXPLAIN QUERY PLAN SELECT * FROM headwords WHERE id IN (SELECT headword_id FROM forms WHERE level = ?)",
+      )
+      .bind(1)
+      .all<{ detail: string }>();
+
+    expect(results.map((step) => step.detail).join("\n")).toContain("idx_forms_level");
+  });
+
   it("returns only words tagged with the level", async () => {
     const rows = await headwordsByLevel(db, 5);
 
@@ -242,7 +256,7 @@ describe("headwordsByLevel", () => {
   });
 
   it("orders unranked words by id, so their order never changes between pages", async () => {
-    // HSK 3.0 level 7 has 714 words with no frequency rank.
+    // HSK 3.0 level 7 has 17 words with no frequency rank.
     const unranked = (await headwordsByLevel(db, 7)).filter((r) => r.frequency_rank === null);
     const ids = unranked.map((r) => r.id);
 
@@ -256,7 +270,23 @@ describe("headwordsByLevel", () => {
 });
 
 describe("formsByLevel", () => {
-  it("returns the forms of exactly the words at that level", async () => {
+  it("returns every syllabus entry of the level, in syllabus order", async () => {
+    const forms = await formsByLevel(db, 2);
+
+    // Level 2 is entries 301 to 500 of the syllabus.
+    expect(forms.map((f) => f.id)).toEqual(range(301, 500));
+    expect(forms.every((f) => f.level === 2)).toBe(true);
+  });
+
+  it("leaves out the entries a word has at other levels", async () => {
+    // 好 is hǎo at level 1 and hào at level 5.
+    const hao = await mustFind("好");
+    const atLevel5 = (await formsByLevel(db, 5)).filter((f) => f.headword_id === hao.id);
+
+    expect(atLevel5.map((f) => f.pinyin)).toEqual(["hào"]);
+  });
+
+  it("covers exactly the words at that level", async () => {
     const headwordIds = new Set((await headwordsByLevel(db, 1)).map((h) => h.id));
     const forms = await formsByLevel(db, 1);
 
@@ -274,6 +304,39 @@ describe("headwordsByLevelPaged", () => {
 
   it("returns a short page at the end of the level", async () => {
     expect(await headwordsByLevelPaged(db, 1, 20, 290)).toHaveLength(10);
+  });
+});
+
+describe("headwordsByLevelInSyllabusOrder", () => {
+  it("returns the words in the order the syllabus lists them", async () => {
+    const rows = await headwordsByLevelInSyllabusOrder(db, 1, 5, 0);
+
+    expect(rows.map((r) => r.simplified)).toEqual(["爱", "八", "爸爸", "吧", "白天"]);
+  });
+
+  it("places a word by its entry at that level", async () => {
+    // 好 is also entry 71 at level 1; at level 5 it stands where its level-5 entry is.
+    const rows = await headwordsByLevelInSyllabusOrder(db, 5, 2000, 0);
+    const entries = await formsByLevel(db, 5);
+
+    expect(rows.slice(0, 3).map((r) => r.simplified)).toEqual(["哎", "哎呀", "唉"]);
+    expect(rows.map((r) => r.id)).toEqual([...new Set(entries.map((f) => f.headword_id))]);
+  });
+
+  it("returns the same words as the frequency order, each once", async () => {
+    const byFrequency = await headwordsByLevel(db, 2);
+    const bySyllabus = await headwordsByLevelInSyllabusOrder(db, 2, 500, 0);
+
+    // 198 words: two of level 2's 200 entries are a second entry of a word.
+    expect(bySyllabus).toHaveLength(198);
+    expect(new Set(bySyllabus.map((r) => r.id))).toEqual(new Set(byFrequency.map((r) => r.id)));
+  });
+
+  it("continues where the previous page stopped", async () => {
+    const firstTwoPages = await headwordsByLevelInSyllabusOrder(db, 2, 40, 0);
+    const secondPage = await headwordsByLevelInSyllabusOrder(db, 2, 20, 20);
+
+    expect(secondPage.map((r) => r.id)).toEqual(firstTwoPages.slice(20).map((r) => r.id));
   });
 });
 

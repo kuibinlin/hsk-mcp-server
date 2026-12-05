@@ -11,7 +11,7 @@ import {
   type WordShape,
 } from "../../shape.js";
 
-/** A single matched pronunciation, with the word it belongs to. */
+/** A single matched syllabus entry, with the word it belongs to. */
 export interface FormMatch {
   simplified: string;
   level: number | null;
@@ -34,7 +34,7 @@ export async function loadWords(db: D1Database, headwords: HeadwordRow[]): Promi
 /**
  * One result per matched form.
  * Used by tools that search the forms table (by meaning or by pinyin), where
- * only the matching pronunciation of a word is relevant.
+ * only the matching entry of a word is relevant.
  */
 export async function loadFormMatches(db: D1Database, forms: FormRow[]): Promise<FormMatch[]> {
   const headwordIds = [...new Set(forms.map((f) => f.headword_id))];

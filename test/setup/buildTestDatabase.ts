@@ -10,7 +10,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import type { TestProject } from "vitest/node";
 import { loadDataset, REPO_ROOT } from "../../scripts/lib/dataset.js";
-import { buildFrequencyRanks, buildStatements, renderSeedFile } from "../../scripts/lib/seed.js";
+import { buildStatements, renderSeedFile } from "../../scripts/lib/seed.js";
 
 declare module "vitest" {
   export interface ProvidedContext {
@@ -25,7 +25,7 @@ export default async function setup(project: TestProject): Promise<() => Promise
 
   const schema = await readFile(join(REPO_ROOT, "database/schema.sql"), "utf8");
   const { dataset } = await loadDataset();
-  const seed = renderSeedFile(buildStatements(dataset, buildFrequencyRanks(dataset)));
+  const seed = renderSeedFile(buildStatements(dataset));
 
   const sqlite = new DatabaseSync(databasePath);
   sqlite.exec(schema);

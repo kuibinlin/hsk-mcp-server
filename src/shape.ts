@@ -2,15 +2,26 @@
 // Transforms raw D1 rows into clean nested objects for tool responses.
 
 import type { FormRow, HeadwordRow } from "./db.js";
-import { type PosTag, resolvePos } from "./pos.js";
 
 // ── Output types ─────────────────────────────────────────────────────
 
+/** One syllabus entry of a word. */
 export interface FormShape {
-  form_key: string;
+  /** The entry's number in the syllabus, 1 to 11,000. */
+  index: number;
+  /** The entry's number within its own level. */
+  index_level: number;
+  /** The entry's HSK level. 7 is the 7-9 band. */
+  level: number;
+  /** The level as the syllabus prints it: "1(4)" is level 1, with a further part of speech from level 4. */
+  level_label: string;
   traditional: string;
   pinyin: string;
   pinyin_plain: string;
+  /** Part of speech in English, e.g. "noun/(adjective)". Empty when the syllabus gives none. */
+  pos_en: string;
+  /** Part of speech as the syllabus prints it, e.g. "名、（形）". */
+  pos_zh: string;
   transcriptions: {
     numeric: string;
     wadegiles: string;
@@ -18,17 +29,20 @@ export interface FormShape {
     romatzyh: string;
   };
   meanings: string[];
-  classifiers: string[];
+  /** Measure words that count the noun: 一本书. */
+  classifiers_noun: string[];
+  /** Measure words that count the action: 去一次. */
+  classifiers_verb: string[];
 }
 
 export interface WordShape {
   simplified: string;
   radical: string;
-  frequency: number;
+  /** Zipf scale: higher means more common. Null when there is no data. */
+  frequency_zipf: number | null;
+  /** 1 is the most common word. Null when there is no frequency data. */
   frequency_rank: number | null;
-  frequency_rarity: string;
-  pos: PosTag[];
-  /** Every HSK 3.0 level the word is listed at, lowest first. 7 is the 7-9 band. */
+  /** Every HSK 3.0 level the word has an entry at, lowest first. 7 is the 7-9 band. */
   levels: number[];
   /** The lowest of `levels`. */
   level: number;
@@ -47,10 +61,15 @@ export interface WordBrief {
 
 export function shapeForm(row: FormRow): FormShape {
   return {
-    form_key: row.form_key,
+    index: row.id,
+    index_level: row.index_level,
+    level: row.level,
+    level_label: row.level_label,
     traditional: row.traditional,
     pinyin: row.pinyin,
     pinyin_plain: row.pinyin_plain,
+    pos_en: row.pos_en,
+    pos_zh: row.pos_zh,
     transcriptions: {
       numeric: row.numeric,
       wadegiles: row.wadegiles,
@@ -58,7 +77,8 @@ export function shapeForm(row: FormRow): FormShape {
       romatzyh: row.romatzyh,
     },
     meanings: JSON.parse(row.meanings_json) as string[],
-    classifiers: JSON.parse(row.classifiers_json) as string[],
+    classifiers_noun: JSON.parse(row.classifiers_noun_json) as string[],
+    classifiers_verb: JSON.parse(row.classifiers_verb_json) as string[],
   };
 }
 
@@ -66,10 +86,8 @@ export function shapeWord(hw: HeadwordRow, forms: FormRow[]): WordShape {
   return {
     simplified: hw.simplified,
     radical: hw.radical,
-    frequency: hw.frequency,
+    frequency_zipf: hw.frequency_zipf,
     frequency_rank: hw.frequency_rank,
-    frequency_rarity: hw.frequency_rarity,
-    pos: (JSON.parse(hw.pos_tags) as string[]).map(resolvePos),
     levels: JSON.parse(hw.levels) as number[],
     level: hw.level,
     forms: forms.map(shapeForm),
@@ -88,7 +106,7 @@ export function shapeWordBrief(hw: HeadwordRow, forms: FormRow[]): WordBrief {
 
 // ── Grouping utility ─────────────────────────────────────────────────
 
-/** Group form rows by headword_id. Preserves form_index order within each group. */
+/** Group form rows by headword_id. Rows keep their order within each group. */
 export function groupFormsByHeadword(forms: FormRow[]): Map<number, FormRow[]> {
   const map = new Map<number, FormRow[]>();
   for (const f of forms) {

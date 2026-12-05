@@ -1,53 +1,47 @@
-// Shared by build-seed.ts and verify-dataset.ts, so both scripts read the
-// dataset, derive form keys and check the dataset in exactly the same way.
+// Shared by build-seed.ts and verify-dataset.ts, so both scripts read and
+// check the dataset in exactly the same way.
 
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { FORM_COUNT, HEADWORD_COUNT } from "../../src/datasetInfo.js";
-import { type RawHskDataset, RawHskDatasetSchema } from "../../src/schemas/rawHsk.js";
+import { type Dataset, DatasetSchema, levelNumber } from "../../src/schemas/datasetRow.js";
+import { parseCsv } from "./csv.js";
 
 // Paths are resolved from this file's location, not the current directory,
 // so the scripts work no matter where they are run from.
 export const REPO_ROOT = resolve(import.meta.dirname, "../..");
-export const DATASET_PATH = resolve(REPO_ROOT, "complete.json");
+export const DATASET_DIR = resolve(REPO_ROOT, "dataset");
+
+/** One file per level, in syllabus order. hsk7-9.csv is the 7-9 band. */
+export const DATASET_FILES = [
+  "hsk1.csv",
+  "hsk2.csv",
+  "hsk3.csv",
+  "hsk4.csv",
+  "hsk5.csv",
+  "hsk6.csv",
+  "hsk7-9.csv",
+];
 
 /**
- * Words with a frequency at or above this get no frequency rank and are
- * labelled `off_chart`. Most of them carry the dataset's placeholder value
- * of 1,000,000.
+ * Read the dataset files and validate every row against the schema.
+ * Returns the rows of all levels in syllabus order, and the bytes of the
+ * files joined in the same order, for hashing.
  */
-export const FREQUENCY_SENTINEL_THRESHOLD = 100_000;
-
-/**
- * Stable 12-character id for one pronunciation form.
- *
- * Uses the pinyin exactly as written in the dataset (tone marks and capitals
- * kept): with tones stripped, forms of the same word that differ only by tone
- * would get the same key.
- */
-export function formKey(simplified: string, traditional: string, pinyin: string): string {
-  return createHash("sha256")
-    .update(`${simplified}|${traditional}|${pinyin}`)
-    .digest("hex")
-    .slice(0, 12);
-}
-
-/**
- * Read complete.json and validate it against the schema.
- * Returns the raw bytes as well, for hashing.
- */
-export async function loadDataset(): Promise<{ raw: Buffer; dataset: RawHskDataset }> {
-  const raw = await readFile(DATASET_PATH);
-  const dataset = RawHskDatasetSchema.parse(JSON.parse(raw.toString("utf8")));
-  return { raw, dataset };
+export async function loadDataset(): Promise<{ raw: Buffer; dataset: Dataset }> {
+  const files = await Promise.all(
+    DATASET_FILES.map((name) => readFile(resolve(DATASET_DIR, name))),
+  );
+  const rows = files.flatMap((file) => parseCsv(file.toString("utf8")));
+  return { raw: Buffer.concat(files), dataset: DatasetSchema.parse(rows) };
 }
 
 // ── Dataset checks ───────────────────────────────────────────────────
-// The expected values below describe the exact complete.json this project
+// The expected values below describe the exact dataset files this project
 // was built for. If the dataset is updated on purpose, update them here.
-// The headword and form counts live in src/datasetInfo.ts, because the
-// server quotes them to clients.
+// The word and entry counts live in src/datasetInfo.ts, because the server
+// quotes them to clients.
 
 /** One invariant: what was measured, and the value it must equal. */
 export type Check = {
@@ -66,59 +60,55 @@ export function passed(check: Check): boolean {
  * Measure the dataset and pair each measurement with its expected value.
  * This list is the only place a check is defined: to add one, add a line here.
  */
-export function runChecks(raw: Buffer, dataset: RawHskDataset): Check[] {
+export function runChecks(raw: Buffer, dataset: Dataset): Check[] {
+  const pinyinByWord = new Map<string, Set<string>>();
   const radicals = new Set<string>();
-  const posTags = new Set<string>();
-  const formKeys = new Set<string>();
-  let forms = 0;
-  let multiFormHeadwords = 0;
-  let polyphones = 0;
-  let frequencySentinels = 0;
-  let maxFormsPerHeadword = 0;
-  let formKeyCollisions = 0;
+  const wordsWithoutFrequency = new Set<string>();
+  const entriesPerLevel = new Map<number, number>();
+  let numberedInOrder = 0;
 
-  for (const entry of dataset) {
-    radicals.add(entry.radical);
-    for (const tag of entry.pos) posTags.add(tag);
-    if (entry.frequency >= FREQUENCY_SENTINEL_THRESHOLD) frequencySentinels++;
-    if (entry.forms.length > maxFormsPerHeadword) maxFormsPerHeadword = entry.forms.length;
-    if (entry.forms.length > 1) multiFormHeadwords++;
+  for (const [position, row] of dataset.entries()) {
+    const level = levelNumber(row.level);
+    const countInLevel = (entriesPerLevel.get(level) ?? 0) + 1;
+    entriesPerLevel.set(level, countInLevel);
+    if (row.index === position + 1 && row.index_level === countInLevel) numberedInOrder++;
 
-    const distinctPinyin = new Set(entry.forms.map((f) => f.transcriptions.pinyin));
-    if (distinctPinyin.size > 1) polyphones++;
+    radicals.add(row.radical);
+    if (row.frequency_zipf === null) wordsWithoutFrequency.add(row.simplified);
 
-    for (const form of entry.forms) {
-      forms++;
-      const key = formKey(entry.simplified, form.traditional, form.transcriptions.pinyin);
-      if (formKeys.has(key)) formKeyCollisions++;
-      formKeys.add(key);
-    }
+    const readings = pinyinByWord.get(row.simplified) ?? new Set();
+    pinyinByWord.set(row.simplified, readings.add(row.pinyin));
   }
+
+  const polyphones = [...pinyinByWord.values()].filter((readings) => readings.size > 1).length;
 
   return [
     {
-      label: "file sha256",
+      label: "files sha256",
       actual: createHash("sha256").update(raw).digest("hex"),
-      expected: "c6ce6d8d8cb186ca8e6eb9e0856e267e4d892d3402bd1847518810dbcb7de40d",
+      expected: "e0c3fe1cec3319a3e333db64af5ac046a534b822c62273513fa448d702c44fce",
+      note: "the dataset files joined in level order",
     },
-    { label: "headwords", actual: dataset.length, expected: HEADWORD_COUNT },
-    { label: "forms", actual: forms, expected: FORM_COUNT },
-    { label: "multi-form headwords", actual: multiFormHeadwords, expected: 825 },
+    { label: "words", actual: pinyinByWord.size, expected: HEADWORD_COUNT },
+    { label: "entries", actual: dataset.length, expected: FORM_COUNT },
+    {
+      label: "entries numbered in order",
+      actual: numberedInOrder,
+      expected: FORM_COUNT,
+      note: "index counts up from 1, index_level from 1 within each level",
+    },
+    {
+      label: "entries per level",
+      actual: [...entriesPerLevel.values()].join(" / "),
+      expected: "300 / 200 / 500 / 1000 / 1600 / 1800 / 5600",
+    },
     {
       label: "polyphones",
       actual: polyphones,
-      expected: 583,
-      note: "distinct raw pinyin within a headword",
+      expected: 61,
+      note: "words listed with more than one pinyin reading",
     },
-    {
-      label: "frequency sentinels",
-      actual: frequencySentinels,
-      expected: 879,
-      note: `frequency >= ${FREQUENCY_SENTINEL_THRESHOLD.toLocaleString()}`,
-    },
+    { label: "words without frequency", actual: wordsWithoutFrequency.size, expected: 26 },
     { label: "radicals", actual: radicals.size, expected: 236 },
-    { label: "POS tags", actual: posTags.size, expected: 36 },
-    { label: "max forms per headword", actual: maxFormsPerHeadword, expected: 8 },
-    { label: "form_key collisions", actual: formKeyCollisions, expected: 0 },
   ];
 }

@@ -35,7 +35,7 @@ describe("hsk_compare", () => {
       simplified: "聪明",
       found: true,
       radical: "耳",
-      frequency_rank: 1381,
+      frequency_rank: 2225,
     });
     expect((results[0] as WordShape).forms.length).toBeGreaterThan(0);
   });

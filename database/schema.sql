@@ -1,7 +1,7 @@
 -- HSK MCP Server — D1 schema
 --
 -- Defines the structure of the database only. The rows come from seed.sql,
--- which scripts/build-seed.ts generates from complete.json.
+-- which scripts/build-seed.ts generates from the CSV files in dataset/.
 --
 -- WARNING: applying this file drops every table, so it wipes all data.
 -- Always load seed.sql straight after it:
@@ -12,14 +12,14 @@
 -- the README: pushing code does not reload it.
 --
 -- Idempotent: every apply drops and recreates.
--- Dataset: complete.json, the HSK 3.0 vocabulary of the 2025 syllabus, in a format based on drkameleon/complete-hsk-vocabulary
--- Invariants (see scripts/verify-dataset.ts): 10,896 headwords, 11,978 forms, 583 polyphones, 879 freq sentinels.
--- form_key derivation: sha256(simplified|traditional|pinyin)[:12] using the case-preserving tone-marked pinyin.
--- Verified zero collisions across 11,978 forms; tone-stripped variants collide on within-headword tone differences.
+-- Dataset: dataset/hsk1.csv to hsk7-9.csv, the vocabulary table of the
+-- official HSK syllabus (2025), one row per syllabus entry.
+-- Invariants (see scripts/verify-dataset.ts): 10,896 headwords, 11,000 forms.
 
 -- ── Drop existing tables ─────────────────────────────────────────────
--- forms and headword_levels must be dropped before headwords, because
--- they reference it. The three search tables can go in any order.
+-- forms must be dropped before headwords, because it references it.
+-- headword_levels is a table of earlier versions. The three search tables
+-- can go in any order.
 
 DROP TABLE IF EXISTS forms;
 DROP TABLE IF EXISTS headword_levels;
@@ -28,28 +28,24 @@ DROP TABLE IF EXISTS hanzi_fts;
 DROP TABLE IF EXISTS pinyin_fts;
 DROP TABLE IF EXISTS gloss_fts;
 
--- ── headwords: one row per word ──────────────────────────────────────
--- Holds what is true of the word however it is pronounced.
+-- ── headwords: one row per written word ──────────────────────────────
+-- Holds what is true of the word wherever the syllabus lists it.
 --
---   frequency         Raw value from the dataset. Lower means more common.
---                     100000 or above counts as off the chart.
---   frequency_rank    1 = most common. NULL when the word is off the chart.
---   frequency_rarity  common, or off_chart when frequency is 100000 or above.
---   pos_tags          JSON array of part-of-speech codes, e.g. ["n","v"].
---   levels            JSON array of every HSK 3.0 level the word is listed
+--   frequency_zipf    How common the word is, on the Zipf scale: higher
+--                     means more common. NULL when there is no data.
+--   frequency_rank    1 = most common. NULL when frequency_zipf is NULL.
+--   levels            JSON array of every HSK level the word has an entry
 --                     at, lowest first, e.g. [1,5]. Level 7 stands for the
 --                     7-9 band.
 --   level             The lowest of levels, shown as the word's level.
---                     To find the words of a level, use headword_levels.
+--                     To find the words of a level, use forms.level.
 
 CREATE TABLE headwords (
   id               INTEGER PRIMARY KEY,
   simplified       TEXT    NOT NULL,
   radical          TEXT    NOT NULL,
-  frequency        INTEGER NOT NULL,
+  frequency_zipf   REAL,
   frequency_rank   INTEGER,
-  frequency_rarity TEXT    NOT NULL CHECK (frequency_rarity IN ('common', 'off_chart')),
-  pos_tags         TEXT    NOT NULL,
   levels           TEXT    NOT NULL,
   level            INTEGER NOT NULL CHECK (level BETWEEN 1 AND 7)
 );
@@ -59,23 +55,21 @@ CREATE UNIQUE INDEX idx_headwords_simplified ON headwords(simplified);
 CREATE INDEX idx_headwords_radical    ON headwords(radical);
 CREATE INDEX idx_headwords_freq_rank  ON headwords(frequency_rank);
 
--- ── headword_levels: one row per level a word is listed at ───────────
--- The syllabus lists some words at two or three levels, one sense at each:
--- 好 is hǎo (good) at level 1 and hào (to like) at level 5. Such a word has
--- one row here for each of its levels, so every level's list is complete.
--- The primary key starts with level, so it also serves lookups by level.
-
-CREATE TABLE headword_levels (
-  level       INTEGER NOT NULL CHECK (level BETWEEN 1 AND 7),
-  headword_id INTEGER NOT NULL REFERENCES headwords(id),
-  PRIMARY KEY (level, headword_id)
-);
-
--- ── forms: one row per pronunciation of a word ───────────────────────
--- Most words have one form. Polyphones such as 好 (hǎo / hào) have several.
+-- ── forms: one row per syllabus entry ────────────────────────────────
+-- Most words have one entry. The syllabus lists some words more than once,
+-- with another reading or part of speech and sometimes at another level:
+-- 好 is hǎo (good) at level 1 and hào (to like) at level 5.
 --
---   form_index        Position of this form within its headword, from 0.
---   form_key          Stable 12-character id for the form (see header).
+--   id                The entry's number in the syllabus, 1 to 11000, so
+--                     ORDER BY id is syllabus order.
+--   index_level       The entry's number within its own level, from 1.
+--   level             The entry's HSK level, 1 to 7. Level 7 stands for
+--                     the 7-9 band.
+--   level_label       The level as the syllabus prints it. '1(4)' means
+--                     level 1, with a further part of speech from level 4.
+--   pos_en, pos_zh    Part of speech in English and as the syllabus prints
+--                     it, e.g. noun/(adjective) and 名、（形）. Empty when
+--                     the syllabus gives none.
 --   pinyin            With tone marks, as shown to users, e.g. ā yí.
 --   pinyin_plain      Letters a-z and spaces only: tones and tone numbers
 --                     removed, ü written v, e.g. a yi (see src/pinyin.ts).
@@ -85,32 +79,39 @@ CREATE TABLE headword_levels (
 --   numeric, wadegiles, bopomofo, romatzyh
 --                     The same pronunciation in other transcription systems.
 --   meanings_json     JSON array of English meanings, returned in responses.
---   classifiers_json  JSON array of measure words. Often an empty array.
+--   classifiers_noun_json, classifiers_verb_json
+--                     JSON arrays of the measure words that count the noun
+--                     (一本书) and the action (去一次). Often empty.
 --   gloss_en          All meanings joined into one string. Copied into
 --                     gloss_fts for the English meaning search.
 --   hanzi_concat      Simplified followed by traditional. Copied into
 --                     hanzi_fts.
 
 CREATE TABLE forms (
-  id               INTEGER PRIMARY KEY,
-  headword_id      INTEGER NOT NULL REFERENCES headwords(id),
-  form_index       INTEGER NOT NULL,
-  form_key         TEXT    NOT NULL UNIQUE,
-  traditional      TEXT    NOT NULL,
-  pinyin           TEXT    NOT NULL,
-  pinyin_plain     TEXT    NOT NULL,
-  pinyin_concat    TEXT    NOT NULL,
-  numeric          TEXT    NOT NULL,
-  wadegiles        TEXT    NOT NULL,
-  bopomofo         TEXT    NOT NULL,
-  romatzyh         TEXT    NOT NULL,
-  meanings_json    TEXT    NOT NULL,
-  classifiers_json TEXT    NOT NULL,
-  gloss_en         TEXT    NOT NULL,
-  hanzi_concat     TEXT    NOT NULL
+  id                    INTEGER PRIMARY KEY,
+  headword_id           INTEGER NOT NULL REFERENCES headwords(id),
+  index_level           INTEGER NOT NULL,
+  level                 INTEGER NOT NULL CHECK (level BETWEEN 1 AND 7),
+  level_label           TEXT    NOT NULL,
+  pos_en                TEXT    NOT NULL,
+  pos_zh                TEXT    NOT NULL,
+  traditional           TEXT    NOT NULL,
+  pinyin                TEXT    NOT NULL,
+  pinyin_plain          TEXT    NOT NULL,
+  pinyin_concat         TEXT    NOT NULL,
+  numeric               TEXT    NOT NULL,
+  wadegiles             TEXT    NOT NULL,
+  bopomofo              TEXT    NOT NULL,
+  romatzyh              TEXT    NOT NULL,
+  meanings_json         TEXT    NOT NULL,
+  classifiers_noun_json TEXT    NOT NULL,
+  classifiers_verb_json TEXT    NOT NULL,
+  gloss_en              TEXT    NOT NULL,
+  hanzi_concat          TEXT    NOT NULL
 );
 
 CREATE INDEX idx_forms_headword      ON forms(headword_id);
+CREATE INDEX idx_forms_level         ON forms(level, headword_id);
 CREATE INDEX idx_forms_traditional   ON forms(traditional);
 CREATE INDEX idx_forms_pinyin_plain  ON forms(pinyin_plain);
 CREATE INDEX idx_forms_pinyin_concat ON forms(pinyin_concat);

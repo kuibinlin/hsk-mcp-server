@@ -13,7 +13,6 @@
       "view/**/*.ts",
       "view/**/*.css",
       "*.json",
-      "!!**/complete.json",
       "!!**/database/seed.sql"
     ]
   },

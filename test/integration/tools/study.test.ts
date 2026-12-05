@@ -41,9 +41,38 @@ describe("hsk_build_study_set", () => {
     const { results, next_cursor } = await studySet({ level: 1 });
 
     expect(results).toHaveLength(20);
-    expect(words({ results } as ListBody<WordShape>).slice(0, 3)).toEqual(["的", "了", "我"]);
+    expect(words({ results } as ListBody<WordShape>).slice(0, 3)).toEqual(["的", "是", "在"]);
     expect(results.every((w) => w.level === 1)).toBe(true);
     expect(next_cursor).toEqual(expect.any(String));
+  });
+
+  it("returns the words in syllabus order when asked", async () => {
+    const { results } = await studySet({ level: 1, order: "syllabus" });
+
+    expect(results).toHaveLength(20);
+    expect(words({ results } as ListBody<WordShape>).slice(0, 3)).toEqual(["爱", "八", "爸爸"]);
+  });
+
+  it("orders by frequency unless told otherwise", async () => {
+    expect(await studySet({ level: 1, order: "frequency" })).toEqual(await studySet({ level: 1 }));
+  });
+
+  it("pages through a whole level in syllabus order, each word exactly once", async () => {
+    const all = await collectAllPages("hsk_build_study_set", { level: 2, order: "syllabus" });
+
+    expect(all).toHaveLength(198);
+    expect(new Set(all).size).toBe(198);
+  });
+
+  it("rejects a cursor made for the other order", async () => {
+    const { next_cursor } = await studySet({ level: 1 });
+
+    const error = await callToolError(client, "hsk_build_study_set", {
+      level: 1,
+      order: "syllabus",
+      cursor: next_cursor,
+    });
+    expect(error).toBe("cursor does not match current query");
   });
 
   it("includes a word at each level the syllabus lists it at", async () => {
@@ -79,6 +108,7 @@ describe("hsk_build_study_set", () => {
     ["a level below 1", { level: 0 }],
     ["a fractional level", { level: 1.5 }],
     ["a missing level", {}],
+    ["an unknown order", { level: 1, order: "random" }],
   ])("rejects %s", async (_case, args) => {
     expect(await callToolError(client, "hsk_build_study_set", args)).toContain(
       "Input validation error",

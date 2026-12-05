@@ -2,7 +2,7 @@
 
 A remote [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that gives AI assistants structured access to the complete HSK Chinese vocabulary dataset. It exposes 13 tools and 9 resources covering word lookup, transcription conversion, frequency analysis, study set generation, stroke order, and more.
 
-**10,896 headwords / 11,978 pronunciation forms / HSK 3.0 levels 1-9 (2025 syllabus)**
+**11,000 syllabus entries / 10,896 different words / HSK 3.0 levels 1-9 (official 2025 syllabus)**
 
 > HSK 3.0 has 9 levels. Levels 1-6 are individual levels; levels 7-9 are grouped as a single advanced band. In this database, levels 7-9 are stored as level 7.
 
@@ -99,9 +99,9 @@ Once connected, just talk to your AI assistant naturally. The assistant will cal
 - "Find Chinese words meaning 'recommend' — show results as a table with pinyin and HSK level"
 - "Show me HSK level 3 words with the 口 radical, formatted as a numbered list with pinyin and meanings"
 - "Give me 5 polyphones (characters with multiple readings) with all their pronunciations and meanings"
-- "What's the frequency rank and rarity class of 准备?"
+- "How common is 准备? Show its frequency and rank"
 - "Convert 互联网 to all transcription systems: pinyin, Wade-Giles, Bopomofo, and Romatzyh"
-- "Build me an HSK 3 study set as a markdown table with columns: word, pinyin, part of speech, and meaning"
+- "Build me an HSK 3 study set in syllabus order, as a markdown table with columns: word, pinyin, part of speech, and meaning"
 - "I know 外卖, 高铁, and 请客 — suggest what I should learn next at HSK 3, include frequency rank"
 - "Compare 聪明 and 简历 side by side — show frequency, HSK level, part of speech, and all meanings"
 - "What classifier (measure word) goes with 航班?"
@@ -114,13 +114,13 @@ Once connected, just talk to your AI assistant naturally. The assistant will cal
 
 ### Lookup
 
-| Tool                     | Description                                                                                                      | Input  |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------- | ------ |
-| `hsk_lookup`             | Look up a word by simplified, traditional, or pinyin. Returns all forms with meanings, frequency, and HSK level. | `word` |
-| `hsk_frequency`          | Get frequency ranking and rarity class for a word (1 = most common).                                             | `word` |
-| `hsk_convert_script`     | Show a word in all 5 transcription systems: pinyin, numeric, Wade-Giles, Bopomofo, Romatzyh.                     | `word` |
-| `hsk_classifier`         | Find the measure word(s) for a noun.                                                                             | `word` |
-| `hsk_convert_characters` | Convert between simplified and traditional characters. Returns both scripts with pinyin and meanings.            | `word` |
+| Tool                     | Description                                                                                                                                         | Input  |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| `hsk_lookup`             | Look up a word by simplified, traditional, or pinyin. Returns every syllabus entry of the word with meanings, part of speech, level, and frequency. | `word` |
+| `hsk_frequency`          | Get how common a word is: its Zipf frequency (higher = more common) and its rank (1 = most common).                                                 | `word` |
+| `hsk_convert_script`     | Show a word in all 5 transcription systems: pinyin, numeric, Wade-Giles, Bopomofo, Romatzyh.                                                        | `word` |
+| `hsk_classifier`         | Find the measure words for a word: those that count the noun (一本书) and those that count the action (去一次).                                     | `word` |
+| `hsk_convert_characters` | Convert between simplified and traditional characters. Returns both scripts with pinyin and meanings.                                               | `word` |
 
 ### Search & filter (paginated)
 
@@ -128,15 +128,15 @@ Once connected, just talk to your AI assistant naturally. The assistant will cal
 | ---------------------- | --------------------------------------------------------------------------------------------- | -------------------- |
 | `hsk_search_meaning`   | Full-text search by English meaning, ranked by relevance.                                     | `query`, `cursor?`   |
 | `hsk_words_by_radical` | Find all words sharing a radical, ordered by frequency.                                       | `radical`, `cursor?` |
-| `hsk_polyphones`       | List characters with multiple pronunciations (多音字).                                        | `cursor?`            |
+| `hsk_polyphones`       | List the words the syllabus teaches with more than one pronunciation (多音字).                | `cursor?`            |
 | `hsk_homophones`       | Find words sharing the same pinyin (homophones). Accepts tone marks, numbers, or plain ASCII. | `pinyin`, `cursor?`  |
 
 ### Study tools (paginated)
 
-| Tool                 | Description                                                    | Input                         |
-| -------------------- | -------------------------------------------------------------- | ----------------------------- |
-| `hsk_build_study_set`| Build a study set for a level, ordered by frequency.           | `level`, `cursor?`            |
-| `hsk_suggest_next`   | Suggest next words to learn, excluding words you already know. | `level`, `known[]`, `cursor?` |
+| Tool                  | Description                                                               | Input                         |
+| --------------------- | ------------------------------------------------------------------------- | ----------------------------- |
+| `hsk_build_study_set` | Build a study set for a level, ordered by frequency or in syllabus order. | `level`, `order?`, `cursor?`  |
+| `hsk_suggest_next`    | Suggest next words to learn, excluding words you already know.            | `level`, `known[]`, `cursor?` |
 
 ### Comparison
 
@@ -164,7 +164,9 @@ It takes any text and picks out the Chinese characters, simplified or traditiona
 
 - Tool names use underscores (`hsk_lookup`) instead of dot notation (`hsk.lookup`) for compatibility with Claude Desktop, which only allows `[a-zA-Z0-9_-]` in tool names.
 - `level` is an HSK 3.0 level from 1 to 7, where 7 stands for the 7-9 band.
+- In results, `forms` holds the word's syllabus entries. Most words have one. A word the syllabus lists more than once has one for each reading or part of speech, each with its own `index` (its number in the syllabus), level, part of speech, meanings and measure words.
 - The syllabus lists 71 words at more than one level, one sense at each: 好 is hǎo (good) at level 1 and hào (to like) at level 5. Such a word appears in the study set and the list of every level it belongs to. In results, `levels` gives them all, such as `[1, 5]`, and `level` is the lowest.
+- `order` in `hsk_build_study_set` is `frequency` (the default, most common first) or `syllabus` (the order the official syllabus lists the words).
 - Paginated tools return 20 results per page with a `next_cursor` for fetching more.
 - All meanings are in English.
 
@@ -198,19 +200,24 @@ In clients that support prompts (like Claude Desktop), these appear as selectabl
 
 ## Data coverage
 
-Each word entry includes:
+The server holds the vocabulary table of the official HSK syllabus (published November 2025): 11,000 entries, which are 10,896 different written words. The syllabus lists 99 words more than once, with another reading or part of speech, and each entry keeps its own meanings and measure words.
+
+Each entry includes:
 
 - **Simplified and traditional** characters
+- **Its place in the syllabus**: its number and its HSK 3.0 level (1-6, and 7 for the 7-9 band). `level_label` gives the level as the syllabus prints it: `1(4)` is a level-1 word that gains a further part of speech at level 4
+- **Part of speech**, in English and as the syllabus prints it (`noun/(adjective)`, `名、（形）`)
 - **5 transcription systems**: pinyin (tone marks), numeric (tone numbers), Wade-Giles, Bopomofo/Zhuyin, Gwoyeu Romatzyh
-- **English meanings** and **measure words** (classifiers)
-- **Radical** (部首)
-- **HSK 3.0 level** (1-6, and 7 for the 7-9 band), following the 2025 syllabus; a word taught at several levels lists them all
-- **Frequency rank** among HSK vocabulary (1 = most common). The ranking is approximate: the frequency values are inherited from the upstream dataset and have not been checked against a corpus here. 879 words have no usable value and therefore no rank, so they come last in lists ordered by frequency
-- **Level and frequency:** higher levels contain less common words on average, but the levels overlap. The syllabus chooses words for teaching, so level 1 has some uncommon words (汉字, 包子) and the 7-9 band has some very common ones (非, 报)
-- **Part of speech** tags
-- **Multiple pronunciation forms** for polyphones (e.g. 好 = hǎo / hào)
+- **English meanings**
+- **Measure words** (classifiers), separately for counting the noun (一**本**书) and for counting the action (去一**次**)
 
-Dataset: `complete.json`, maintained in this repository. It holds the HSK 3.0 vocabulary of the 2025 syllabus, in a file format based on [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT). See [Attribution](#attribution).
+Each word also has:
+
+- **Radical** (部首)
+- **Frequency** on the Zipf scale, where a higher number means a more common word (的 is 7.79, 聪明 is 4.65), and its **rank** among HSK vocabulary (1 = most common). 26 words have no frequency data and therefore no rank, so they come last in lists ordered by frequency
+- **Level and frequency:** higher levels contain less common words on average, but the levels overlap. The syllabus chooses words for teaching, so level 1 has some uncommon words (汉字, 包子) and the 7-9 band has some very common ones (非, 报)
+
+The data is a copy of [hsk-learning-resources](https://github.com/kuibinlin/hsk-learning-resources), kept in [`dataset/`](dataset) as one CSV file per level. That repository explains every column, where the data comes from and what was changed. See [License and data](#license-and-data).
 
 ## How it works
 
@@ -231,7 +238,7 @@ MCP Client (Claude, Cursor, etc.)
 |             |              |
 |         D1 (SQLite)        |
 |  10,896 headwords          |
-|  11,978 forms              |
+|  11,000 forms              |
 |  3 FTS5 indexes            |
 +---------------------------+
 ```
@@ -248,13 +255,13 @@ MCP Client (Claude, Cursor, etc.)
 
 ### Tables
 
-The database has three tables and three search indexes:
+The database has two tables and three search indexes:
 
-**`headwords`** — one row per word (10,896 rows). Holds properties of the word itself: simplified characters (unique key), radical, frequency rank, HSK level, parts of speech. These don't change across pronunciations.
+**`headwords`** — one row per written word (10,896 rows). Holds what is true of the word wherever the syllabus lists it: simplified characters (unique key), radical, Zipf frequency and frequency rank, and its HSK levels.
 
-**`headword_levels`** — one row per level a word is listed at (10,968 rows). Most words have one row. The 71 words the syllabus teaches at two or three levels have one for each, which is how a level's list finds all of its words. `headwords.level` keeps only the lowest level, for display.
+**`forms`** — one row per syllabus entry (11,000 rows). The entry's number in the syllabus is its `id`, so `ORDER BY id` is syllabus order. Most words have one entry. The syllabus lists 99 words more than once, with another reading or part of speech and sometimes at another level — e.g. 好 is hǎo (good) at level 1 and hào (to like) at level 5. Each entry has its own level, part of speech, all 5 transcription systems, English meanings, and measure words. Linked to headwords via `headword_id`.
 
-**`forms`** — one row per pronunciation (11,978 rows). A word can have multiple pronunciations (polyphones) — e.g. 好 has hǎo (good) and hào (to like). Each gets its own row with all 5 transcription systems, English meanings, and classifiers. Linked to headwords via `headword_id`.
+A level's word list is every word with an entry at that level (`forms.level`). `headwords.level` keeps only the word's lowest level, for display.
 
 ### Full-text search (FTS5)
 
@@ -264,7 +271,7 @@ Three FTS5 virtual tables are needed because each searches a different kind of t
 
 **`gloss_fts`** — English meaning search, `unicode61` tokenizer (word-boundary aware)
 
-Searching `MATCH 'aunt'` correctly matches "maternal **aunt**" but not "r**aunt**ed". This powers `hsk_search_meaning`. The source column is `gloss_en` on `forms` — all meanings joined into a single flat string (`"maternal aunt | step-mother | childcare worker"`). FTS5 needs a single text column, not a JSON array, so `gloss_en` exists alongside `meanings_json` which holds the structured data for responses.
+Searching `MATCH 'aunt'` correctly matches "maternal **aunt**" but not "r**aunt**ed". This powers `hsk_search_meaning`. The source column is `gloss_en` on `forms` — all meanings joined into a single flat string (`"maternal aunt; step-mother; childcare worker"`). FTS5 needs a single text column, not a JSON array, so `gloss_en` exists alongside `meanings_json` which holds the structured data for responses.
 
 **`pinyin_fts`** — pinyin search, `trigram` tokenizer (substring matching)
 
@@ -272,7 +279,7 @@ Trigram indexes every 3-character window, so `MATCH 'nihao'` matches both `"niha
 
 **`hanzi_fts`** — character search, `trigram` tokenizer
 
-Same approach as pinyin. The source column is `hanzi_concat` — simplified and traditional concatenated with a space (e.g. `"阿姨 阿姨"`). One search matches both scripts.
+Same approach as pinyin. The source column is `hanzi_concat` — simplified followed by traditional (e.g. `"阿姨阿姨"`). One search matches both scripts.
 
 ### Why concat columns exist
 
@@ -284,8 +291,8 @@ The `forms` table has several columns that look redundant but serve different ro
 | `pinyin_plain`  | `a yi`                  | Indexed exact match — for short pinyin queries         |
 | `pinyin_concat` | `ayi`                   | FTS trigram source — space-free for substring search   |
 | `meanings_json` | `["maternal aunt",...]` | Display — structured array for responses               |
-| `gloss_en`      | `maternal aunt \| ...`  | FTS unicode61 source — flat text for word search       |
-| `hanzi_concat`  | `阿姨 阿姨`             | FTS trigram source — simplified + traditional together |
+| `gloss_en`      | `maternal aunt; ...`    | FTS unicode61 source — flat text for word search       |
+| `hanzi_concat`  | `阿姨阿姨`              | FTS trigram source — simplified + traditional together |
 
 FTS tables store their own copy of the indexed text alongside the search index. The actual structured data (meanings array, full pinyin, etc.) stays in `forms`; FTS queries JOIN back via `rowid`.
 
@@ -357,7 +364,6 @@ src/
   response.ts           # MCP response formatting helpers
   pinyin.ts             # Plain pinyin and the search key, shared by the seed script and the tools
   strokeOrderContract.ts # What the tool, the view and the stroke-data script agree on
-  pos.ts                # POS tag code-to-label mapping
   middleware/
     cors.ts             # CORS headers
     errorWrap.ts        # Last-resort handler: unexpected error -> JSON-RPC -32603
@@ -373,13 +379,15 @@ view/                   # Browser code, built into dist/view/ (see "The stroke-o
 public/                 # Static files the Worker serves as they are
   _headers              # Their response headers (CORS and caching for the stroke data)
   stroke-data/          # One JSON file per character; generated, not in git
+dataset/                # The vocabulary: one CSV file per level, hsk1.csv to hsk7-9.csv
 database/
   schema.sql            # D1 DDL (tables, indexes, FTS5)
 scripts/
-  build-seed.ts         # complete.json -> database/seed.sql
+  build-seed.ts         # dataset/*.csv -> database/seed.sql
   build-stroke-data.ts  # hanzi-writer-data package -> public/stroke-data/
   verify-dataset.ts     # Dataset invariant checks
-  lib/dataset.ts        # Shared by the dataset scripts: dataset loading, form keys, dataset checks
+  lib/csv.ts            # Reads a CSV file into rows
+  lib/dataset.ts        # Shared by the dataset scripts: dataset loading and dataset checks
   lib/seed.ts           # Turns the dataset into INSERT statements and the seed file text
   lib/strokeData.ts     # Chooses, names and copies the stroke-data files
 test/
@@ -391,7 +399,7 @@ test/
 
 ### Tests
 
-Unit tests cover pure functions, including the parts of the view that need no browser. Integration tests build a temporary SQLite database from `database/schema.sql` and `complete.json` (the same code path as `pnpm build-seed`), then call the real server through an in-memory MCP client. `test/integration/http.test.ts` goes one layer further out and sends HTTP requests through the whole Worker, as a client on the 2025 revisions, a client on 2026-07-28 and a browser would. Nothing needs Wrangler or a network.
+Unit tests cover pure functions, including the parts of the view that need no browser. Integration tests build a temporary SQLite database from `database/schema.sql` and the files in `dataset/` (the same code path as `pnpm build-seed`), then call the real server through an in-memory MCP client. `test/integration/http.test.ts` goes one layer further out and sends HTTP requests through the whole Worker, as a client on the 2025 revisions, a client on 2026-07-28 and a browser would. Nothing needs Wrangler or a network.
 
 To record a bug before fixing it, write the test for the correct behaviour and mark it `it.fails`: it passes while the bug exists and reports "expected to fail" once it is fixed.
 
@@ -505,13 +513,15 @@ When an upgrade adds a newer MCP revision, update `MCP_PROTOCOL_VERSION` in `src
 
 ### Dataset integrity
 
-`scripts/lib/dataset.ts` contains a hardcoded SHA-256 hash of `complete.json`. When `pnpm verify-dataset` runs, it hashes the file again and compares — if someone accidentally modifies or replaces the file, the check fails. You can verify the hash yourself:
+The files in `dataset/` are a copy of the level files in [hsk-learning-resources](https://github.com/kuibinlin/hsk-learning-resources) (`vocabulary/`). Change the data there first, then copy the files here.
+
+`scripts/lib/dataset.ts` contains a hardcoded SHA-256 hash of the seven files, joined in level order. When `pnpm verify-dataset` runs, it hashes them again and compares — if someone accidentally modifies or replaces a file, the check fails. You can verify the hash yourself:
 
 ```bash
-shasum -a 256 complete.json
+cat dataset/hsk{1,2,3,4,5,6,7-9}.csv | shasum -a 256
 ```
 
-When you change `complete.json` on purpose, update what describes it, then reload the production database (next section):
+When you change the files on purpose, update what describes them, then reload the production database (next section):
 
 - the hash and the other expected values in `scripts/lib/dataset.ts`
 - `HEADWORD_COUNT` and `FORM_COUNT` in `src/datasetInfo.ts`, and the same counts in this README and in the header of `database/schema.sql`
@@ -519,12 +529,12 @@ When you change `complete.json` on purpose, update what describes it, then reloa
 
 ### Updating the production database
 
-Pushing to GitHub deploys the code only. The words live in the D1 database, and that changes only when you load it yourself. So after any change to `complete.json` or `database/schema.sql`, production keeps serving the old data until you reload it. If the schema changed (a table or a column), tools fail with database errors until then.
+Pushing to GitHub deploys the code only. The words live in the D1 database, and that changes only when you load it yourself. So after any change to `dataset/` or `database/schema.sql`, production keeps serving the old data until you reload it. If the schema changed (a table or a column), tools fail with database errors until then.
 
 To reload it:
 
 ```bash
-pnpm build-seed      # complete.json -> database/seed.sql; stops if the dataset checks fail
+pnpm build-seed      # dataset/*.csv -> database/seed.sql; stops if the dataset checks fail
 pnpm exec wrangler d1 execute hsk_db --remote --file=database/schema.sql
 pnpm exec wrangler d1 execute hsk_db --remote --file=database/seed.sql
 ```
@@ -543,16 +553,12 @@ curl -s https://hsk-mcp.linsnotes.com/mcp \
   -H "Accept: application/json, text/event-stream" \
   -H "MCP-Protocol-Version: 2025-06-18" \
   -d '{"jsonrpc":"2.0","id":1,"method":"resources/read","params":{"uri":"hsk://meta"}}'
-# ... "headword_count": 10896, "form_count": 11978 ...
+# ... "headword_count": 10896, "form_count": 11000 ...
 ```
 
-## License
+## License and data
 
-The code is under the MIT licence, see [LICENSE](LICENSE). The data below keeps its own licence.
-
-## Attribution
-
-- **Dataset:** `complete.json` is maintained in this repository and follows the 2025 HSK 3.0 syllabus. Its file format is based on [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) by Yanis Zafirópulos (MIT), and it started as a copy of that file. The word list, levels and readings have been changed since.
-- **Dictionary data:** the upstream meanings, and the traditional forms and pinyin of the words added here, come from [CC-CEDICT](https://cc-cedict.org/wiki/) (CC BY-SA 4.0).
+- **Code:** MIT, see [LICENSE](LICENSE).
+- **Vocabulary data** (the files in `dataset/` and what the server returns from them): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It is a copy of [hsk-learning-resources](https://github.com/kuibinlin/hsk-learning-resources), which follows the official HSK syllabus and includes material from CC-CEDICT, complete-hsk-vocabulary and wordfreq. That repository lists every source, the credits and what was changed.
 - **Stroke-order view:** drawn with [Hanzi Writer](https://github.com/chanind/hanzi-writer) by David Chanin (MIT).
 - **Stroke data:** [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) by David Chanin, under the [Arphic Public License](https://github.com/chanind/hanzi-writer-data/blob/master/ARPHICPL.TXT). The files are served unchanged, with the licence text next to them.

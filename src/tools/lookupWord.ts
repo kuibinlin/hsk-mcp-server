@@ -21,7 +21,8 @@ export function register(server: McpServer, { db, meta }: ToolContext): void {
       title: "Look up HSK word",
       description:
         "Look up a Chinese word by simplified characters, traditional characters, or pinyin. " +
-        "Returns all pronunciation forms with meanings, frequency rank, and HSK level. " +
+        "Returns every syllabus entry of the word (one per reading or part of speech) with meanings, " +
+        "part of speech and HSK level, plus the word's frequency. " +
         "Pinyin input accepts tone marks (hǎo), tone numbers (hao3), or plain ASCII (hao). " +
         "Meanings are in English. " +
         "To show how a word is written by hand, use hsk_how_to_write.",

@@ -57,8 +57,8 @@ describe("hsk_lookup", () => {
     expect(results[0]).toMatchObject({
       simplified: "好",
       radical: "女",
-      frequency_rank: 18,
-      frequency_rarity: "common",
+      frequency_zipf: 6.24,
+      frequency_rank: 53,
       levels: [1, 5],
       level: 1,
     });
@@ -70,13 +70,29 @@ describe("hsk_lookup", () => {
     expect(results[0]?.forms.map((f) => f.pinyin)).toEqual(["hǎo", "hào"]);
   });
 
-  it("labels parts of speech", async () => {
+  it("gives each syllabus entry its number, level and part of speech", async () => {
     const { results } = await lookup("好");
 
-    expect(results[0]?.pos).toEqual([
-      { code: "a", label: "adjective" },
-      { code: "d", label: "adverb" },
-      { code: "v", label: "verb" },
+    expect(results[0]?.forms).toMatchObject([
+      {
+        index: 71,
+        index_level: 71,
+        level: 1,
+        level_label: "1(2)(4)",
+        pos_en: "adjective/(adverb)/(verb)",
+        pos_zh: "形、（副）、（动）",
+      },
+      { index: 2472, index_level: 472, level: 5, level_label: "5", pos_en: "verb", pos_zh: "动" },
+    ]);
+  });
+
+  it("gives each syllabus entry its own meanings and measure words", async () => {
+    // 花 is "to spend" and "flower", both at level 2.
+    const { results } = await lookup("花");
+
+    expect(results[0]?.forms).toMatchObject([
+      { meanings: ["to spend (money, time)"], classifiers_noun: [], classifiers_verb: ["次"] },
+      { pos_en: "noun/(adjective)", classifiers_noun: ["朵", "束", "盆"], classifiers_verb: [] },
     ]);
   });
 
@@ -101,7 +117,7 @@ describe("hsk_lookup", () => {
     expect(simplified(await lookup(pinyin))).toEqual(["号", "好", "耗"].sort());
   });
 
-  // A query may write ü as "ü", "v" or "u:". complete.json writes erhua as a
+  // A query may write ü as "ü", "v" or "u:". The dataset writes erhua as a
   // separate "r", and a query may also run its syllables together. 嗯 is ǹg,
   // a syllable with no vowel.
   it.each([
@@ -148,25 +164,26 @@ describe("hsk_frequency", () => {
 
     expect(results[0]).toMatchObject({
       simplified: "的",
-      frequency: 1,
+      frequency_zipf: 7.79,
       frequency_rank: 1,
-      frequency_rarity: "common",
     });
   });
 
-  it("gives an off-chart word no rank", async () => {
-    const offChart = await db
-      .prepare("SELECT simplified FROM headwords WHERE frequency_rarity = 'off_chart' LIMIT 1")
-      .first<{ simplified: string }>();
+  it("gives a rarer word a lower Zipf value and a later rank", async () => {
+    const { results } = await frequency("聪明");
 
-    const { results } = await frequency(offChart?.simplified ?? "");
+    expect(results[0]).toMatchObject({ frequency_zipf: 4.65, frequency_rank: 2225 });
+  });
 
-    expect(results[0]).toMatchObject({ frequency_rank: null, frequency_rarity: "off_chart" });
+  it("gives a word without frequency data no value and no rank", async () => {
+    const { results } = await frequency("不客气");
+
+    expect(results[0]).toMatchObject({ frequency_zipf: null, frequency_rank: null });
   });
 });
 
 describe("hsk_convert_script", () => {
-  type Conversion = { form_key: string; traditional: string; scripts: Record<string, string> };
+  type Conversion = { index: number; traditional: string; scripts: Record<string, string> };
   type Converted = { simplified: string; conversions: Conversion[] };
 
   it("returns all five transcription systems for each pronunciation", async () => {
@@ -182,31 +199,46 @@ describe("hsk_convert_script", () => {
     ]);
   });
 
-  it("identifies each pronunciation by its form key and traditional form", async () => {
+  it("identifies each entry by its syllabus index and traditional form", async () => {
     const { results } = await callTool<ListBody<Converted>>(client, "hsk_convert_script", {
       word: "好",
     });
 
-    for (const conversion of results[0]?.conversions ?? []) {
-      expect(conversion.form_key).toMatch(/^[0-9a-f]{12}$/);
-      expect(conversion.traditional).toBe("好");
-    }
+    expect(results[0]?.conversions).toMatchObject([
+      { index: 71, traditional: "好" },
+      { index: 2472, traditional: "好" },
+    ]);
   });
 });
 
 describe("hsk_classifier", () => {
-  type Classified = { simplified: string; classifiers: string[] };
+  type Classified = { simplified: string; classifiers_noun: string[]; classifiers_verb: string[] };
   const classifier = (word: string) =>
     callTool<ListBody<Classified>>(client, "hsk_classifier", { word });
 
   it("returns the measure words of a noun", async () => {
     expect((await classifier("书")).results).toEqual([
-      { simplified: "书", classifiers: ["本", "册", "部"] },
+      { simplified: "书", classifiers_noun: ["本", "册", "部"], classifiers_verb: [] },
     ]);
   });
 
-  it("returns an empty classifier list for a known word that has none", async () => {
-    expect((await classifier("航班")).results).toEqual([{ simplified: "航班", classifiers: [] }]);
+  it("returns the measure words that count a verb's action", async () => {
+    expect((await classifier("去")).results).toEqual([
+      { simplified: "去", classifiers_noun: [], classifiers_verb: ["次", "趟", "回"] },
+    ]);
+  });
+
+  it("joins the measure words of every syllabus entry of the word", async () => {
+    // 花 is a verb (to spend) on one row and a noun (flower) on another.
+    expect((await classifier("花")).results).toEqual([
+      { simplified: "花", classifiers_noun: ["朵", "束", "盆"], classifiers_verb: ["次"] },
+    ]);
+  });
+
+  it("returns empty lists for a known word that is not counted", async () => {
+    expect((await classifier("今天")).results).toEqual([
+      { simplified: "今天", classifiers_noun: [], classifiers_verb: [] },
+    ]);
   });
 });
 

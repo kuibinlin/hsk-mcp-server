@@ -15,8 +15,9 @@ export function register(server: McpServer, ctx: ToolContext): void {
     {
       title: "Find polyphones",
       description:
-        "List Chinese characters with multiple pronunciations (多音字) in HSK vocabulary. " +
-        "Each result includes all pronunciation forms with pinyin, meanings, and part of speech. " +
+        "List the words the HSK syllabus teaches with more than one pronunciation (多音字), " +
+        "such as 好 hǎo / hào. " +
+        "Each result includes every reading with its pinyin, meanings, part of speech and level. " +
         "Ordered by frequency. Paginated (20 per page).",
       inputSchema: z.object({
         cursor: CursorSchema,

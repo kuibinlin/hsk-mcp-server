@@ -12,11 +12,11 @@ export function register(server: McpServer, { db, meta }: ToolContext): void {
     {
       title: "Frequency rank",
       description:
-        "Get the frequency ranking and usage statistics for a Chinese word. " +
-        "Returns the word's rank among HSK vocabulary (1 = most frequent), " +
-        "raw frequency score (lower = more common), rarity class, and HSK level. " +
-        "The ranking is approximate. A word with no frequency data has a null rank " +
-        "and the rarity class off_chart; that means unknown, not rare.",
+        "Get how common a Chinese word is. " +
+        "Returns frequency_zipf, the word's frequency on the Zipf scale (higher = more common: " +
+        "7 is among the most common words, 3-4 is ordinary vocabulary, 1-2 is rare), " +
+        "its rank among HSK vocabulary (1 = most frequent), and its HSK level. " +
+        "A word with no frequency data has null for both; that means unknown, not rare.",
       inputSchema: z.object({
         word: z.string().describe("Simplified Chinese word. Example: '的', '好', '准备'."),
       }),

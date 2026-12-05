@@ -11,11 +11,12 @@ export function register(server: McpServer, { db, meta }: ToolContext): void {
     {
       title: "Classifier for word",
       description:
-        "Find the measure word (classifier / 量词) for a Chinese noun. " +
-        "Returns all classifiers associated with the word. " +
-        "Empty list if no classifiers exist in the dataset.",
+        "Find the measure words (classifiers / 量词) for a Chinese word. " +
+        "Returns classifiers_noun, the measure words that count the noun (一本书), and " +
+        "classifiers_verb, the measure words that count the action (去一次). " +
+        "A list is empty when the word is not normally counted that way.",
       inputSchema: z.object({
-        word: z.string().describe("Simplified Chinese noun. Example: '书', '航班', '猫'."),
+        word: z.string().describe("Simplified Chinese word. Example: '书', '航班', '去'."),
       }),
       annotations: READONLY,
     },
@@ -24,13 +25,24 @@ export function register(server: McpServer, { db, meta }: ToolContext): void {
       if (!hw) return listResult([], meta);
 
       const forms = await formsByHeadwordId(db, hw.id);
-      const allClassifiers = new Set<string>();
+      // A word with several syllabus entries gets the measure words of all of them, each once.
+      const nounClassifiers = new Set<string>();
+      const verbClassifiers = new Set<string>();
       for (const f of forms) {
-        const cls = JSON.parse(f.classifiers_json) as string[];
-        for (const c of cls) allClassifiers.add(c);
+        for (const c of JSON.parse(f.classifiers_noun_json) as string[]) nounClassifiers.add(c);
+        for (const c of JSON.parse(f.classifiers_verb_json) as string[]) verbClassifiers.add(c);
       }
 
-      return listResult([{ simplified: hw.simplified, classifiers: [...allClassifiers] }], meta);
+      return listResult(
+        [
+          {
+            simplified: hw.simplified,
+            classifiers_noun: [...nounClassifiers],
+            classifiers_verb: [...verbClassifiers],
+          },
+        ],
+        meta,
+      );
     },
   );
 }

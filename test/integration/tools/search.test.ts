@@ -54,9 +54,9 @@ describe("hsk_search_meaning", () => {
     const first = await search("person");
     const second = await search("person", first.next_cursor ?? undefined);
 
-    const firstKeys = new Set(first.results.map((r) => r.form.form_key));
+    const firstEntries = new Set(first.results.map((r) => r.form.index));
     expect(second.results.length).toBeGreaterThan(0);
-    expect(second.results.some((r) => firstKeys.has(r.form.form_key))).toBe(false);
+    expect(second.results.some((r) => firstEntries.has(r.form.index))).toBe(false);
   });
 
   it("returns an empty page when nothing matches", async () => {
@@ -121,7 +121,7 @@ describe("hsk_words_by_radical", () => {
 
     expect(results[0]).toMatchObject({
       forms: expect.any(Array),
-      pos: expect.any(Array),
+      frequency_zipf: expect.any(Number),
       levels: expect.any(Array),
     });
     expect(results[0]?.forms.length).toBeGreaterThan(0);

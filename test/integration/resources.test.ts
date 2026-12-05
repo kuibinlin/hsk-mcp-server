@@ -96,6 +96,17 @@ describe("hsk://level/{n}", () => {
     });
   });
 
+  it("shows a word with its entry at that level", async () => {
+    // 好 is hǎo (good) at level 1 and hào (to like) at level 5.
+    const list = await readJson<LevelList>("hsk://level/5");
+    const word = list.words.find((w) => w.simplified === "好");
+
+    expect(word).toMatchObject({
+      pinyin: "hào",
+      meanings: expect.arrayContaining(["to be fond of"]),
+    });
+  });
+
   it("covers every word of the dataset", async () => {
     const lists = await Promise.all(
       LEVEL_SIZES.map(([level]) => readJson<LevelList>(`hsk://level/${level}`)),

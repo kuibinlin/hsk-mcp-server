@@ -16,7 +16,7 @@ export function register(server: McpServer, { db, meta }: ToolContext): void {
       description:
         "Convert a Chinese word to all 5 transcription systems: pinyin (tone marks), " +
         "numeric (tone numbers), Wade-Giles, Bopomofo/Zhuyin, and Gwoyeu Romatzyh. " +
-        "Returns all systems for every pronunciation form.",
+        "Returns all systems for every syllabus entry of the word.",
       inputSchema: z.object({
         word: z.string().describe("Simplified Chinese word. Example: '翻译', '好'."),
       }),
@@ -35,7 +35,7 @@ export function register(server: McpServer, { db, meta }: ToolContext): void {
           bopomofo: f.bopomofo,
           romatzyh: f.romatzyh,
         };
-        return { form_key: f.form_key, traditional: f.traditional, scripts };
+        return { index: f.id, traditional: f.traditional, scripts };
       });
 
       return listResult([{ simplified: hw.simplified, conversions }], meta);

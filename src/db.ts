@@ -7,10 +7,8 @@ export interface HeadwordRow {
   id: number;
   simplified: string;
   radical: string;
-  frequency: number;
+  frequency_zipf: number | null;
   frequency_rank: number | null;
-  frequency_rarity: string;
-  pos_tags: string;
   levels: string;
   level: number;
 }
@@ -18,8 +16,11 @@ export interface HeadwordRow {
 export interface FormRow {
   id: number;
   headword_id: number;
-  form_index: number;
-  form_key: string;
+  index_level: number;
+  level: number;
+  level_label: string;
+  pos_en: string;
+  pos_zh: string;
   traditional: string;
   pinyin: string;
   pinyin_plain: string;
@@ -29,7 +30,8 @@ export interface FormRow {
   bopomofo: string;
   romatzyh: string;
   meanings_json: string;
-  classifiers_json: string;
+  classifiers_noun_json: string;
+  classifiers_verb_json: string;
   gloss_en: string;
   hanzi_concat: string;
 }
@@ -78,7 +80,7 @@ export async function headwordsByIds(db: D1Database, ids: number[]): Promise<Hea
 
 export async function formsByHeadwordId(db: D1Database, headwordId: number): Promise<FormRow[]> {
   const { results } = await db
-    .prepare("SELECT * FROM forms WHERE headword_id = ? ORDER BY form_index")
+    .prepare("SELECT * FROM forms WHERE headword_id = ? ORDER BY id")
     .bind(headwordId)
     .all<FormRow>();
   return results;
@@ -91,9 +93,7 @@ export async function formsByHeadwordIds(db: D1Database, ids: number[]): Promise
     batches.map(async (batch) => {
       const ph = batch.map(() => "?").join(",");
       const { results } = await db
-        .prepare(
-          `SELECT * FROM forms WHERE headword_id IN (${ph}) ORDER BY headword_id, form_index`,
-        )
+        .prepare(`SELECT * FROM forms WHERE headword_id IN (${ph}) ORDER BY id`)
         .bind(...batch)
         .all<FormRow>();
       return results;
@@ -133,10 +133,10 @@ export async function headwordIdsByPinyinConcat(
 // between two pages.
 const FREQ_ORDER = "frequency_rank IS NULL, frequency_rank, id";
 
-// The words of one HSK level. A word listed at several levels has a row in
-// headword_levels for each, so it is found at every one of them.
+// The words of one HSK level: every word with a syllabus entry at that level.
+// A word with entries at several levels is found at each of them.
 // `headwords.level` holds only the lowest and is for display.
-const IN_LEVEL = "id IN (SELECT headword_id FROM headword_levels WHERE level = ?)";
+const IN_LEVEL = "id IN (SELECT headword_id FROM forms WHERE level = ?)";
 
 export async function headwordsByRadical(
   db: D1Database,
@@ -159,15 +159,10 @@ export async function headwordsByLevel(db: D1Database, level: number): Promise<H
   return results;
 }
 
-/** Fetch all forms for a given HSK level via JOIN (avoids large IN clauses). */
+/** The syllabus entries of one HSK level, in syllabus order. */
 export async function formsByLevel(db: D1Database, level: number): Promise<FormRow[]> {
   const { results } = await db
-    .prepare(
-      `SELECT f.* FROM forms f
-       JOIN headwords h ON h.id = f.headword_id
-       WHERE h.${IN_LEVEL}
-       ORDER BY h.frequency_rank IS NULL, h.frequency_rank, h.id, f.form_index`,
-    )
+    .prepare("SELECT * FROM forms WHERE level = ? ORDER BY id")
     .bind(level)
     .all<FormRow>();
   return results;
@@ -183,6 +178,26 @@ export async function headwordsByLevelPaged(
 ): Promise<HeadwordRow[]> {
   const { results } = await db
     .prepare(`SELECT * FROM headwords WHERE ${IN_LEVEL} ORDER BY ${FREQ_ORDER} LIMIT ? OFFSET ?`)
+    .bind(level, limit, offset)
+    .all<HeadwordRow>();
+  return results;
+}
+
+/** The words of one level in the order the syllabus lists them. */
+export async function headwordsByLevelInSyllabusOrder(
+  db: D1Database,
+  level: number,
+  limit: number,
+  offset: number,
+): Promise<HeadwordRow[]> {
+  const { results } = await db
+    .prepare(
+      `SELECT h.* FROM headwords h
+       JOIN forms f ON f.headword_id = h.id
+       WHERE f.level = ?
+       GROUP BY h.id
+       ORDER BY MIN(f.id) LIMIT ? OFFSET ?`,
+    )
     .bind(level, limit, offset)
     .all<HeadwordRow>();
   return results;
@@ -231,7 +246,7 @@ export async function formsByPinyinPlain(
        OR pinyin_plain LIKE ? || ' %'
        OR pinyin_plain LIKE '% ' || ?
        OR pinyin_plain LIKE '% ' || ? || ' %'
-       ORDER BY headword_id, form_index LIMIT ? OFFSET ?`,
+       ORDER BY id LIMIT ? OFFSET ?`,
     )
     .bind(pinyinPlain, pinyinPlain, pinyinPlain, pinyinPlain, limit, offset)
     .all<FormRow>();

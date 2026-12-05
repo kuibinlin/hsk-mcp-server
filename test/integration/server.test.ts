@@ -44,8 +44,8 @@ describe("instructions", () => {
     const instructions = client.getInstructions() ?? "";
 
     expect(instructions).toContain(`${TOOL_COUNT} read-only tools`);
-    expect(instructions).toContain(`${formatCount(HEADWORD_COUNT)} headwords`);
-    expect(instructions).toContain(`${formatCount(FORM_COUNT)} pronunciation forms`);
+    expect(instructions).toContain(`${formatCount(FORM_COUNT)} entries`);
+    expect(instructions).toContain(`${formatCount(HEADWORD_COUNT)} different words`);
   });
 
   it("mention every tool by name", async () => {
