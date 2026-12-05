@@ -302,7 +302,7 @@ FTS tables store their own copy of the indexed text alongside the search index. 
 | Validation | [Zod](https://zod.dev)                                                                                                                |
 | Testing    | [Vitest](https://vitest.dev) (unit + integration against a real SQLite copy of the database)                                          |
 | Linting    | [Biome](https://biomejs.dev)                                                                                                          |
-| CI         | GitHub Actions (typecheck, tests with coverage thresholds, dataset check on PRs)                                                      |
+| CI         | GitHub Actions (lint, typecheck, tests with coverage thresholds, dataset check; on pushes to main and PRs)                            |
 | Deploy     | Cloudflare Git integration (auto-deploy on push)                                                                                      |
 
 ## Development
