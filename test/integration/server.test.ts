@@ -1,8 +1,11 @@
 // What the server announces to a client: identity, instructions, tool list
 // and prompts.
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Client } from "@modelcontextprotocol/client";
 import { beforeAll, describe, expect, it } from "vitest";
+import { REPO_ROOT } from "../../scripts/lib/dataset.js";
 import { FORM_COUNT, formatCount, HEADWORD_COUNT } from "../../src/datasetInfo.js";
 import { SERVER_VERSION } from "../../src/serverInfo.js";
 import { TOOL_COUNT } from "../../src/tools/index.js";
@@ -161,5 +164,15 @@ describe("prompts", () => {
         expect(toolNames, `${name} mentions ${mentioned}`).toContain(mentioned);
       }
     }
+  });
+});
+
+describe("landing page", () => {
+  it("shows every tool once, in the order the server lists them", async () => {
+    const page = readFileSync(join(REPO_ROOT, "public/index.html"), "utf8");
+    const shown = [...page.matchAll(/data-tool="([^"]+)"/g)].map(([, name]) => name);
+    const { tools } = await client.listTools();
+
+    expect(shown).toEqual(tools.map((tool) => tool.name));
   });
 });

@@ -1,0 +1,499 @@
+<!doctype html>
+<!--
+  The landing page, served at / as a static file. No build step.
+
+    index.html           what the page says (this file)
+    landing/tokens.css   how it looks: every colour, size and timing
+    landing/layout.css   how it is arranged
+    landing/main.js      what it does: copy buttons, tabs, the stroke demo
+    landing/linsnotes.png  the Linsnotes icon in the top bar (that site's favicon)
+
+  Facts repeated here from the code (the endpoint, the dataset size, the tool
+  counts) are checked by test/unit/staticFiles.test.ts. Elements marked
+  data-fact hold them.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HSK MCP Server</title>
+    <meta
+      name="description"
+      content="A free MCP server that gives Claude, ChatGPT and other AI assistants the full HSK 3.0 Chinese vocabulary: pinyin, meanings, levels, frequency, measure words and stroke order."
+    />
+    <meta property="og:title" content="HSK MCP Server" />
+    <meta
+      property="og:description"
+      content="HSK, at your fingertips. Bring the official HSK 3.0 vocabulary into your AI assistant."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hsk-mcp.linsnotes.com/" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314161a'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E6%B1%89%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/landing/tokens.css" />
+    <link rel="stylesheet" href="/landing/layout.css" />
+    <!-- Lets the styles tell, before the first paint, that scripts are on. -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="module" src="/landing/main.js"></script>
+  </head>
+  <body>
+    <!-- Drawings used more than once on the page, or kept out of its way. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <!-- The dashed cross behind each character in the hero. -->
+      <symbol id="tile-guide" viewBox="0 0 1024 1024">
+        <path class="tile-guide" d="M512 80V944M80 512H944" />
+      </symbol>
+      <!-- Icons for the top bar and the footer. -->
+      <symbol id="icon-linkedin" viewBox="0 0 16 16">
+        <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" />
+      </symbol>
+      <symbol id="icon-github" viewBox="0 0 16 16">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+      </symbol>
+      <symbol id="icon-email" viewBox="0 0 16 16">
+        <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z" />
+      </symbol>
+    </svg>
+
+    <header class="nav">
+      <div class="wrap">
+        <a class="nav-name" href="/">HSK MCP</a>
+        <nav class="nav-links" aria-label="Sections">
+          <a class="nav-section" href="#connect">Connect</a>
+          <a class="nav-section" href="#tools">Tools</a>
+          <!-- Icon-only links. The label is read out and shown on hover. -->
+          <a class="nav-icon-link" href="https://github.com/kuibinlin/hsk-mcp-server" aria-label="GitHub" title="GitHub">
+            <svg class="nav-icon" aria-hidden="true"><use href="#icon-github" /></svg>
+          </a>
+          <a class="nav-icon-link" href="https://linsnotes.com" target="_blank" rel="noopener" aria-label="Linsnotes" title="Linsnotes">
+            <img class="nav-icon" src="/landing/linsnotes.png" alt="" width="20" height="20" />
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ Hero ============ -->
+      <section class="wrap hero">
+        <p class="badge">Free · No sign-up · Open source</p>
+        <h1>HSK, at your fingertips.</h1>
+        <p class="hero-lead">
+          Bring the official HSK 3.0 vocabulary into your AI assistant. Explore Chinese words,
+          pinyin, meanings and proficiency levels directly within Claude or ChatGPT.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#connect">Connect it</a>
+          <a class="button" href="#tools">See what you can ask</a>
+        </div>
+
+        <!-- An example conversation. The characters are drawn by landing/strokes.js. -->
+        <figure class="demo" data-stroke-demo aria-label="An example: asking how to write 学习汉语">
+          <p class="demo-question">How do I write <span lang="zh-Hans">学习汉语</span>?</p>
+          <div class="tiles">
+            <div class="tile">
+              <span class="tile-pinyin">xué</span>
+              <div class="tile-box" data-char="学">
+                <svg viewBox="0 0 1024 1024" aria-hidden="true">
+                  <use href="#tile-guide" />
+                  <g class="strokes" />
+                </svg>
+                <span class="tile-glyph" lang="zh-Hans">学</span>
+              </div>
+            </div>
+            <div class="tile">
+              <span class="tile-pinyin">xí</span>
+              <div class="tile-box" data-char="习">
+                <svg viewBox="0 0 1024 1024" aria-hidden="true">
+                  <use href="#tile-guide" />
+                  <g class="strokes" />
+                </svg>
+                <span class="tile-glyph" lang="zh-Hans">习</span>
+              </div>
+            </div>
+            <div class="tile">
+              <span class="tile-pinyin">hàn</span>
+              <div class="tile-box" data-char="汉">
+                <svg viewBox="0 0 1024 1024" aria-hidden="true">
+                  <use href="#tile-guide" />
+                  <g class="strokes" />
+                </svg>
+                <span class="tile-glyph" lang="zh-Hans">汉</span>
+              </div>
+            </div>
+            <div class="tile">
+              <span class="tile-pinyin">yǔ</span>
+              <div class="tile-box" data-char="语">
+                <svg viewBox="0 0 1024 1024" aria-hidden="true">
+                  <use href="#tile-guide" />
+                  <g class="strokes" />
+                </svg>
+                <span class="tile-glyph" lang="zh-Hans">语</span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="demo-foot">
+            <span><span lang="zh-Hans">学习汉语</span> means “to study Chinese”.</span>
+            <button class="button button-small demo-replay" type="button" data-replay>
+              Replay
+            </button>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ============ The numbers ============ -->
+      <dl class="wrap figures">
+        <div>
+          <dt data-fact="entries">11,000</dt>
+          <dd>syllabus entries</dd>
+        </div>
+        <div>
+          <dt data-fact="words">10,896</dt>
+          <dd>different words</dd>
+        </div>
+        <div>
+          <dt>1–9</dt>
+          <dd>HSK 3.0 levels</dd>
+        </div>
+        <div>
+          <dt data-fact="tools">13</dt>
+          <dd>things your assistant can do</dd>
+        </div>
+      </dl>
+
+      <!-- ============ Connect ============ -->
+      <section class="section section-band" id="connect">
+        <div class="wrap connect">
+          <div class="section-head">
+            <h2>Connect it in a minute</h2>
+            <p>
+              You add the server once, by pasting one address. There is nothing to install and no
+              account to create.
+            </p>
+            <div class="copy-field">
+              <code data-fact="endpoint">https://hsk-mcp.linsnotes.com/mcp</code>
+              <button class="button button-primary button-small" type="button" data-copy>
+                Copy address
+              </button>
+            </div>
+          </div>
+
+          <div class="connect-steps" data-tabs>
+            <div class="tablist" role="tablist" aria-label="Choose your app">
+              <button class="tab" type="button" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="true">
+                Claude
+              </button>
+              <button class="tab" type="button" role="tab" id="tab-chatgpt" aria-controls="panel-chatgpt" aria-selected="false" tabindex="-1">
+                ChatGPT
+              </button>
+              <button class="tab" type="button" role="tab" id="tab-other" aria-controls="panel-other" aria-selected="false" tabindex="-1">
+                Other apps
+              </button>
+            </div>
+
+            <div class="panels">
+              <!-- ---- Claude ---- -->
+              <div class="card panel" id="panel-claude" role="tabpanel" aria-labelledby="tab-claude" data-active>
+                <h3 class="panel-title">Claude</h3>
+                <ol class="steps">
+                  <li>
+                    <p>
+                      Open <a href="https://claude.ai/customize/connectors">claude.ai/customize/connectors</a>
+                      and sign in. In the app, this is <b>Customize</b>, then <b>Connectors</b>.
+                    </p>
+                  </li>
+                  <li>
+                    <p>Select <b>Add</b>, then <b>Add custom connector</b>.</p>
+                  </li>
+                  <li>
+                    <p>Paste the address above. If it asks for a name, type <b>HSK</b>. Select <b>Continue</b>.</p>
+                  </li>
+                  <li>
+                    <p>
+                      Leave the sign-in choice as Claude found it, <b>No sign-in</b>, and select
+                      <b>Add</b>.
+                    </p>
+                  </li>
+                  <li>
+                    <p>Start a new chat and ask about a Chinese word.</p>
+                  </li>
+                </ol>
+                <p class="note">
+                  <b>Works on the Free plan,</b> which allows one custom connector. Once added, it
+                  follows your account to the desktop and phone apps. To switch it on or off in a
+                  chat, select <b>+</b> in the message box, then <b>Connectors</b>.
+                </p>
+              </div>
+
+              <!-- ---- ChatGPT ---- -->
+              <div class="card panel" id="panel-chatgpt" role="tabpanel" aria-labelledby="tab-chatgpt">
+                <h3 class="panel-title">ChatGPT</h3>
+                <ol class="steps">
+                  <li>
+                    <p>
+                      Open <a href="https://chatgpt.com/plugins">chatgpt.com/plugins</a> in a web
+                      browser on a computer, and sign in.
+                    </p>
+                  </li>
+                  <li>
+                    <p>Select <b>+</b>, then <b>Add custom MCP server</b>.</p>
+                  </li>
+                  <li>
+                    <p>Type <b>HSK</b> as the name and paste the address above as the server URL.</p>
+                  </li>
+                  <li>
+                    <p>For authentication, choose <b>No authentication</b>.</p>
+                  </li>
+                  <li>
+                    <p>Accept the notice about custom servers and select <b>Create</b>.</p>
+                  </li>
+                  <li>
+                    <p>Start a new chat and ask about a Chinese word.</p>
+                  </li>
+                </ol>
+                <p class="note">
+                  <b>You may need a paid plan.</b> ChatGPT offers custom servers on its paid plans,
+                  and only in the web browser. If your account has no <b>Add custom MCP server</b>
+                  option, use Claude, where the Free plan includes it.
+                </p>
+              </div>
+
+              <!-- ---- Other apps ---- -->
+              <div class="card panel" id="panel-other" role="tabpanel" aria-labelledby="tab-other">
+                <h3 class="panel-title">Other apps</h3>
+                <dl class="clients">
+                  <div>
+                    <dt>Claude Code</dt>
+                    <dd>
+                      <div class="copy-field">
+                        <code>claude mcp add hsk --transport http https://hsk-mcp.linsnotes.com/mcp</code>
+                        <button class="button button-small" type="button" data-copy>Copy</button>
+                      </div>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Cursor</dt>
+                    <dd>
+                      In <b>Settings</b>, then <b>MCP</b>, add a new server named <b>hsk</b>. Choose
+                      the type <b>Streamable HTTP</b> and paste the address above.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Any other MCP client</dt>
+                    <dd>
+                      Add a remote server that uses the Streamable HTTP transport, with the address
+                      above. It needs no headers and no sign-in.
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+            <p class="checked">
+              These steps were checked in December 2026. Apps move their menus now and then.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Tools ============ -->
+      <section class="section" id="tools">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>What you can ask</h2>
+            <p>
+              You never pick a tool yourself. Ask in your own words and your assistant chooses the
+              right one. Here is each of them, with something to try.
+            </p>
+          </div>
+
+          <!--
+            Every tool the server has, in the order it lists them, in groups.
+            Each has a plain name, what it gives, its real name for those who
+            want it, and something to say to try it. The tests check that no
+            tool is missing and that each group's count is right.
+          -->
+          <section class="tool-group">
+            <header class="tool-group-head">
+              <h3>Look up</h3>
+              <p data-tools="5">5 tools</p>
+            </header>
+            <ul class="card tools">
+              <li class="tool" data-tool="hsk_lookup">
+                <div class="tool-what">
+                  <h4>Look up a word</h4>
+                  <p>Its meanings, pinyin, part of speech, HSK level and how common it is. Works with simplified or traditional characters, or pinyin.</p>
+                  <code>hsk_lookup</code>
+                </div>
+                <p class="ask">Look up <span lang="zh-Hans">翻译</span>. Show the pinyin, the traditional form and the meanings.</p>
+              </li>
+              <li class="tool" data-tool="hsk_frequency">
+                <div class="tool-what">
+                  <h4>See how common a word is</h4>
+                  <p>Its frequency score and its rank among all the words, where 1 is the most common.</p>
+                  <code>hsk_frequency</code>
+                </div>
+                <p class="ask">How common is <span lang="zh-Hans">准备</span>?</p>
+              </li>
+              <li class="tool" data-tool="hsk_convert_script">
+                <div class="tool-what">
+                  <h4>Write a word’s sound another way</h4>
+                  <p>Pinyin with tone marks or numbers, Wade-Giles, Bopomofo and Romatzyh.</p>
+                  <code>hsk_convert_script</code>
+                </div>
+                <p class="ask">Show <span lang="zh-Hans">互联网</span> in pinyin, Wade-Giles and Bopomofo.</p>
+              </li>
+              <li class="tool" data-tool="hsk_classifier">
+                <div class="tool-what">
+                  <h4>Find the measure word</h4>
+                  <p>The measure words that count a noun, as in <span lang="zh-Hans">一本书</span>, or an action, as in <span lang="zh-Hans">去一次</span>.</p>
+                  <code>hsk_classifier</code>
+                </div>
+                <p class="ask">What measure word goes with <span lang="zh-Hans">航班</span>?</p>
+              </li>
+              <li class="tool" data-tool="hsk_convert_characters">
+                <div class="tool-what">
+                  <h4>Switch simplified and traditional</h4>
+                  <p>Both forms of a word, with pinyin and meanings.</p>
+                  <code>hsk_convert_characters</code>
+                </div>
+                <p class="ask">What is the traditional form of <span lang="zh-Hans">学习</span>?</p>
+              </li>
+            </ul>
+          </section>
+          <section class="tool-group">
+            <header class="tool-group-head">
+              <h3>Search</h3>
+              <p data-tools="4">4 tools</p>
+            </header>
+            <ul class="card tools">
+              <li class="tool" data-tool="hsk_search_meaning">
+                <div class="tool-what">
+                  <h4>Search by English meaning</h4>
+                  <p>The Chinese words that match an English word or phrase, best matches first.</p>
+                  <code>hsk_search_meaning</code>
+                </div>
+                <p class="ask">Find Chinese words that mean “recommend”, with pinyin and HSK level.</p>
+              </li>
+              <li class="tool" data-tool="hsk_words_by_radical">
+                <div class="tool-what">
+                  <h4>Find words by radical</h4>
+                  <p>Every word that shares a radical, most common first.</p>
+                  <code>hsk_words_by_radical</code>
+                </div>
+                <p class="ask">Show me words with the <span lang="zh-Hans">口</span> radical.</p>
+              </li>
+              <li class="tool" data-tool="hsk_polyphones">
+                <div class="tool-what">
+                  <h4>List words with two readings</h4>
+                  <p>The words the syllabus teaches with more than one pronunciation.</p>
+                  <code>hsk_polyphones</code>
+                </div>
+                <p class="ask">Give me five words that have more than one pronunciation.</p>
+              </li>
+              <li class="tool" data-tool="hsk_homophones">
+                <div class="tool-what">
+                  <h4>Find words that sound the same</h4>
+                  <p>Every word with a given pinyin. Tone marks, tone numbers and plain letters all work.</p>
+                  <code>hsk_homophones</code>
+                </div>
+                <p class="ask">Which words are pronounced shì?</p>
+              </li>
+            </ul>
+          </section>
+          <section class="tool-group">
+            <header class="tool-group-head">
+              <h3>Study</h3>
+              <p data-tools="2">2 tools</p>
+            </header>
+            <ul class="card tools">
+              <li class="tool" data-tool="hsk_build_study_set">
+                <div class="tool-what">
+                  <h4>Build a study set</h4>
+                  <p>The words of one level, most common first or in the order the syllabus lists them.</p>
+                  <code>hsk_build_study_set</code>
+                </div>
+                <p class="ask">Build me an HSK 3 study set as a table with pinyin and meaning.</p>
+              </li>
+              <li class="tool" data-tool="hsk_suggest_next">
+                <div class="tool-what">
+                  <h4>Get what to learn next</h4>
+                  <p>New words at your level, leaving out the ones you already know.</p>
+                  <code>hsk_suggest_next</code>
+                </div>
+                <p class="ask">I know <span lang="zh-Hans">外卖</span> and <span lang="zh-Hans">高铁</span>. What should I learn next at HSK 3?</p>
+              </li>
+            </ul>
+          </section>
+          <section class="tool-group">
+            <header class="tool-group-head">
+              <h3>Compare</h3>
+              <p data-tools="1">1 tool</p>
+            </header>
+            <ul class="card tools">
+              <li class="tool" data-tool="hsk_compare">
+                <div class="tool-what">
+                  <h4>Compare words side by side</h4>
+                  <p>Two to five words: how common each is, its level, meanings and radicals.</p>
+                  <code>hsk_compare</code>
+                </div>
+                <p class="ask">Compare <span lang="zh-Hans">聪明</span> and <span lang="zh-Hans">简历</span>.</p>
+              </li>
+            </ul>
+          </section>
+          <section class="tool-group">
+            <header class="tool-group-head">
+              <h3>Write</h3>
+              <p data-tools="1">1 tool</p>
+            </header>
+            <ul class="card tools">
+              <li class="tool" data-tool="hsk_how_to_write">
+                <div class="tool-what">
+                  <h4>Watch and practise stroke order</h4>
+                  <p>Opens a view inside the chat in Claude and ChatGPT. Watch each stroke being drawn, or draw them yourself.</p>
+                  <code>hsk_how_to_write</code>
+                </div>
+                <p class="ask">How do I write <span lang="zh-Hans">你好</span>?</p>
+              </li>
+            </ul>
+          </section>
+
+          <p class="tip">
+            Say which details and layout you want, such as “as a table with pinyin and meaning”, and
+            the answer gets more useful.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ Footer ============ -->
+    <footer class="footer">
+      <div class="wrap">
+        <p>Built by <a href="https://linsnotes.com">Kuibin Lin</a></p>
+        <ul class="footer-icons">
+          <li>
+            <a href="https://www.linkedin.com/in/kuibinlin" aria-label="Kuibin Lin on LinkedIn">
+              <svg aria-hidden="true"><use href="#icon-linkedin" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/kuibinlin/hsk-mcp-server" aria-label="This project on GitHub">
+              <svg aria-hidden="true"><use href="#icon-github" /></svg>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:hello@kuibinlin.com" aria-label="Email hello@kuibinlin.com">
+              <svg aria-hidden="true"><use href="#icon-email" /></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+    <span class="sr-only" id="copy-status" role="status"></span>
+  </body>
+</html>

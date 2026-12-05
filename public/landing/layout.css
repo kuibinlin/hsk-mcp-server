@@ -1,0 +1,846 @@
+/*
+ * How the landing page is arranged. Every colour, size and timing comes from
+ * tokens.css. Sections appear here in the order they appear on the page.
+ */
+
+/* ---- Base ---- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 1rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page-color);
+  color: var(--text-color);
+  font: var(--weight-normal) var(--size-body) / 1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+[lang="zh-Hans"] {
+  font-family: var(--font-hanzi);
+  white-space: nowrap; /* a Chinese word is never split over two lines */
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--page-width) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Buttons ---- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  padding: 0 1.375rem;
+  border: 0;
+  border-radius: var(--pill-radius);
+  background: var(--control-color);
+  color: var(--text-color);
+  font: var(--weight-medium) 1rem / 1 var(--font);
+  cursor: pointer;
+  transition:
+    background-color var(--press-speed),
+    opacity var(--press-speed),
+    transform var(--press-speed);
+}
+
+.button:hover {
+  background: var(--control-hover-color);
+  text-decoration: none;
+}
+
+.button-primary {
+  background: var(--button-color);
+  color: var(--on-button-color);
+}
+
+.button-primary:hover {
+  background: var(--button-color);
+  opacity: 0.86;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button-small {
+  min-height: var(--control-height-small);
+  padding-inline: 1rem;
+  font-size: var(--size-small);
+}
+
+/* ---- Text with a Copy button beside it ---- */
+
+.copy-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.375rem 0.375rem 0.375rem 1.125rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--pill-radius);
+  background: var(--card-color);
+}
+
+.copy-field code {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.copy-field .button {
+  flex: none;
+}
+
+/* On a phone the text gets the full width and wraps, so none of it is cut
+   off, and the button becomes a full-width bar that is easy to tap. */
+@media (max-width: 34rem) {
+  .copy-field {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 0.875rem;
+    border-radius: var(--tile-radius);
+  }
+
+  .copy-field code {
+    padding-inline: 0.25rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ---- Top bar ---- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--nav-color);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+.nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--nav-height);
+}
+
+/* Padding makes each link's tap area as tall as the bar. */
+.nav-name,
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--nav-height);
+}
+
+.nav-name {
+  color: var(--text-color);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.nav-links {
+  display: flex;
+  font-size: var(--size-small);
+}
+
+.nav-links a {
+  padding-inline: clamp(0.5rem, 1.5vw, 0.875rem);
+}
+
+/* Links shown as an icon alone: GitHub and Linsnotes. */
+.nav-links .nav-icon-link {
+  padding-inline: 0.625rem;
+}
+
+.nav-icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  fill: currentColor; /* the GitHub mark takes the link's colour */
+}
+
+/* The Linsnotes icon is a picture, so it is dimmed to sit with the grey
+   links and brought to full strength on hover, as they are. The faint ring
+   keeps its dark square visible on the dark theme's bar. */
+img.nav-icon {
+  border-radius: 0.3125rem;
+  box-shadow: 0 0 0 1px var(--border-color);
+  opacity: 0.7;
+  transition: opacity var(--press-speed);
+}
+
+.nav-icon-link:hover img.nav-icon {
+  opacity: 1;
+}
+
+/* Lines the last icon up with the page's edge, not its tap area. */
+.nav-links a:last-child {
+  margin-right: -0.625rem;
+}
+
+.nav-links a {
+  color: var(--text-muted-color);
+}
+
+.nav-links a:hover {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+/* The in-page links do not fit beside the name on a phone. */
+@media (max-width: 34rem) {
+  .nav-links .nav-section {
+    display: none;
+  }
+}
+
+/* ---- Hero ---- */
+
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  padding-block: clamp(3rem, 9vw, 6rem) var(--section-space);
+  text-align: center;
+}
+
+.badge {
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--pill-radius);
+  background: var(--accent-soft-color);
+  color: var(--accent-color);
+  font-size: var(--size-small);
+  font-weight: var(--weight-medium);
+}
+
+.hero h1 {
+  max-width: 14ch;
+  font-size: var(--size-display);
+  line-height: 1.04;
+  letter-spacing: var(--tracking-display);
+}
+
+.hero-lead {
+  max-width: 40rem;
+  color: var(--text-muted-color);
+  font-size: var(--size-lead);
+  line-height: 1.5;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* ---- The example conversation in the hero ---- */
+
+.demo {
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 42rem;
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  background: var(--card-color);
+  box-shadow: var(--card-shadow);
+  text-align: left;
+}
+
+.demo-question {
+  justify-self: end;
+  max-width: 85%;
+  padding: 0.625rem 1rem;
+  border-radius: 1.25rem 1.25rem 0.375rem 1.25rem;
+  background: var(--accent-color);
+  color: var(--on-accent-color);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.5rem, 2vw, 0.875rem);
+}
+
+.tile {
+  display: grid;
+  gap: 0.375rem;
+  text-align: center;
+}
+
+.tile-pinyin {
+  color: var(--text-muted-color);
+  font-size: clamp(0.875rem, 2.6vw, 1.0625rem);
+}
+
+.tile-box {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid var(--border-color);
+  border-radius: var(--tile-radius);
+  background: var(--tile-color);
+  container-type: inline-size;
+}
+
+.tile-box svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tile-guide {
+  fill: none;
+  stroke: var(--guide-color);
+  stroke-width: 5;
+  stroke-dasharray: 22 22;
+}
+
+.stroke-trace {
+  fill: var(--stroke-trace-color);
+}
+
+.stroke-ink {
+  fill: none;
+  stroke: var(--stroke-color);
+  stroke-width: 200;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The character as text: shown until the strokes are ready, and kept if the
+   stroke data cannot be loaded or scripts are off. */
+.tile-glyph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: var(--weight-normal) 62cqw / 1 var(--font-hanzi);
+}
+
+.js .tile-glyph {
+  visibility: hidden;
+}
+
+.js .strokes-failed .tile-glyph {
+  visibility: visible;
+}
+
+.demo-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  color: var(--text-muted-color);
+  font-size: var(--size-small);
+}
+
+/* Replay needs the strokes, so it only appears once they are drawn. */
+.demo-replay {
+  flex: none;
+  visibility: hidden;
+}
+
+.strokes-ready .demo-replay {
+  visibility: visible;
+}
+
+/* ---- The numbers ---- */
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  padding-block: 0 var(--section-space);
+  text-align: center;
+}
+
+.figures dt {
+  font-size: var(--size-figure);
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.figures dd {
+  margin-top: 0.375rem;
+  color: var(--text-muted-color);
+  font-size: var(--size-small);
+}
+
+@media (max-width: 38rem) {
+  .figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- Sections ---- */
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.section-band {
+  background: var(--band-color);
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  max-width: var(--text-width);
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+.section-head h2 {
+  font-size: var(--size-heading);
+  line-height: 1.1;
+}
+
+.section-head p {
+  color: var(--text-muted-color);
+  font-size: var(--size-lead);
+  line-height: 1.5;
+}
+
+.card {
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  background: var(--card-color);
+}
+
+/* ---- Connect: one tab per app ---- */
+
+/* On a wide screen the address stays beside the steps while they scroll. */
+@media (min-width: 68rem) {
+  .connect {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .connect .section-head {
+    position: sticky;
+    top: calc(var(--nav-height) + 2rem);
+    margin-bottom: 0;
+  }
+}
+
+/* Without scripts there are no tabs: every app's steps are shown in turn. */
+.tablist {
+  display: none;
+}
+
+.js .tablist {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 1.25rem;
+  padding: 0.25rem;
+  border-radius: var(--pill-radius);
+  background: var(--control-color);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab {
+  flex: none;
+  min-height: var(--control-height-small);
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: var(--pill-radius);
+  background: none;
+  color: var(--text-muted-color);
+  font: var(--weight-medium) 0.9375rem / 1 var(--font);
+  cursor: pointer;
+  transition:
+    background-color var(--press-speed),
+    color var(--press-speed);
+}
+
+.tab:hover {
+  color: var(--text-color);
+}
+
+/* On a phone the tabs share the full width. */
+@media (max-width: 34rem) {
+  .js .tablist {
+    width: 100%;
+  }
+
+  .tab {
+    flex: 1;
+    padding-inline: 0.5rem;
+  }
+}
+
+.tab[aria-selected="true"] {
+  background: var(--card-color);
+  color: var(--text-color);
+  box-shadow: var(--raised-shadow);
+}
+
+.panels {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.js .panel:not([data-active]) {
+  display: none;
+}
+
+/* With tabs, the tab already names the app. */
+.js .panel-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.panel-title {
+  margin-bottom: 1.25rem;
+  font-size: var(--size-title);
+}
+
+.steps {
+  display: grid;
+  gap: 1.25rem;
+  max-width: var(--text-width);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps > li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 0.375rem 0.875rem;
+  counter-increment: step;
+}
+
+.steps > li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--control-color);
+  font-size: var(--size-small);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps > li > * {
+  grid-column: 2;
+}
+
+.steps > li > :first-child {
+  grid-row: 1;
+  align-self: center;
+}
+
+.steps b,
+.note b {
+  font-weight: var(--weight-bold);
+}
+
+.note {
+  max-width: var(--text-width);
+  margin-top: 1.5rem;
+  padding: 0.875rem 1.125rem;
+  border-radius: var(--control-radius);
+  background: var(--accent-soft-color);
+  font-size: 0.9375rem;
+}
+
+.checked {
+  margin-top: 1rem;
+  color: var(--text-muted-color);
+  font-size: var(--size-small);
+}
+
+/* The other-clients tab lists several apps, each with a short instruction. */
+.clients {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 46rem; /* room for the Claude Code command on one line */
+}
+
+.clients > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.clients dt {
+  font-weight: var(--weight-bold);
+}
+
+/* ---- Tools: every tool, in groups ---- */
+
+/* The group's name on the left, its tools in a card on the right. */
+.tool-group {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 1rem 2rem;
+}
+
+.tool-group + .tool-group {
+  margin-top: 1.5rem;
+}
+
+.tool-group-head {
+  padding-top: clamp(1.25rem, 4vw, 2rem); /* level with the card's first line */
+}
+
+.tool-group-head h3 {
+  font-size: var(--size-title);
+}
+
+.tool-group-head p {
+  color: var(--text-muted-color);
+  font-size: var(--size-small);
+}
+
+@media (max-width: 52rem) {
+  .tool-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tool-group + .tool-group {
+    margin-top: 2.5rem;
+  }
+
+  .tool-group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0;
+  }
+}
+
+.tools {
+  display: grid;
+  list-style: none;
+}
+
+/* What the tool does on the left, something to try on the right. */
+.tool {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.875rem 2rem;
+  align-items: start;
+  padding-block: 1.5rem;
+}
+
+.tool:first-child {
+  padding-top: 0;
+}
+
+.tool:last-child {
+  padding-bottom: 0;
+}
+
+.tool + .tool {
+  border-top: 1px solid var(--border-color);
+}
+
+@media (max-width: 40rem) {
+  .tool {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tool-what {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.tool-what h4 {
+  margin: 0;
+  font-size: var(--size-body);
+  font-weight: var(--weight-bold);
+}
+
+.tool-what p {
+  color: var(--text-muted-color);
+  font-size: 0.9375rem;
+}
+
+/* The tool's real name, for those who want it. */
+.tool-what code {
+  color: var(--text-muted-color);
+  font-size: var(--size-small);
+}
+
+/* Something to say to the assistant. */
+.ask {
+  padding: 0.75rem 1rem;
+  border-radius: var(--control-radius);
+  background: var(--band-color);
+}
+
+.tip {
+  max-width: var(--text-width);
+  margin-top: 1.75rem;
+  color: var(--text-muted-color);
+  font-size: 0.9375rem;
+}
+
+/* ---- Footer ---- */
+
+.footer {
+  border-top: 1px solid var(--border-color);
+  color: var(--text-muted-color);
+  font-size: var(--size-small);
+}
+
+/* Who built it on the left, three icon links on the right. */
+.footer .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+}
+
+/* The builder's name: ink-coloured, so it reads as a name that is a link. */
+.footer p a {
+  color: var(--text-color);
+  font-weight: var(--weight-medium);
+}
+
+.footer-icons {
+  display: flex;
+  gap: 0.25rem;
+  /* Lines the last icon up with the page's edge, not its tap area. */
+  margin-right: calc((var(--icon-size) - var(--control-height)) / 2);
+  padding: 0;
+  list-style: none;
+}
+
+/* Each icon sits in a round tap area a finger can hit. */
+.footer-icons a {
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  border-radius: 50%;
+  color: var(--text-muted-color);
+  transition:
+    background-color var(--press-speed),
+    color var(--press-speed);
+}
+
+.footer-icons a:hover {
+  background: var(--control-color);
+  color: var(--text-color);
+}
+
+.footer-icons svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  fill: currentColor;
+}
+
+/* ---- Motion ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+
+/* ---- Touch screens ---- */
+
+/* A finger needs a larger target than a mouse pointer. */
+@media (pointer: coarse) {
+  .button-small,
+  .tab {
+    min-height: var(--control-height);
+  }
+}
